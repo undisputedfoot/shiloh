@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiloh Admin — Control Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shiloh-holiness.html">
+<style>
+:root{
+  --bg:#0b0f1a;--sidebar:#0f1523;--card:#161d2e;--card2:#1c2438;
+  --border:rgba(255,255,255,.06);--gold:#c9973a;--gold-l:#e8bb6a;
+  --cream:#f5f0e8;--text:#d4cecc;--muted:#6e7a8a;
+  --red:#e05555;--green:#3da87a;--blue:#4a90d9;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:3rem 2.5rem;width:min(400px,90vw);animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.login-logo{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem}
+.login-logo-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--cream);line-height:1.2}
+.login-logo-text span{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-family:'Jost',sans-serif;font-weight:400}
+.login-box h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--cream);margin-bottom:.3rem}
+.login-box p{font-size:.82rem;color:var(--muted);margin-bottom:2rem}
+.l-field{margin-bottom:1.2rem}
+.l-field label{display:block;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.l-field input{width:100%;padding:.75rem 1rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;font-family:'Jost',sans-serif;font-size:.9rem;color:var(--cream);outline:none;transition:border-color .3s}
+.l-field input:focus{border-color:var(--gold)}
+.login-btn{width:100%;padding:.85rem;background:var(--gold);color:#0b0f1a;border:none;border-radius:4px;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .2s}
+.login-btn:hover{background:var(--gold-l);transform:translateY(-1px)}
+.login-err{font-size:.8rem;color:var(--red);margin-top:.75rem;display:none;text-align:center}
+.login-hint{font-size:.75rem;color:var(--muted);text-align:center;margin-top:1.25rem}
+.login-hint strong{color:var(--gold)}
+
+/* LAYOUT */
+#app{display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:240px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:width .35s var(--ease)}
+.sidebar.collapsed{width:60px}
+.sb-head{padding:1.25rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.7rem;min-height:64px}
+.sb-logo-text{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--cream);line-height:1.2;white-space:nowrap;overflow:hidden;transition:opacity .3s}
+.sb-logo-text span{display:block;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-family:'Jost',sans-serif}
+.sidebar.collapsed .sb-logo-text{opacity:0;width:0}
+.sb-toggle{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--muted);transition:color .3s;flex-shrink:0}
+.sb-toggle:hover{color:var(--gold)}
+.sb-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.sb-nav{flex:1;overflow-y:auto;padding:.75rem 0}
+.sb-nav::-webkit-scrollbar{width:4px}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
+.sb-section{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:.5rem 1rem .3rem;white-space:nowrap;overflow:hidden;transition:opacity .3s}
+.sidebar.collapsed .sb-section{opacity:0}
+.sb-item{display:flex;align-items:center;gap:.7rem;padding:.65rem 1rem;cursor:pointer;transition:background .25s,color .25s;border-left:2px solid transparent;white-space:nowrap}
+.sb-item:hover{background:rgba(255,255,255,.04);color:var(--cream)}
+.sb-item.active{background:rgba(201,151,58,.08);border-left-color:var(--gold);color:var(--gold)}
+.sb-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;flex-shrink:0}
+.sb-label{font-size:.8rem;font-weight:500;overflow:hidden;transition:opacity .3s,width .3s}
+.sidebar.collapsed .sb-label{opacity:0;width:0}
+.sb-foot{border-top:1px solid var(--border);padding:1rem}
+.sb-user{display:flex;align-items:center;gap:.7rem}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#0b0f1a;flex-shrink:0}
+.sb-user-info{overflow:hidden;transition:opacity .3s}
+.sidebar.collapsed .sb-user-info{opacity:0;width:0}
+.sb-user-name{font-size:.8rem;color:var(--cream);font-weight:500}
+.sb-user-role{font-size:.65rem;color:var(--muted)}
+.logout-btn{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--muted);transition:color .3s;flex-shrink:0}
+.logout-btn:hover{color:var(--red)}
+.logout-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:64px;background:var(--sidebar);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;flex-shrink:0}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--cream)}
+.page-title span{font-family:'Jost',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block}
+.topbar-actions{display:flex;align-items:center;gap:1rem}
+.preview-btn{display:flex;align-items:center;gap:.5rem;padding:.5rem 1.1rem;border:1px solid var(--border);background:none;border-radius:4px;color:var(--text);font-family:'Jost',sans-serif;font-size:.75rem;cursor:pointer;transition:border-color .3s,color .3s}
+.preview-btn:hover{border-color:var(--gold);color:var(--gold)}
+.preview-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.publish-btn{display:flex;align-items:center;gap:.5rem;padding:.5rem 1.3rem;background:var(--gold);border:none;border-radius:4px;color:#0b0f1a;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:700;cursor:pointer;transition:background .3s,transform .2s}
+.publish-btn:hover{background:var(--gold-l);transform:translateY(-1px)}
+.publish-btn svg{width:14px;height:14px;stroke:#0b0f1a;fill:none;stroke-width:2.5;stroke-linecap:round}
+.saved-badge{font-size:.72rem;color:var(--green);display:flex;align-items:center;gap:.35rem;opacity:0;transition:opacity .4s}
+.saved-badge.show{opacity:1}
+.saved-badge svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+
+.content{flex:1;overflow-y:auto;padding:2rem}
+.content::-webkit-scrollbar{width:6px}
+.content::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px}
+
+/* PAGES */
+.page{display:none;animation:fadeUp .35s var(--ease) both}
+.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:1.5rem}
+.card-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.card-head h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream)}
+.card-head p{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.card-body{padding:1.5rem}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+/* FORM ELEMENTS */
+.field{margin-bottom:1.25rem}
+.field label{display:block;font-size:.65rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;font-family:'Jost',sans-serif;font-size:.875rem;color:var(--cream);outline:none;transition:border-color .3s,box-shadow .3s}
+.field input:focus,.field select,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,.1)}
+.field select{cursor:pointer}
+.field textarea{resize:vertical;min-height:80px;line-height:1.6}
+.field input[type=color]{padding:.2rem .4rem;height:40px;cursor:pointer}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-label{font-size:.85rem;color:var(--text)}
+.toggle-label small{display:block;font-size:.75rem;color:var(--muted);margin-top:.15rem}
+.toggle{position:relative;width:42px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:rgba(255,255,255,.12);border-radius:12px;cursor:pointer;transition:background .3s}
+.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:var(--text);border-radius:50%;transition:transform .3s,background .3s}
+.toggle input:checked+.toggle-slider{background:var(--gold)}
+.toggle input:checked+.toggle-slider::before{transform:translateX(18px);background:#fff}
+
+/* BUTTONS */
+.btn{padding:.6rem 1.25rem;border-radius:4px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:.4rem;border:none}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.btn-gold{background:var(--gold);color:#0b0f1a}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-danger{background:rgba(224,85,85,.12);color:var(--red);border:1px solid rgba(224,85,85,.2)}
+.btn-danger:hover{background:rgba(224,85,85,.22)}
+.btn-success{background:rgba(61,168,122,.12);color:var(--green);border:1px solid rgba(61,168,122,.2)}
+.btn-sm{padding:.4rem .85rem;font-size:.72rem}
+
+/* DASHBOARD STATS */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.dash-stat{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem}
+.dash-stat .label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.dash-stat .value{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--cream);line-height:1}
+.dash-stat .sub{font-size:.75rem;color:var(--green);margin-top:.3rem}
+.dash-stat .sub.warn{color:var(--gold)}
+
+/* LIST ITEMS (events, sermons, testimonials) */
+.list-item{background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:1rem 1.25rem;margin-bottom:.75rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .25s}
+.list-item:hover{border-color:rgba(201,151,58,.25)}
+.list-item-drag{cursor:grab;color:var(--muted);padding-top:2px;flex-shrink:0}
+.list-item-drag svg{width:16px;height:16px}
+.list-item-body{flex:1;min-width:0}
+.list-item-title{font-size:.9rem;color:var(--cream);font-weight:500;margin-bottom:.2rem}
+.list-item-sub{font-size:.78rem;color:var(--muted)}
+.list-item-actions{display:flex;gap:.5rem;flex-shrink:0}
+.badge{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border-radius:20px;font-weight:600}
+.badge-gold{background:rgba(201,151,58,.15);color:var(--gold);border:1px solid rgba(201,151,58,.25)}
+.badge-blue{background:rgba(74,144,217,.12);color:var(--blue);border:1px solid rgba(74,144,217,.2)}
+.badge-green{background:rgba(61,168,122,.12);color:var(--green);border:1px solid rgba(61,168,122,.2)}
+.badge-red{background:rgba(224,85,85,.12);color:var(--red);border:1px solid rgba(224,85,85,.2)}
+
+/* COLOR SWATCHES */
+.color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem}
+.color-swatch{border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .25s}
+.color-swatch.active{border-color:var(--cream)}
+.color-swatch-top{height:48px}
+.color-swatch-bot{height:20px}
+.color-swatch-label{padding:.35rem .5rem;background:var(--card2);font-size:.65rem;color:var(--muted);text-align:center}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:6px;width:min(580px,95vw);max-height:90vh;overflow-y:auto;transform:translateY(16px) scale(.98);transition:transform .3s var(--ease)}
+.modal-overlay.open .modal{transform:none}
+.modal-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream)}
+.modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;transition:color .25s;padding:.2rem}
+.modal-close:hover{color:var(--red)}
+.modal-body{padding:1.5rem}
+.modal-foot{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.75rem}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:600;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:.75rem 1.1rem;font-size:.82rem;color:var(--cream);display:flex;align-items:center;gap:.6rem;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateX(120%);transition:transform .4s var(--ease),opacity .4s;opacity:0;pointer-events:auto;max-width:300px}
+.toast.show{transform:translateX(0);opacity:1}
+.toast svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;flex-shrink:0}
+.toast.success{border-color:rgba(61,168,122,.3);color:var(--green)}
+.toast.error{border-color:rgba(224,85,85,.3);color:var(--red)}
+.toast.info{border-color:rgba(201,151,58,.3);color:var(--gold)}
+
+/* ACTIVITY FEED */
+.activity-item{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.activity-text{font-size:.82rem;color:var(--text);line-height:1.5}
+.activity-time{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+
+/* PREVIEW FRAME */
+.preview-bar{background:var(--sidebar);border-top:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.preview-url{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:.3rem .8rem;font-size:.78rem;color:var(--muted);flex:1;max-width:400px}
+
+/* RESPONSIVE SIDEBAR */
+@media(max-width:768px){.sidebar{position:fixed;left:0;top:0;bottom:0;z-index:100;transform:translateX(-100%);width:240px!important;transition:transform .35s var(--ease)}.sidebar.open{transform:translateX(0)}.main{margin-left:0!important}}
+
+/* DRAG HIGHLIGHT */
+.list-item.drag-over{border-color:var(--gold);background:rgba(201,151,58,.05)}
+.list-item.dragging{opacity:.4}
+
+/* PASSWORD STRENGTH */
+.pw-strength{height:3px;border-radius:2px;margin-top:.4rem;transition:all .4s}
+
+/* IMAGE UPLOAD */
+.upload-box{border:2px dashed var(--border);border-radius:4px;padding:2rem;text-align:center;cursor:pointer;transition:border-color .3s,background .3s}
+.upload-box:hover{border-color:var(--gold);background:rgba(201,151,58,.04)}
+.upload-box p{font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.upload-box svg{width:32px;height:32px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#c9973a" stroke-width="1.2" opacity=".4"/><rect x="18.5" y="8" width="3" height="24" rx="1.5" fill="#c9973a"/><rect x="10" y="15" width="20" height="3" rx="1.5" fill="#c9973a"/></svg>
+      <div class="login-logo-text">Shiloh Holiness <span>Admin Control Panel</span></div>
+    </div>
+    <h2>Sign In</h2>
+    <p>Enter your admin credentials to access the control panel.</p>
+    <div class="l-field"><label>Username</label><input type="text" id="loginUser" placeholder="admin" value="admin"></div>
+    <div class="l-field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="login-btn" onclick="doLogin()">Sign In to Dashboard</button>
+    <div class="login-err" id="loginErr">Incorrect credentials. Please try again.</div>
+    <div class="login-hint">Default password: <strong>shiloh2025</strong></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#c9973a" stroke-width="1.2" opacity=".5"/><rect x="18.5" y="8" width="3" height="24" rx="1.5" fill="#c9973a"/><rect x="10" y="15" width="20" height="3" rx="1.5" fill="#c9973a"/></svg>
+    <div class="sb-logo-text">Shiloh Admin <span>Control Panel</span></div>
+    <button class="sb-toggle" onclick="toggleSidebar()"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Main</div>
+    <div class="sb-item active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="sb-label">Dashboard</span></div>
+    <div class="sb-section">Content</div>
+    <div class="sb-item" data-page="hero"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="sb-label">Hero Section</span></div>
+    <div class="sb-item" data-page="services"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="sb-label">Services</span></div>
+    <div class="sb-item" data-page="events"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="sb-label">Events</span></div>
+    <div class="sb-item" data-page="sermons"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg><span class="sb-label">Sermons</span></div>
+    <div class="sb-item" data-page="testimonials"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="sb-label">Testimonials</span></div>
+    <div class="sb-section">Church</div>
+    <div class="sb-item" data-page="pastor"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sb-label">Leadership</span></div>
+    <div class="sb-item" data-page="stats"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label">Stats</span></div>
+    <div class="sb-item" data-page="contact"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="sb-label">Contact Info</span></div>
+    <div class="sb-section">Settings</div>
+    <div class="sb-item" data-page="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg><span class="sb-label">Theme & Colors</span></div>
+    <div class="sb-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="sb-label">Site Settings</span></div>
+    <div class="sb-item" data-page="password"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><span class="sb-label">Change Password</span></div>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="sb-avatar">SA</div>
+      <div class="sb-user-info"><div class="sb-user-name">Site Admin</div><div class="sb-user-role">Administrator</div></div>
+      <button class="logout-btn" onclick="doLogout()" title="Sign Out"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Dashboard <span id="pageSub">Overview</span></div>
+    <div class="topbar-actions">
+      <div class="saved-badge" id="savedBadge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Changes saved</div>
+      <button class="preview-btn" onclick="openPreview()"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview Site</button>
+      <button class="publish-btn" onclick="publishAll()"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save &amp; Publish</button>
+    </div>
+  </div>
+  <div class="content" id="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="label">Total Events</div><div class="value" id="ds-events">5</div><div class="sub warn">↑ Upcoming</div></div>
+        <div class="dash-stat"><div class="label">Total Sermons</div><div class="value" id="ds-sermons">9</div><div class="sub">3 series</div></div>
+        <div class="dash-stat"><div class="label">Testimonials</div><div class="value" id="ds-test">4</div><div class="sub">Active on site</div></div>
+        <div class="dash-stat"><div class="label">Prayer Requests</div><div class="value">47</div><div class="sub warn">This month</div></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-head"><div><h3>Quick Actions</h3><p>Common tasks</p></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem">
+            <button class="btn btn-gold" onclick="navTo('events');openEventModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Event</button>
+            <button class="btn btn-outline" onclick="navTo('sermons');openSermonModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Sermon</button>
+            <button class="btn btn-outline" onclick="navTo('testimonials');openTestimonialModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Testimonial</button>
+            <button class="btn btn-outline" onclick="navTo('hero')" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Hero Text</button>
+            <button class="btn btn-outline" onclick="openPreview()" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Preview Website</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Recent Activity</h3><p>Last changes made</p></div></div>
+          <div class="card-body" id="activityFeed">
+            <div class="activity-item"><div class="activity-dot" style="background:var(--gold)"></div><div><div class="activity-text">Hero headline updated</div><div class="activity-time">2 minutes ago</div></div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--green)"></div><div><div class="activity-text">New event "Revival Night" added</div><div class="activity-time">1 hour ago</div></div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--blue)"></div><div><div class="activity-text">Service times updated</div><div class="activity-time">Yesterday</div></div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--gold)"></div><div><div class="activity-text">New sermon uploaded</div><div class="activity-time">2 days ago</div></div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--muted)"></div><div><div class="activity-text">Contact info updated</div><div class="activity-time">3 days ago</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Site Status</h3><p>All systems</p></div></div>
+        <div class="card-body">
+          <div class="toggle-row"><div class="toggle-label">Website Live<small>Site is publicly visible</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Website visibility toggled')"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Sermon Archive Public<small>Allow public access to all sermons</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Sermon archive visibility changed')"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Prayer Request Form<small>Accept new prayer submissions</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Prayer form toggled')"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Event Registration<small>Show register buttons on events</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Event registration toggled')"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Maintenance Mode<small>Show maintenance page to visitors</small></div><label class="toggle"><input type="checkbox" onchange="toast('Maintenance mode toggled','info')"><div class="toggle-slider"></div></label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="page" id="page-hero">
+      <div class="card">
+        <div class="card-head"><div><h3>Hero Section</h3><p>Edit the main banner of your homepage</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Church Name / Headline</label><input type="text" id="h-headline" value="Shiloh Holiness Global Ministry" oninput="liveSync()"></div>
+          <div class="field"><label>Highlighted Word (shown in gold italic)</label><input type="text" id="h-highlight" value="Holiness" oninput="liveSync()"></div>
+          <div class="field"><label>Subtitle / Tagline</label><textarea id="h-sub" oninput="liveSync()">A community rooted in faith, love, and the Word of God — where every soul finds belonging, every life finds purpose, and every heart finds peace.</textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Primary Button Text</label><input type="text" id="h-btn1" value="Join a Service" oninput="liveSync()"></div>
+            <div class="field"><label>Secondary Button Text</label><input type="text" id="h-btn2" value="Learn More" oninput="liveSync()"></div>
+          </div>
+          <div class="field"><label>Eyebrow Text (above headline)</label><input type="text" id="h-eyebrow" value="Welcome to" oninput="liveSync()"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Service Times Ticker</h3><p>Shown in the bar at the bottom of the hero</p></div></div>
+        <div class="card-body">
+          <div class="field-row-3">
+            <div class="field"><label>Ticker Item 1</label><input type="text" id="t1" value="Sunday Worship — 9:00 AM &amp; 11:00 AM" oninput="liveSync()"></div>
+            <div class="field"><label>Ticker Item 2</label><input type="text" id="t2" value="Wednesday Prayer — 6:30 PM" oninput="liveSync()"></div>
+            <div class="field"><label>Ticker Item 3</label><input type="text" id="t3" value="Friday Bible Study — 7:00 PM" oninput="liveSync()"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Scripture Quote (Cross Card)</h3><p>The verse shown on the about section cross card</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Scripture Text</label><input type="text" id="h-verse" value="I can do all things through Christ who strengthens me." oninput="liveSync()"></div>
+          <div class="field"><label>Reference</label><input type="text" id="h-verseref" value="Philippians 4:13" oninput="liveSync()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="page" id="page-services">
+      <div class="card">
+        <div class="card-head"><div><h3>Service Schedule</h3><p>Edit all church service times and descriptions</p></div></div>
+        <div class="card-body" id="servicesEditor"></div>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="page" id="page-events">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Events Manager</h3><p>Add, edit, or remove upcoming events</p></div>
+          <button class="btn btn-gold btn-sm" onclick="openEventModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Event</button>
+        </div>
+        <div class="card-body" id="eventsList"></div>
+      </div>
+    </div>
+
+    <!-- SERMONS -->
+    <div class="page" id="page-sermons">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Sermons Manager</h3><p>Manage your sermon library</p></div>
+          <button class="btn btn-gold btn-sm" onclick="openSermonModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Sermon</button>
+        </div>
+        <div class="card-body" id="sermonsList"></div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="page" id="page-testimonials">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Testimonials</h3><p>Manage member testimonies shown on the site</p></div>
+          <button class="btn btn-gold btn-sm" onclick="openTestimonialModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Testimonial</button>
+        </div>
+        <div class="card-body" id="testimonialsList"></div>
+      </div>
+    </div>
+
+    <!-- PASTOR -->
+    <div class="page" id="page-pastor">
+      <div class="card">
+        <div class="card-head"><div><h3>Leadership / Pastor</h3><p>Edit pastor and leadership information</p></div></div>
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field"><label>Pastor's Full Name</label><input type="text" id="p-name" value="Rev. [Pastor's Name]" oninput="liveSync()"></div>
+            <div class="field"><label>Title</label><input type="text" id="p-title" value="Senior Pastor" oninput="liveSync()"></div>
+          </div>
+          <div class="field"><label>Bio Paragraph 1</label><textarea id="p-bio1" oninput="liveSync()">Our Senior Pastor leads Shiloh Holiness Global Ministry with a heart burning for God's presence and a deep passion for souls. With years of faithful ministry, our pastor carries a vision to see revival in every community we touch.</textarea></div>
+          <div class="field"><label>Bio Paragraph 2</label><textarea id="p-bio2" oninput="liveSync()">Under anointed leadership, our church family has grown in holiness, unity, and Kingdom impact — going beyond our walls to serve our city and the world.</textarea></div>
+          <div class="field"><label>Photo Upload</label>
+            <div class="upload-box" onclick="toast('Photo upload coming soon','info')">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p>Click to upload pastor photo (JPG, PNG — max 5MB)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Leadership Team</h3><p>Add additional leaders</p></div><button class="btn btn-outline btn-sm" onclick="toast('Leader added','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Leader</button></div>
+        <div class="card-body">
+          <div class="list-item"><div class="list-item-body"><div class="list-item-title">Rev. [Pastor's Name]</div><div class="list-item-sub">Senior Pastor · Preaching &amp; Vision</div></div><span class="badge badge-gold">Senior</span></div>
+          <div class="list-item"><div class="list-item-body"><div class="list-item-title">[Associate Pastor]</div><div class="list-item-sub">Associate Pastor · Pastoral Care</div></div><span class="badge badge-blue">Associate</span></div>
+          <div class="list-item"><div class="list-item-body"><div class="list-item-title">[Youth Pastor]</div><div class="list-item-sub">Youth Minister · Ages 13–25</div></div><span class="badge badge-green">Youth</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="page" id="page-stats">
+      <div class="card">
+        <div class="card-head"><div><h3>Statistics Counter</h3><p>The animated numbers shown on the homepage</p></div></div>
+        <div class="card-body">
+          <div class="card-grid">
+            <div class="field"><label>Members &amp; Families (number)</label><input type="number" id="st-members" value="2500" oninput="liveSync()"></div>
+            <div class="field"><label>Members Label</label><input type="text" id="st-members-l" value="Members &amp; Families" oninput="liveSync()"></div>
+            <div class="field"><label>Years of Ministry</label><input type="number" id="st-years" value="18" oninput="liveSync()"></div>
+            <div class="field"><label>Years Label</label><input type="text" id="st-years-l" value="Years of Ministry" oninput="liveSync()"></div>
+            <div class="field"><label>Nations Reached</label><input type="number" id="st-nations" value="12" oninput="liveSync()"></div>
+            <div class="field"><label>Nations Label</label><input type="text" id="st-nations-l" value="Nations Reached" oninput="liveSync()"></div>
+            <div class="field"><label>Souls Baptised</label><input type="number" id="st-baptised" value="350" oninput="liveSync()"></div>
+            <div class="field"><label>Baptised Label</label><input type="text" id="st-baptised-l" value="Souls Baptised" oninput="liveSync()"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="page" id="page-contact">
+      <div class="card">
+        <div class="card-head"><div><h3>Contact Information</h3><p>Displayed in the Contact section and footer</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Physical Address</label><input type="text" id="c-addr" value="123 Faith Avenue, Nairobi, Kenya" oninput="liveSync()"></div>
+          <div class="field-row">
+            <div class="field"><label>Phone Number</label><input type="text" id="c-phone" value="+254 700 000 000" oninput="liveSync()"></div>
+            <div class="field"><label>Email Address</label><input type="email" id="c-email" value="info@shilohholiness.org" oninput="liveSync()"></div>
+          </div>
+          <div class="field"><label>Google Maps Link</label><input type="url" id="c-map" value="https://maps.google.com/?q=Nairobi+Kenya" oninput="liveSync()"></div>
+          <div class="field-row">
+            <div class="field"><label>Office Hours (Weekdays)</label><input type="text" id="c-hrs1" value="Mon – Fri: 9:00 AM – 5:00 PM" oninput="liveSync()"></div>
+            <div class="field"><label>Office Hours (Weekend)</label><input type="text" id="c-hrs2" value="Saturday: 10:00 AM – 2:00 PM" oninput="liveSync()"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Social Media Links</h3><p>Update your church social media URLs</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Facebook Page URL</label><input type="url" id="s-fb" value="https://facebook.com/shilohholiness" oninput="liveSync()"></div>
+          <div class="field"><label>YouTube Channel URL</label><input type="url" id="s-yt" value="https://youtube.com/shilohholiness" oninput="liveSync()"></div>
+          <div class="field"><label>Instagram Profile URL</label><input type="url" id="s-ig" value="https://instagram.com/shilohholiness" oninput="liveSync()"></div>
+          <div class="field"><label>WhatsApp Community Link</label><input type="url" id="s-wa" value="" oninput="liveSync()" placeholder="https://chat.whatsapp.com/..."></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME -->
+    <div class="page" id="page-theme">
+      <div class="card">
+        <div class="card-head"><div><h3>Color Theme</h3><p>Choose your site's color palette</p></div></div>
+        <div class="card-body">
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.25rem">Select a preset theme or customize your own accent color below.</p>
+          <div class="color-grid" id="colorSwatches"></div>
+          <div style="margin-top:1.5rem;display:flex;align-items:center;gap:1rem">
+            <div class="field" style="margin:0;flex:1"><label>Custom Accent Color</label><input type="color" id="customColor" value="#c9973a" onchange="applyCustomColor(this.value)"></div>
+            <div class="field" style="margin:0;flex:1"><label>Custom Dark Color</label><input type="color" id="customDark" value="#0d1b2e" onchange="liveSync()"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Typography</h3><p>Font style options</p></div></div>
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field"><label>Display Font</label><select id="fontDisplay" onchange="liveSync()"><option value="Cormorant Garamond">Cormorant Garamond (Current)</option><option value="Playfair Display">Playfair Display</option><option value="EB Garamond">EB Garamond</option><option value="Lora">Lora</option></select></div>
+            <div class="field"><label>Body Font</label><select id="fontBody" onchange="liveSync()"><option value="Jost">Jost (Current)</option><option value="Lato">Lato</option><option value="Source Sans Pro">Source Sans Pro</option><option value="Nunito">Nunito</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Layout &amp; Spacing</h3></div></div>
+        <div class="card-body">
+          <div class="toggle-row"><div class="toggle-label">Show Particle Animation in Hero<small>Floating gold particles effect</small></div><label class="toggle"><input type="checkbox" checked onchange="liveSync()"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Show Stats Counter Section<small>Members, years, nations, baptised</small></div><label class="toggle"><input type="checkbox" checked onchange="liveSync()"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Show Testimonials Slider<small>Member testimonies section</small></div><label class="toggle"><input type="checkbox" checked onchange="liveSync()"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Show Giving Section<small>Online giving / M-Pesa section</small></div><label class="toggle"><input type="checkbox" checked onchange="liveSync()"><div class="toggle-slider"></div></label></div>
+          <div class="toggle-row"><div class="toggle-label">Show Prayer Request Form<small>Allow prayer submissions</small></div><label class="toggle"><input type="checkbox" checked onchange="liveSync()"><div class="toggle-slider"></div></label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SITE SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="card">
+        <div class="card-head"><div><h3>Site Settings</h3><p>General configuration</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Church Full Name</label><input type="text" id="ss-name" value="Shiloh Holiness Global Ministry" oninput="liveSync()"></div>
+          <div class="field"><label>Church Tagline</label><input type="text" id="ss-tag" value="Walking in Holiness, Reaching the Nations" oninput="liveSync()"></div>
+          <div class="field"><label>About Section — Heading</label><input type="text" id="ss-about-h" value="A Place of Holiness, Hope &amp; Healing" oninput="liveSync()"></div>
+          <div class="field"><label>About Section — Paragraph 1</label><textarea id="ss-about1" oninput="liveSync()">Shiloh Holiness Global Ministry is a Christ-centered church dedicated to worshipping God in spirit and in truth. Founded on the bedrock of Scripture, we are called to make disciples, transform communities, and carry the Gospel to the ends of the earth.</textarea></div>
+          <div class="field"><label>About Section — Paragraph 2</label><textarea id="ss-about2" oninput="liveSync()">We believe that every person is uniquely created by God with a purpose. Our ministry reaches across borders, cultures, and generations — uniting believers in holiness, prayer, and compassionate service.</textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Footer Copyright Text</label><input type="text" id="ss-copy" value="© 2025 Shiloh Holiness Global Ministry. All rights reserved." oninput="liveSync()"></div>
+            <div class="field"><label>Established Year</label><input type="text" id="ss-year" value="2007" oninput="liveSync()"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Giving / M-Pesa Settings</h3></div></div>
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field"><label>M-Pesa Paybill Number</label><input type="text" id="g-paybill" value="000000" oninput="liveSync()"></div>
+            <div class="field"><label>M-Pesa Account Name</label><input type="text" id="g-account" value="SHILOH" oninput="liveSync()"></div>
+          </div>
+          <div class="field"><label>Giving Section Tagline</label><input type="text" id="g-tag" value="Your generosity fuels missions, community outreach, and the work of God in our city and beyond." oninput="liveSync()"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>SEO &amp; Meta</h3><p>Search engine settings</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Page Title (Browser Tab)</label><input type="text" id="seo-title" value="Shiloh Holiness Global Ministry" oninput="liveSync()"></div>
+          <div class="field"><label>Meta Description</label><textarea id="seo-desc" oninput="liveSync()">Shiloh Holiness Global Ministry — a Christ-centered church in Nairobi, Kenya, reaching the nations through prayer, worship, and the Word of God.</textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="page" id="page-password">
+      <div class="card" style="max-width:500px">
+        <div class="card-head"><div><h3>Change Admin Password</h3><p>Update your login credentials</p></div></div>
+        <div class="card-body">
+          <div class="field"><label>Current Password</label><input type="password" id="pw-cur" placeholder="••••••••"></div>
+          <div class="field"><label>New Password</label><input type="password" id="pw-new" placeholder="••••••••" oninput="checkPwStrength()"></div>
+          <div class="pw-strength" id="pwStrength"></div>
+          <div class="field" style="margin-top:.75rem"><label>Confirm New Password</label><input type="password" id="pw-conf" placeholder="••••••••"></div>
+          <button class="btn btn-gold" style="margin-top:.5rem" onclick="changePassword()">Update Password</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end app -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head"><h3 id="modalTitle">Add Event</h3><button class="modal-close" onclick="closeModalBtn()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toasts"></div>
+
+<script>
+// ─── STATE ───
+const DEFAULT_PW = 'shiloh2025';
+let state = {
+  events: [
+    {id:1,month:'May',day:'04',title:'Prayer & Revival Night',time:'7:00 PM',location:'Main Sanctuary',desc:'An evening of extended worship and powerful intercession for our nation and the nations.',badge:'Special',active:true},
+    {id:2,month:'May',day:'11',title:'Youth Sunday Service',time:'9:00 AM & 11:00 AM',location:'Sanctuary',desc:'Young people take the pulpit, lead the praise team, and call the altar call!',badge:'Monthly',active:true},
+    {id:3,month:'May',day:'18',title:'Community Outreach & Food Drive',time:'10:00 AM',location:'Church Grounds',desc:'Serving our neighbours with love — food, prayer, and compassion.',badge:'Outreach',active:true},
+    {id:4,month:'Jun',day:'07',title:'Annual Holiness Convention',time:'All Day',location:'Main Sanctuary',desc:'Three days of intensive teaching, worship, and fire from the Lord.',badge:'Annual',active:true},
+    {id:5,month:'Jun',day:'22',title:'Water Baptism Service',time:'11:00 AM',location:'Sanctuary',desc:'Celebrating new life in Christ. Register to be baptised.',badge:'Quarterly',active:true},
+  ],
+  sermons: [
+    {id:1,title:'Walking in the Spirit Daily',date:'Apr 27, 2025',duration:'42 min',category:'Recent',speaker:'Senior Pastor',desc:'What it means to be led by the Holy Spirit in every area of life.'},
+    {id:2,title:'The Power of Surrendered Prayer',date:'Apr 20, 2025',duration:'38 min',category:'Recent',speaker:'Senior Pastor',desc:'How surrender unlocks heaven\'s response to our deepest needs.'},
+    {id:3,title:'Holiness Is Not Optional',date:'Apr 13, 2025',duration:'51 min',category:'Recent',speaker:'Senior Pastor',desc:'Scripture calls every believer to a radical, holy standard of living.'},
+    {id:4,title:'Fruit of the Spirit',date:'Series · 6 Parts',duration:'6 messages',category:'Series',speaker:'Senior Pastor',desc:'Walking through Galatians 5 — what the Spirit produces in a yielded life.'},
+    {id:5,title:'Armour of God',date:'Series · 4 Parts',duration:'4 messages',category:'Series',speaker:'Senior Pastor',desc:'Ephesians 6 unpacked — equipping believers for spiritual warfare.'},
+    {id:6,title:'By His Stripes We Are Healed',date:'Topic: Healing',duration:'44 min',category:'Topical',speaker:'Senior Pastor',desc:'Isaiah 53 and the full redemption Christ purchased for our bodies.'},
+  ],
+  testimonials: [
+    {id:1,text:'I walked into Shiloh broken and lost. Through the prayers of this family, God restored my marriage, my health, and my hope. This church is truly a place of miracles.',author:'Grace M.',since:'2019',active:true},
+    {id:2,text:'The Bible teaching here transformed how I read Scripture. I\'ve grown more in two years at Shiloh than in twenty years of church-going. God\'s Word is alive.',author:'David K.',since:'2022',active:true},
+    {id:3,text:'When I was diagnosed with cancer, the prayer warriors at Shiloh stood with me. I am healed today — a walking testimony to the power of God.',author:'Esther W.',since:'2020',active:true},
+    {id:4,text:'Shiloh\'s Youth Ministry gave my teenagers a foundation in faith at the exact moment they needed it most. Pastors who truly care about the next generation.',author:'Samuel O.',since:'2021',active:true},
+  ],
+  services: [
+    {id:1,day:'Sunday',name:'Morning Worship',time:'9:00 AM',desc:'Intimate worship and the Word — perfect for families and first-time visitors.'},
+    {id:2,day:'Sunday',name:'Main Worship Service',time:'11:00 AM',desc:'Our flagship Sunday celebration with vibrant praise and powerful preaching.'},
+    {id:3,day:'Wednesday',name:'Prayer & Fasting',time:'6:30 PM',desc:'A midweek gathering devoted to intercession and seeking the face of God.'},
+    {id:4,day:'Friday',name:'Bible Study',time:'7:00 PM',desc:'In-depth, verse-by-verse teaching that equips you for everyday life in Christ.'},
+  ],
+  password: DEFAULT_PW,
+};
+
+// Load from localStorage
+try { const s = localStorage.getItem('shilohAdminState'); if(s) state = {...state, ...JSON.parse(s)}; } catch(e){}
+
+function save() {
+  try { localStorage.setItem('shilohAdminState', JSON.stringify(state)); } catch(e){}
+  showSaved();
+}
+
+// ─── LOGIN ───
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const stored = localStorage.getItem('shilohAdminPw') || DEFAULT_PW;
+  if((u === 'admin' || u === 'Admin') && p === stored) {
+    document.getElementById('loginScreen').style.animation = 'fadeUp .4s reverse both';
+    setTimeout(() => {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+    }, 350);
+    toast('Welcome back, Admin!', 'success');
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('loginPass').value = '';
+  }
+}
+function doLogout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginScreen').style.animation = 'fadeUp .5s both';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginErr').style.display = 'none';
+}
+
+// ─── SIDEBAR ───
+let sidebarCollapsed = false;
+function toggleSidebar() {
+  sidebarCollapsed = !sidebarCollapsed;
+  document.getElementById('sidebar').classList.toggle('collapsed', sidebarCollapsed);
+}
+document.querySelectorAll('.sb-item').forEach(item => {
+  item.addEventListener('click', () => navTo(item.dataset.page));
+});
+function navTo(page) {
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.toggle('active', i.dataset.page === page));
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+  const titles = {dashboard:'Dashboard',hero:'Hero Section',services:'Service Times',events:'Events Manager',sermons:'Sermons',testimonials:'Testimonials',pastor:'Leadership',stats:'Statistics',contact:'Contact Info',theme:'Theme & Colors',settings:'Site Settings',password:'Change Password'};
+  const subs = {dashboard:'Overview',hero:'Edit homepage banner',services:'Manage services',events:'Upcoming events',sermons:'Sermon library',testimonials:'Member stories',pastor:'Pastor & leadership',stats:'Counter numbers',contact:'Church details',theme:'Colors & fonts',settings:'General config',password:'Security'};
+  document.getElementById('pageTitle').innerHTML = (titles[page]||page) + ' <span>' + (subs[page]||'') + '</span>';
+  if(page === 'events') renderEvents();
+  if(page === 'sermons') renderSermons();
+  if(page === 'testimonials') renderTestimonials();
+  if(page === 'services') renderServices();
+}
+
+// ─── PUBLISH ───
+function publishAll() {
+  // Gather all field values into state for site to read
+  const fields = {
+    'h-headline':'heroHeadline','h-highlight':'heroHighlight','h-sub':'heroSub',
+    'h-btn1':'heroBt1','h-btn2':'heroBt2','h-eyebrow':'heroEyebrow',
+    't1':'ticker1','t2':'ticker2','t3':'ticker3',
+    'h-verse':'verse','h-verseref':'verseRef',
+    'p-name':'pastorName','p-title':'pastorTitle','p-bio1':'pastorBio1','p-bio2':'pastorBio2',
+    'st-members':'statMembers','st-years':'statYears','st-nations':'statNations','st-baptised':'statBaptised',
+    'st-members-l':'statMembersL','st-years-l':'statYearsL','st-nations-l':'statNationsL','st-baptised-l':'statBaptisedL',
+    'c-addr':'contactAddr','c-phone':'contactPhone','c-email':'contactEmail','c-map':'contactMap','c-hrs1':'contactHrs1','c-hrs2':'contactHrs2',
+    's-fb':'socialFb','s-yt':'socialYt','s-ig':'socialIg','s-wa':'socialWa',
+    'ss-name':'siteName','ss-tag':'siteTag','ss-about1':'aboutP1','ss-about2':'aboutP2','ss-copy':'copyright','ss-year':'estYear',
+    'g-paybill':'mpesaPaybill','g-account':'mpesaAccount','g-tag':'givingTag',
+    'seo-title':'seoTitle','seo-desc':'seoDesc',
+  };
+  Object.entries(fields).forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    if(el) state[key] = el.value;
+  });
+  save();
+  addActivity('Site published — all changes saved');
+  toast('All changes published to site!', 'success');
+  document.getElementById('ds-events').textContent = state.events.filter(e=>e.active).length;
+  document.getElementById('ds-sermons').textContent = state.sermons.length;
+  document.getElementById('ds-test').textContent = state.testimonials.filter(t=>t.active).length;
+}
+function liveSync() { /* real-time feel — debounced save */ clearTimeout(window._st); window._st = setTimeout(publishAll, 1200); }
+function showSaved() {
+  const b = document.getElementById('savedBadge');
+  b.classList.add('show');
+  clearTimeout(window._sb);
+  window._sb = setTimeout(() => b.classList.remove('show'), 2200);
+}
+function openPreview() { window.open('shiloh-holiness.html', '_blank'); toast('Opening preview…', 'info'); }
+
+// ─── EVENTS ───
+function renderEvents() {
+  const el = document.getElementById('eventsList');
+  if(!el) return;
+  if(!state.events.length) { el.innerHTML = '<p style="color:var(--muted);font-size:.85rem">No events yet. Click "Add Event" to create one.</p>'; return; }
+  el.innerHTML = state.events.map(e => `
+    <div class="list-item" id="ev-${e.id}">
+      <div class="list-item-body">
+        <div class="list-item-title">${e.title}</div>
+        <div class="list-item-sub">${e.month} ${e.day} · ${e.time} · ${e.location}</div>
+      </div>
+      <span class="badge ${e.badge==='Special'||e.badge==='Outreach'||e.badge==='Annual'?'badge-gold':'badge-blue'}">${e.badge}</span>
+      <div class="list-item-actions">
+        <button class="btn btn-outline btn-sm" onclick="openEventModal(${e.id})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteEvent(${e.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+function openEventModal(id) {
+  const ev = id ? state.events.find(e=>e.id===id) : null;
+  document.getElementById('modalTitle').textContent = ev ? 'Edit Event' : 'Add New Event';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="field-row"><div class="field"><label>Month</label><input type="text" id="ev-month" value="${ev?ev.month:'Jun'}" placeholder="May"></div><div class="field"><label>Day</label><input type="text" id="ev-day" value="${ev?ev.day:'01'}" placeholder="15"></div></div>
+    <div class="field"><label>Event Title</label><input type="text" id="ev-title" value="${ev?ev.title:''}" placeholder="Revival Night"></div>
+    <div class="field-row"><div class="field"><label>Time</label><input type="text" id="ev-time" value="${ev?ev.time:'7:00 PM'}" placeholder="7:00 PM"></div><div class="field"><label>Location</label><input type="text" id="ev-loc" value="${ev?ev.location:'Main Sanctuary'}" placeholder="Sanctuary"></div></div>
+    <div class="field"><label>Description</label><textarea id="ev-desc" rows="3" placeholder="Describe the event…">${ev?ev.desc:''}</textarea></div>
+    <div class="field"><label>Badge Type</label><select id="ev-badge"><option ${ev&&ev.badge==='Special'?'selected':''}>Special</option><option ${ev&&ev.badge==='Monthly'?'selected':''}>Monthly</option><option ${ev&&ev.badge==='Outreach'?'selected':''}>Outreach</option><option ${ev&&ev.badge==='Annual'?'selected':''}>Annual</option><option ${ev&&ev.badge==='Quarterly'?'selected':''}>Quarterly</option></select></div>
+  `;
+  document.getElementById('modalFoot').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button>
+    <button class="btn btn-gold" onclick="saveEvent(${ev?ev.id:'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${ev?'Update Event':'Add Event'}</button>
+  `;
+  openModal();
+}
+function saveEvent(id) {
+  const ev = {
+    id: id || Date.now(),
+    month: document.getElementById('ev-month').value,
+    day: document.getElementById('ev-day').value,
+    title: document.getElementById('ev-title').value,
+    time: document.getElementById('ev-time').value,
+    location: document.getElementById('ev-loc').value,
+    desc: document.getElementById('ev-desc').value,
+    badge: document.getElementById('ev-badge').value,
+    active: true,
+  };
+  if(!ev.title) { toast('Please enter a title','error'); return; }
+  if(id) { const i = state.events.findIndex(e=>e.id===id); if(i>=0) state.events[i]=ev; }
+  else state.events.push(ev);
+  save(); renderEvents(); closeModalBtn();
+  addActivity(`Event "${ev.title}" ${id?'updated':'added'}`);
+  toast(`Event ${id?'updated':'added'} successfully!`, 'success');
+}
+function deleteEvent(id) {
+  const ev = state.events.find(e=>e.id===id);
+  if(!confirm(`Delete "${ev?.title}"? This cannot be undone.`)) return;
+  state.events = state.events.filter(e=>e.id!==id);
+  save(); renderEvents();
+  addActivity(`Event "${ev?.title}" deleted`);
+  toast('Event deleted.', 'info');
+}
+
+// ─── SERMONS ───
+function renderSermons() {
+  const el = document.getElementById('sermonsList');
+  if(!el) return;
+  if(!state.sermons.length) { el.innerHTML = '<p style="color:var(--muted);font-size:.85rem">No sermons yet. Click "Add Sermon" to create one.</p>'; return; }
+  const cats = [...new Set(state.sermons.map(s=>s.category))];
+  el.innerHTML = cats.map(cat => `
+    <div style="margin-bottom:1.25rem">
+      <div style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">${cat}</div>
+      ${state.sermons.filter(s=>s.category===cat).map(s=>`
+        <div class="list-item">
+          <div class="list-item-body">
+            <div class="list-item-title">${s.title}</div>
+            <div class="list-item-sub">${s.date} · ${s.duration} · ${s.speaker}</div>
+          </div>
+          <span class="badge ${s.category==='Recent'?'badge-green':s.category==='Series'?'badge-blue':'badge-gold'}">${s.category}</span>
+          <div class="list-item-actions">
+            <button class="btn btn-outline btn-sm" onclick="openSermonModal(${s.id})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSermon(${s.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Delete</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+function openSermonModal(id) {
+  const s = id ? state.sermons.find(x=>x.id===id) : null;
+  document.getElementById('modalTitle').textContent = s ? 'Edit Sermon' : 'Add New Sermon';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="field"><label>Sermon Title</label><input type="text" id="sm-title" value="${s?s.title:''}" placeholder="Walking in the Spirit"></div>
+    <div class="field-row">
+      <div class="field"><label>Date / Label</label><input type="text" id="sm-date" value="${s?s.date:''}" placeholder="Apr 27, 2025"></div>
+      <div class="field"><label>Duration</label><input type="text" id="sm-dur" value="${s?s.duration:''}" placeholder="42 min"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Speaker</label><input type="text" id="sm-spk" value="${s?s.speaker:'Senior Pastor'}" placeholder="Senior Pastor"></div>
+      <div class="field"><label>Category</label><select id="sm-cat"><option ${s&&s.category==='Recent'?'selected':''}>Recent</option><option ${s&&s.category==='Series'?'selected':''}>Series</option><option ${s&&s.category==='Topical'?'selected':''}>Topical</option></select></div>
+    </div>
+    <div class="field"><label>Description</label><textarea id="sm-desc" rows="3" placeholder="Brief description of the sermon…">${s?s.desc:''}</textarea></div>
+    <div class="field"><label>YouTube / Video URL (optional)</label><input type="url" id="sm-url" value="${s?s.url||'':''}" placeholder="https://youtube.com/..."></div>
+  `;
+  document.getElementById('modalFoot').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button>
+    <button class="btn btn-gold" onclick="saveSermon(${s?s.id:'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${s?'Update Sermon':'Add Sermon'}</button>
+  `;
+  openModal();
+}
+function saveSermon(id) {
+  const s = {id:id||Date.now(),title:document.getElementById('sm-title').value,date:document.getElementById('sm-date').value,duration:document.getElementById('sm-dur').value,speaker:document.getElementById('sm-spk').value,category:document.getElementById('sm-cat').value,desc:document.getElementById('sm-desc').value,url:document.getElementById('sm-url').value};
+  if(!s.title){toast('Please enter a title','error');return;}
+  if(id){const i=state.sermons.findIndex(x=>x.id===id);if(i>=0)state.sermons[i]=s;}else state.sermons.push(s);
+  save();renderSermons();closeModalBtn();
+  addActivity(`Sermon "${s.title}" ${id?'updated':'added'}`);
+  toast(`Sermon ${id?'updated':'added'}!`,'success');
+}
+function deleteSermon(id){
+  const s=state.sermons.find(x=>x.id===id);
+  if(!confirm(`Delete "${s?.title}"?`))return;
+  state.sermons=state.sermons.filter(x=>x.id!==id);
+  save();renderSermons();
+  addActivity(`Sermon "${s?.title}" deleted`);
+  toast('Sermon deleted.','info');
+}
+
+// ─── TESTIMONIALS ───
+function renderTestimonials() {
+  const el = document.getElementById('testimonialsList');
+  if(!el) return;
+  el.innerHTML = state.testimonials.map(t => `
+    <div class="list-item">
+      <div class="list-item-body">
+        <div class="list-item-title">${t.author} <span style="font-weight:400;color:var(--muted)">· since ${t.since}</span></div>
+        <div class="list-item-sub" style="margin-top:.3rem;line-height:1.5">${t.text.substring(0,100)}…</div>
+      </div>
+      <label class="toggle" style="flex-shrink:0" title="Toggle visibility"><input type="checkbox" ${t.active?'checked':''} onchange="toggleTestimonial(${t.id},this.checked)"><div class="toggle-slider"></div></label>
+      <div class="list-item-actions">
+        <button class="btn btn-outline btn-sm" onclick="openTestimonialModal(${t.id})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTestimonial(${t.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></button>
+      </div>
+    </div>
+  `).join('');
+}
+function openTestimonialModal(id) {
+  const t = id ? state.testimonials.find(x=>x.id===id) : null;
+  document.getElementById('modalTitle').textContent = t ? 'Edit Testimonial' : 'Add Testimonial';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="field"><label>Member Name</label><input type="text" id="tm-author" value="${t?t.author:''}" placeholder="Grace M."></div>
+    <div class="field"><label>Member Since (Year)</label><input type="text" id="tm-since" value="${t?t.since:new Date().getFullYear()}" placeholder="2022"></div>
+    <div class="field"><label>Testimony Text</label><textarea id="tm-text" rows="5" placeholder="Write their testimony here…">${t?t.text:''}</textarea></div>
+  `;
+  document.getElementById('modalFoot').innerHTML = `
+    <button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button>
+    <button class="btn btn-gold" onclick="saveTestimonial(${t?t.id:'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${t?'Update':'Add Testimonial'}</button>
+  `;
+  openModal();
+}
+function saveTestimonial(id) {
+  const t={id:id||Date.now(),author:document.getElementById('tm-author').value,since:document.getElementById('tm-since').value,text:document.getElementById('tm-text').value,active:true};
+  if(!t.author||!t.text){toast('Name and testimony are required','error');return;}
+  if(id){const i=state.testimonials.findIndex(x=>x.id===id);if(i>=0)state.testimonials[i]={...state.testimonials[i],...t};}else state.testimonials.push(t);
+  save();renderTestimonials();closeModalBtn();
+  addActivity(`Testimonial from ${t.author} ${id?'updated':'added'}`);
+  toast(`Testimonial ${id?'updated':'added'}!`,'success');
+}
+function deleteTestimonial(id){
+  if(!confirm('Delete this testimonial?'))return;
+  state.testimonials=state.testimonials.filter(x=>x.id!==id);
+  save();renderTestimonials();toast('Testimonial deleted.','info');
+}
+function toggleTestimonial(id,val){
+  const t=state.testimonials.find(x=>x.id===id);if(t)t.active=val;
+  save();toast(val?'Testimonial made visible':'Testimonial hidden','info');
+}
+
+// ─── SERVICES ───
+function renderServices() {
+  const el = document.getElementById('servicesEditor');
+  if(!el) return;
+  el.innerHTML = state.services.map((s,i) => `
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:1.25rem;margin-bottom:1rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600">${s.day} Service</div>
+        <button class="btn btn-danger btn-sm" onclick="deleteService(${s.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Remove</button>
+      </div>
+      <div class="field-row-3" style="margin-bottom:0">
+        <div class="field"><label>Day</label><select onchange="state.services[${i}].day=this.value;save()"><option ${s.day==='Sunday'?'selected':''}>Sunday</option><option ${s.day==='Monday'?'selected':''}>Monday</option><option ${s.day==='Tuesday'?'selected':''}>Tuesday</option><option ${s.day==='Wednesday'?'selected':''}>Wednesday</option><option ${s.day==='Thursday'?'selected':''}>Thursday</option><option ${s.day==='Friday'?'selected':''}>Friday</option><option ${s.day==='Saturday'?'selected':''}>Saturday</option></select></div>
+        <div class="field"><label>Service Name</label><input type="text" value="${s.name}" oninput="state.services[${i}].name=this.value;save()"></div>
+        <div class="field"><label>Time</label><input type="text" value="${s.time}" oninput="state.services[${i}].time=this.value;save()"></div>
+      </div>
+      <div class="field" style="margin:0"><label>Description</label><textarea rows="2" oninput="state.services[${i}].desc=this.value;save()">${s.desc}</textarea></div>
+    </div>
+  `).join('') + `<button class="btn btn-gold" onclick="addService()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Service</button>`;
+}
+function addService() {
+  state.services.push({id:Date.now(),day:'Sunday',name:'New Service',time:'9:00 AM',desc:'Service description here.'});
+  save();renderServices();addActivity('New service time added');toast('Service added!','success');
+}
+function deleteService(id){
+  state.services=state.services.filter(s=>s.id!==id);
+  save();renderServices();toast('Service removed.','info');
+}
+
+// ─── THEME SWATCHES ───
+const themes=[
+  {name:'Royal Gold',accent:'#c9973a',dark:'#0d1b2e'},
+  {name:'Royal Purple',accent:'#8b5cf6',dark:'#1e1b4b'},
+  {name:'Deep Crimson',accent:'#dc2626',dark:'#1c0a0a'},
+  {name:'Forest Green',accent:'#059669',dark:'#0a1f15'},
+  {name:'Ocean Blue',accent:'#0ea5e9',dark:'#0c1a2e'},
+];
+(function buildSwatches(){
+  const c=document.getElementById('colorSwatches');
+  if(!c)return;
+  themes.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='color-swatch';
+    d.innerHTML=`<div class="color-swatch-top" style="background:${t.accent}"></div><div class="color-swatch-bot" style="background:${t.dark}"></div><div class="color-swatch-label">${t.name}</div>`;
+    d.onclick=()=>{document.querySelectorAll('.color-swatch').forEach(x=>x.classList.remove('active'));d.classList.add('active');document.getElementById('customColor').value=t.accent;document.getElementById('customDark').value=t.dark;toast(`Theme "${t.name}" selected`,'success');addActivity(`Theme changed to "${t.name}"`)};
+    if(t.name==='Royal Gold')d.classList.add('active');
+    c.appendChild(d);
+  });
+})();
+function applyCustomColor(val){toast('Custom color applied — save & preview to see changes','info');}
+
+// ─── PASSWORD ───
+function checkPwStrength(){
+  const v=document.getElementById('pw-new').value,el=document.getElementById('pwStrength');
+  let score=0;if(v.length>7)score++;if(/[A-Z]/.test(v))score++;if(/[0-9]/.test(v))score++;if(/[^a-zA-Z0-9]/.test(v))score++;
+  const cols=['var(--red)','#e08c30','#d4c030','var(--green)'];
+  el.style.width=(score*25)+'%';el.style.background=cols[score-1]||'var(--border)';
+}
+function changePassword(){
+  const cur=document.getElementById('pw-cur').value,nw=document.getElementById('pw-new').value,cf=document.getElementById('pw-conf').value;
+  const stored=localStorage.getItem('shilohAdminPw')||DEFAULT_PW;
+  if(cur!==stored){toast('Current password is incorrect','error');return;}
+  if(nw.length<6){toast('New password must be at least 6 characters','error');return;}
+  if(nw!==cf){toast('Passwords do not match','error');return;}
+  localStorage.setItem('shilohAdminPw',nw);
+  state.password=nw;
+  ['pw-cur','pw-new','pw-conf'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pwStrength').style.width='0';
+  addActivity('Admin password changed');
+  toast('Password updated successfully!','success');
+}
+
+// ─── MODAL ───
+function openModal(){document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalBtn()}
+function closeModalBtn(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+
+// ─── TOASTS ───
+function toast(msg, type='success'){
+  const c=document.getElementById('toasts');
+  const t=document.createElement('div');
+  const icons={success:'<polyline points="20 6 9 17 4 12"/>',error:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'};
+  t.className=`toast ${type}`;
+  t.innerHTML=`<svg viewBox="0 0 24 24">${icons[type]||icons.success}</svg>${msg}`;
+  c.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),500)},3000);
+}
+
+// ─── ACTIVITY ───
+function addActivity(text){
+  const feed=document.getElementById('activityFeed');
+  if(!feed)return;
+  const colors=['var(--gold)','var(--green)','var(--blue)','var(--red)'];
+  const col=colors[Math.floor(Math.random()*colors.length)];
+  const item=document.createElement('div');
+  item.className='activity-item';
+  item.style.animation='fadeUp .4s var(--ease) both';
+  item.innerHTML=`<div class="activity-dot" style="background:${col}"></div><div><div class="activity-text">${text}</div><div class="activity-time">Just now</div></div>`;
+  feed.insertBefore(item,feed.firstChild);
+  if(feed.children.length>8)feed.removeChild(feed.lastChild);
+}
+
+// ─── INIT ───
+window.addEventListener('load',()=>{
+  // Restore saved field values
+  const fieldMap={
+    'h-headline':'heroHeadline','h-highlight':'heroHighlight','h-sub':'heroSub','h-btn1':'heroBt1','h-btn2':'heroBt2','h-eyebrow':'heroEyebrow',
+    't1':'ticker1','t2':'ticker2','t3':'ticker3','h-verse':'verse','h-verseref':'verseRef',
+    'p-name':'pastorName','p-title':'pastorTitle','p-bio1':'pastorBio1','p-bio2':'pastorBio2',
+    'st-members':'statMembers','st-years':'statYears','st-nations':'statNations','st-baptised':'statBaptised',
+    'st-members-l':'statMembersL','st-years-l':'statYearsL','st-nations-l':'statNationsL','st-baptised-l':'statBaptisedL',
+    'c-addr':'contactAddr','c-phone':'contactPhone','c-email':'contactEmail','c-map':'contactMap','c-hrs1':'contactHrs1','c-hrs2':'contactHrs2',
+    's-fb':'socialFb','s-yt':'socialYt','s-ig':'socialIg','s-wa':'socialWa',
+    'ss-name':'siteName','ss-tag':'siteTag','ss-about1':'aboutP1','ss-about2':'aboutP2','ss-copy':'copyright','ss-year':'estYear',
+    'g-paybill':'mpesaPaybill','g-account':'mpesaAccount','g-tag':'givingTag',
+    'seo-title':'seoTitle','seo-desc':'seoDesc',
+  };
+  Object.entries(fieldMap).forEach(([elId,key])=>{
+    const el=document.getElementById(elId);
+    if(el&&state[key]!==undefined)el.value=state[key];
+  });
+  // Keyboard shortcut
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();publishAll()}});
+});
+</script>
+</body>
+</html>

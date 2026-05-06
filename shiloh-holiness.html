@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiloh Holiness Global Ministry</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shiloh-admin.html">
+<style>
+:root{--navy:#0d1b2e;--deep:#091526;--gold:#c9973a;--gold-light:#e8bb6a;--cream:#f5f0e8;--warm-white:#fdfaf4;--text:#2a1f0f;--muted:#7a6e5f;--ease:cubic-bezier(.4,0,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--warm-white);color:var(--text);overflow-x:hidden}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal-right.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5%;background:rgba(9,21,38,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,151,58,.2);transition:padding .35s,background .35s}
+nav.scrolled{padding:.75rem 5%;background:rgba(9,21,38,.98)}
+.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-logo img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
+.admin-login-overlay{position:fixed;inset:0;background:rgba(9,21,38,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:9999}
+.admin-login-box{background:rgba(245,240,232,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:2rem;max-width:420px;width:min(420px,90vw);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.admin-login-box h2{font-family:'Cormorant Garamond',serif;color:var(--gold);margin-bottom:.8rem;font-size:1.8rem}
+.admin-login-box p{color:var(--cream);margin-bottom:1.25rem;font-size:.95rem;line-height:1.6}
+.admin-login-box input{width:100%;padding:.95rem 1rem;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(9,21,38,.95);color:var(--cream);margin-bottom:1rem;font-size:.95rem}
+.admin-login-box button{width:100%;padding:.95rem;background:var(--gold);border:none;border-radius:8px;color:#0b0f1a;font-weight:700;cursor:pointer;transition:background .25s}
+.admin-login-box button:hover{background:var(--gold-light)}
+.admin-login-error{color:var(--red);font-size:.85rem;display:none;margin-top:.85rem}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;color:var(--cream);line-height:1.15;letter-spacing:.03em}
+.nav-logo-text span{display:block;font-size:.62rem;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.7);transition:color .3s;position:relative;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.nav-links a.active{color:var(--gold-light)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-cta{background:var(--gold)!important;color:var(--deep)!important;padding:.42rem 1.2rem;border-radius:2px;font-weight:600!important}
+.nav-cta:hover{background:var(--gold-light)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:transform .35s,opacity .35s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* DRAWER */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:190;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.mobile-drawer{position:fixed;top:0;right:0;width:min(320px,85vw);height:100vh;background:var(--deep);z-index:195;transform:translateX(100%);transition:transform .4s var(--ease);border-left:1px solid rgba(201,151,58,.2);padding:6rem 2rem 2rem;display:flex;flex-direction:column;gap:.25rem}
+.mobile-drawer.open{transform:translateX(0)}
+.mobile-drawer a{display:block;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,240,232,.72);text-decoration:none;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.06);transition:color .3s}
+.mobile-drawer a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--deep);position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 40%,rgba(201,151,58,.13),transparent 70%),radial-gradient(ellipse 40% 50% at 15% 75%,rgba(201,151,58,.07),transparent 60%)}
+.hero-particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:float linear infinite}
+@keyframes float{0%{opacity:0;transform:translateY(0) scale(0)}10%{opacity:.5}90%{opacity:.1}100%{opacity:0;transform:translateY(-100vh) scale(1.5)}}
+.hero-geo{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:min(55vw,700px);height:min(55vw,700px);opacity:.06;animation:slowSpin 80s linear infinite}
+@keyframes slowSpin{to{transform:translateY(-50%) rotate(360deg)}}
+.hero-geo svg{width:100%;height:100%}
+.hero-content{position:relative;z-index:2;padding:8rem 5% 5rem;max-width:680px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;animation:fadeUp .9s .1s both}
+.hero-eyebrow span{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hero-line{flex:1;height:1px;background:linear-gradient(to right,rgba(201,151,58,.5),transparent);max-width:120px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6.5vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.05;letter-spacing:-.01em;margin-bottom:1.25rem;animation:fadeUp .9s .2s both}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero-sub{font-size:1rem;font-weight:300;color:rgba(245,240,232,.62);line-height:1.8;max-width:500px;margin-bottom:2.5rem;animation:fadeUp .9s .3s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .9s .4s both}
+.btn-primary{background:var(--gold);color:var(--deep);border:none;padding:.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,transform .2s,box-shadow .3s;border-radius:2px;display:inline-block}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,151,58,.35)}
+.btn-ghost{background:transparent;border:1px solid rgba(201,151,58,.42);color:var(--cream);padding:.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .3s,color .3s,background .3s;border-radius:2px;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);background:rgba(201,151,58,.07)}
+.hero-ticker{position:absolute;bottom:0;left:0;right:0;background:rgba(201,151,58,.1);border-top:1px solid rgba(201,151,58,.22);padding:.8rem 5%;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;animation:fadeUp .9s .55s both}
+.ticker-label{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;white-space:nowrap}
+.ticker-items{display:flex;gap:2.5rem;flex-wrap:wrap}
+.ticker-item{font-size:.78rem;color:rgba(245,240,232,.65);letter-spacing:.05em}
+.ticker-item strong{color:var(--cream);font-weight:500}
+
+/* UTILS */
+.section{padding:6rem 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem}
+.section-label::before{content:'';display:inline-block;width:28px;height:1px;background:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,4vw,3.1rem);font-weight:400;line-height:1.15;color:var(--navy);margin-bottom:1.5rem}
+h2 em{font-style:italic;color:var(--gold)}
+.body-text{font-size:.95rem;line-height:1.88;color:var(--muted);margin-bottom:1.2rem}
+
+/* STATS */
+.stats-section{background:var(--navy);padding:4rem 5%}
+.stats-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.stat-card{background:rgba(255,255,255,.03);border:1px solid rgba(201,151,58,.1);padding:2.5rem 1.5rem;text-align:center;transition:background .35s}
+.stat-card:hover{background:rgba(201,151,58,.07)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:600;color:var(--gold-light);line-height:1}
+.stat-plus{font-size:2rem;vertical-align:top;margin-top:.3rem;display:inline-block}
+.stat-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.5);margin-top:.6rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.cross-card{background:var(--navy);border-radius:4px;padding:3rem;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;position:relative;overflow:hidden;cursor:pointer}
+.cross-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,151,58,.18),transparent 70%)}
+.cross-svg{width:60%;position:relative;z-index:1;transition:transform .5s var(--ease)}
+.cross-card:hover .cross-svg{transform:scale(1.06)}
+.cross-card-quote{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(9,21,38,.96),transparent);font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--cream);line-height:1.6;text-align:center}
+.cross-card-quote cite{display:block;font-style:normal;font-size:.7rem;letter-spacing:.15em;color:var(--gold);margin-top:.5rem;text-transform:uppercase}
+.welcome-visual{position:relative}
+.accent-badge{position:absolute;top:-1.5rem;right:-1.5rem;width:88px;height:88px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--deep);text-align:center;line-height:1.2;box-shadow:0 8px 32px rgba(201,151,58,.3)}
+
+/* PILLARS */
+.pillars-section{background:var(--navy);position:relative;overflow:hidden}
+.pillars-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 50%,rgba(201,151,58,.06),transparent);pointer-events:none}
+.pillars-header{text-align:center;margin-bottom:4rem}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pillar{background:rgba(255,255,255,.03);border:1px solid rgba(201,151,58,.1);padding:2.5rem;transition:background .3s,border-color .3s,transform .3s;cursor:pointer}
+.pillar:hover{background:rgba(201,151,58,.07);border-color:rgba(201,151,58,.3);transform:translateY(-4px)}
+.pillar-icon{width:46px;height:46px;margin-bottom:1.4rem;opacity:.85}
+.pillar h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--cream);margin-bottom:.7rem}
+.pillar p{font-size:.87rem;line-height:1.8;color:rgba(245,240,232,.52)}
+
+/* SERVICES */
+.services-section{background:var(--cream)}
+.services-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;gap:2rem;flex-wrap:wrap}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.service-card{background:var(--warm-white);border-radius:3px;padding:2rem;border-top:3px solid var(--gold);box-shadow:0 2px 20px rgba(0,0,0,.05);transition:transform .35s,box-shadow .35s;cursor:pointer}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.service-day{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--navy);margin-bottom:.5rem}
+.service-time{font-size:1.15rem;font-weight:600;color:var(--text);margin-bottom:.75rem}
+.service-card p{font-size:.85rem;line-height:1.75;color:var(--muted)}
+
+/* SERMONS */
+.sermons-section{background:var(--warm-white)}
+.sermon-tabs{display:flex;border-bottom:2px solid rgba(0,0,0,.07);margin-bottom:2.5rem;overflow-x:auto}
+.sermon-tab{padding:.8rem 1.6rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .3s,border-color .3s;white-space:nowrap}
+.sermon-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.sermon-tab:hover:not(.active){color:var(--navy)}
+.sermon-panel{display:none}
+.sermon-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;animation:panelIn .4s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sermon-card{background:var(--cream);border-radius:3px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer;border:1px solid rgba(0,0,0,.06)}
+.sermon-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.1)}
+.sermon-thumb{background:var(--navy);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sermon-thumb::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(201,151,58,.2),transparent 60%)}
+.play-btn{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s;position:relative;z-index:1}
+.play-btn svg{width:20px;height:20px;fill:var(--deep);margin-left:3px}
+.sermon-card:hover .play-btn{transform:scale(1.12);box-shadow:0 0 0 8px rgba(201,151,58,.2)}
+.sermon-body{padding:1.25rem}
+.sermon-date{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem}
+.sermon-body h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--navy);margin-bottom:.3rem}
+.sermon-body p{font-size:.82rem;color:var(--muted)}
+.sermon-duration{font-size:.72rem;color:var(--muted);margin-top:.75rem;display:flex;align-items:center;gap:.4rem}
+
+/* EVENTS */
+.events-section{background:var(--cream)}
+.events-list{border:1px solid rgba(0,0,0,.08);border-radius:4px;overflow:hidden;margin-top:3rem}
+.event-row{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:1.5rem;padding:1.5rem 2rem;border-bottom:1px solid rgba(0,0,0,.07);background:var(--warm-white);transition:background .25s;cursor:pointer}
+.event-row:last-of-type{border-bottom:none}
+.event-row:hover{background:var(--cream)}
+.event-date{text-align:center;background:var(--navy);border-radius:3px;padding:.75rem .5rem;transition:background .3s}
+.event-row:hover .event-date{background:var(--gold)}
+.event-row:hover .month{color:var(--deep)!important}
+.event-row:hover .day{color:var(--deep)!important}
+.month{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;transition:color .3s}
+.day{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--cream);line-height:1;transition:color .3s}
+.event-info h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy);margin-bottom:.25rem}
+.event-info p{font-size:.82rem;color:var(--muted)}
+.event-badge{font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:20px;font-weight:600;white-space:nowrap}
+.badge-special{background:rgba(201,151,58,.15);color:var(--gold);border:1px solid rgba(201,151,58,.3)}
+.badge-regular{background:rgba(13,27,46,.06);color:var(--navy);border:1px solid rgba(13,27,46,.15)}
+.event-expand{display:none;padding:0 2rem 1.5rem 8.5rem;background:var(--warm-white);border-bottom:1px solid rgba(0,0,0,.07)}
+.event-expand.open{display:block;animation:expandDown .3s var(--ease)}
+@keyframes expandDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.event-expand p{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:.75rem}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--navy);position:relative;overflow:hidden}
+.testimonials-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(201,151,58,.07),transparent)}
+.t-header{text-align:center;margin-bottom:3.5rem}
+.testimonials-track{position:relative;overflow:hidden}
+.testimonials-slider{display:flex;transition:transform .55s var(--ease)}
+.t-slide{min-width:100%;padding:0 10%}
+.t-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,151,58,.15);border-radius:4px;padding:3rem;text-align:center;max-width:720px;margin:0 auto}
+.quote-mark{font-family:'Cormorant Garamond',serif;font-size:6rem;color:var(--gold);opacity:.3;line-height:.5;margin-bottom:1rem}
+.t-text{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;color:var(--cream);line-height:1.7;margin-bottom:1.5rem}
+.t-author{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.t-controls{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-top:1.75rem}
+.t-dots{display:flex;gap:.6rem}
+.t-dot{width:8px;height:8px;border-radius:50%;background:rgba(201,151,58,.3);border:none;cursor:pointer;transition:background .3s,transform .3s}
+.t-dot.active{background:var(--gold);transform:scale(1.3)}
+.t-arrows{display:flex;gap:1rem}
+.t-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,151,58,.3);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.t-arrow:hover{border-color:var(--gold);background:rgba(201,151,58,.1)}
+.t-arrow svg{width:16px;height:16px;stroke:var(--cream);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* PASTOR */
+.pastor-section{background:var(--deep);position:relative;overflow:hidden}
+.pastor-section::before{content:'';position:absolute;right:0;top:0;bottom:0;width:45%;background:linear-gradient(to left,rgba(201,151,58,.07),transparent)}
+.pastor-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.pastor-placeholder{background:linear-gradient(135deg,rgba(201,151,58,.18),rgba(13,27,46,.85));border-radius:4px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,151,58,.2);position:relative;overflow:hidden}
+.pastor-placeholder::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,151,58,.12),transparent 60%)}
+.pastor-icon{width:48%;opacity:.22}
+.pastor-tag{position:absolute;bottom:-1px;left:-1px;background:var(--gold);color:var(--deep);padding:.6rem 1.2rem;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.pastor-name{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-light);font-style:italic;margin-bottom:1.5rem}
+
+/* GIVING */
+.giving-section{background:var(--gold);position:relative;overflow:hidden}
+.giving-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.12),transparent 60%)}
+.giving-inner{max-width:800px;margin:0 auto;text-align:center;position:relative}
+.giving-section .section-label{justify-content:center;color:rgba(9,21,38,.6)}
+.giving-section .section-label::before{background:rgba(9,21,38,.6)}
+.giving-section h2{color:var(--deep)}
+.giving-amounts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:2rem 0}
+.give-btn{padding:.75rem 1.8rem;border-radius:2px;font-family:'Jost',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;border:2px solid rgba(9,21,38,.3);background:transparent;color:var(--deep);transition:background .3s,border-color .3s,transform .2s}
+.give-btn.selected,.give-btn:hover{background:var(--deep);border-color:var(--deep);color:var(--cream);transform:translateY(-2px)}
+.give-custom{padding:.75rem 1.2rem;border-radius:2px;font-family:'Jost',sans-serif;font-size:.9rem;border:2px solid rgba(9,21,38,.3);background:rgba(255,255,255,.3);color:var(--deep);width:130px;outline:none;transition:border-color .3s}
+.give-custom:focus{border-color:var(--deep)}
+.giving-desc{font-size:.88rem;color:rgba(9,21,38,.65);margin-bottom:2rem;line-height:1.7}
+
+/* PRAYER */
+.prayer-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.prayer-form-box{background:var(--cream);padding:2.5rem;border-radius:4px}
+.prayer-form-box h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin-bottom:.5rem}
+.prayer-count{font-size:.78rem;color:var(--gold);margin-bottom:1.5rem;font-weight:500}
+.form-group{margin-bottom:1.2rem}
+label{display:block;font-size:.67rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;font-weight:500}
+input,select,textarea{width:100%;padding:.75rem 1rem;border:1px solid rgba(0,0,0,.11);border-radius:2px;font-family:'Jost',sans-serif;font-size:.9rem;color:var(--text);background:var(--warm-white);transition:border-color .3s,box-shadow .3s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,58,.1)}
+input.err,textarea.err{border-color:#d94f4f}
+textarea{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ferr{font-size:.75rem;color:#d94f4f;margin-top:.3rem;display:none}
+.ferr.show{display:block}
+.fsuccess{display:none;text-align:center;padding:2rem;background:rgba(58,154,92,.07);border-radius:3px;border:1px solid rgba(58,154,92,.2)}
+.fsuccess h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#2e7d50;margin-bottom:.5rem}
+.fsuccess p{font-size:.88rem;color:var(--muted)}
+.check-label{display:flex;align-items:center;gap:.6rem;cursor:pointer;font-size:.88rem;color:var(--text);margin-bottom:.6rem}
+.check-label input[type=checkbox]{width:auto;cursor:pointer}
+
+/* CONTACT */
+.contact-section{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.contact-item{display:flex;gap:1rem;margin-bottom:1.75rem;align-items:flex-start}
+.contact-icon{width:40px;height:40px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:17px;height:17px}
+.ci-label{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.ci-val{font-size:.9rem;color:var(--text);line-height:1.6}
+.contact-form-box{background:var(--warm-white);padding:2.5rem;border-radius:4px;box-shadow:0 4px 30px rgba(0,0,0,.07)}
+.contact-form-box h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin-bottom:1.75rem}
+.map-box{background:var(--navy);border-radius:3px;height:200px;display:flex;align-items:center;justify-content:center;margin-top:2rem;cursor:pointer;position:relative;overflow:hidden;transition:opacity .3s}
+.map-box:hover{opacity:.85}
+.map-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,151,58,.15),transparent)}
+.map-box p{color:rgba(245,240,232,.55);font-size:.85rem;letter-spacing:.1em;text-align:center;position:relative;z-index:1}
+
+/* FOOTER */
+footer{background:var(--deep);padding:3rem 5% 2rem;border-top:1px solid rgba(201,151,58,.15)}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand p{font-size:.85rem;color:rgba(245,240,232,.45);line-height:1.8;margin-top:1rem;max-width:280px}
+.footer-col h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;font-weight:600}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.7rem}
+.footer-col a{font-size:.85rem;color:rgba(245,240,232,.45);text-decoration:none;transition:color .3s}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.76rem;color:rgba(245,240,232,.3)}
+.footer-social{display:flex;gap:.75rem}
+.social-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,151,58,.25);display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s;cursor:pointer}
+.social-btn:hover{border-color:var(--gold);background:rgba(201,151,58,.1)}
+.social-btn svg{width:15px;height:15px;transition:fill .3s}
+.social-btn:hover svg{fill:var(--gold)!important}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:2rem;right:2rem;width:46px;height:46px;background:var(--gold);border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(201,151,58,.4);transform:translateY(80px);opacity:0;transition:transform .4s,opacity .4s,background .3s;z-index:150}
+.back-top.show{transform:translateY(0);opacity:1}
+.back-top:hover{background:var(--gold-light);transform:translateY(-3px)!important}
+.back-top svg{width:18px;height:18px;stroke:var(--deep);fill:none;stroke-width:2.5;stroke-linecap:round}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:400;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--warm-white);border-radius:4px;max-width:520px;width:100%;padding:2.5rem;position:relative;transform:translateY(24px) scale(.97);transition:transform .35s var(--ease);max-height:90vh;overflow-y:auto}
+.modal-overlay.open .modal{transform:none}
+.modal-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;background:none;border:1px solid rgba(0,0,0,.12);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--muted);transition:background .3s}
+.modal-close:hover{background:var(--cream)}
+.modal-sub{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--navy);margin-bottom:.3rem}
+.modal p{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-grid,.pastor-grid,.prayer-grid,.contact-grid{grid-template-columns:1fr}
+  .pillars-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .event-row{grid-template-columns:70px 1fr}
+  .event-badge{display:none}
+  .event-expand{padding:0 1rem 1.5rem 5.5rem}
+}
+@media(max-width:600px){
+  .pillars-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .hero-ticker{flex-direction:column;gap:.75rem;align-items:flex-start}
+  .t-slide{padding:0 2%}
+}
+</style>
+</head>
+<body>
+<div id="secretAdminLogin" class="admin-login-overlay" aria-hidden="true">
+  <div class="admin-login-box" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <h2 id="adminLoginTitle">Admin Access</h2>
+    <p>Enter the secret admin password to unlock the control panel.</p>
+    <input type="password" id="secretAdminPass" placeholder="Secret password" aria-label="Secret admin password" onkeydown="if(event.key==='Enter')checkAdminSecret()">
+    <button type="button" onclick="checkAdminSecret()">Unlock Admin Panel</button>
+    <div class="admin-login-error" id="secretAdminError">Incorrect secret. Try again.</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#" id="navLogo" onclick="return countLogoClick(event)">
+    <img src="shgm-logo.jpg" alt="SHGM logo">
+    <div class="nav-logo-text">Shiloh Holiness <span>Global Ministry</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" data-s="about">About</a></li>
+    <li><a href="#sermons" data-s="sermons">Sermons</a></li>
+    <li><a href="#services" data-s="services">Services</a></li>
+    <li><a href="#events" data-s="events">Events</a></li>
+    <li><a href="#give" data-s="give">Give</a></li>
+    <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+  </ul>
+  <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="dOverlay"></div>
+<div class="mobile-drawer" id="drawer">
+  <a href="#about" class="dl">About</a>
+  <a href="#sermons" class="dl">Sermons</a>
+  <a href="#services" class="dl">Services</a>
+  <a href="#events" class="dl">Events</a>
+  <a href="#pastor" class="dl">Leadership</a>
+  <a href="#give" class="dl">Give</a>
+  <a href="#prayer" class="dl">Prayer Request</a>
+  <a href="#contact" class="dl" style="color:var(--gold)">Visit Us →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-geo"><svg viewBox="0 0 600 600" fill="none"><polygon points="300,30 570,210 570,390 300,570 30,390 30,210" stroke="#c9973a" stroke-width="1.5" fill="none"/><polygon points="300,90 510,225 510,375 300,510 90,375 90,225" stroke="#c9973a" stroke-width="1" fill="none" opacity=".6"/><polygon points="300,150 450,240 450,360 300,450 150,360 150,240" stroke="#c9973a" stroke-width=".8" fill="none" opacity=".4"/><circle cx="300" cy="300" r="200" stroke="#c9973a" stroke-width=".5" opacity=".3"/><line x1="300" y1="100" x2="300" y2="500" stroke="#c9973a" stroke-width=".5" opacity=".25"/><line x1="100" y1="300" x2="500" y2="300" stroke="#c9973a" stroke-width=".5" opacity=".25"/></svg></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span>Welcome to</span><div class="hero-line"></div></div>
+    <h1>Shiloh <em>Holiness</em><br>Global Ministry</h1>
+    <p class="hero-sub">A community rooted in faith, love, and the Word of God — where every soul finds belonging, every life finds purpose, and every heart finds peace.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Join a Service</a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-ticker">
+    <span class="ticker-label">Service Times</span>
+    <div class="ticker-items">
+      <span class="ticker-item"><strong>Sunday Worship</strong> — 9:00 AM &amp; 11:00 AM</span>
+      <span class="ticker-item"><strong>Wednesday Prayer</strong> — 6:30 PM</span>
+      <span class="ticker-item"><strong>Friday Bible Study</strong> — 7:00 PM</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card reveal d1"><div class="stat-num"><span class="ctr" data-t="2500">0</span><span class="stat-plus">+</span></div><div class="stat-label">Members &amp; Families</div></div>
+    <div class="stat-card reveal d2"><div class="stat-num"><span class="ctr" data-t="18">0</span><span class="stat-plus">+</span></div><div class="stat-label">Years of Ministry</div></div>
+    <div class="stat-card reveal d3"><div class="stat-num"><span class="ctr" data-t="12">0</span><span class="stat-plus">+</span></div><div class="stat-label">Nations Reached</div></div>
+    <div class="stat-card reveal d4"><div class="stat-num"><span class="ctr" data-t="350">0</span><span class="stat-plus">+</span></div><div class="stat-label">Souls Baptised</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-inner about-grid">
+    <div class="reveal-left">
+      <div class="section-label">About Us</div>
+      <h2>A Place of <em>Holiness,</em><br>Hope &amp; Healing</h2>
+      <p class="body-text">Shiloh Holiness Global Ministry is a Christ-centered church dedicated to worshipping God in spirit and in truth. Founded on the bedrock of Scripture, we are called to make disciples, transform communities, and carry the Gospel to the ends of the earth.</p>
+      <p class="body-text">We believe that every person is uniquely created by God with a purpose. Our ministry reaches across borders, cultures, and generations — uniting believers in holiness, prayer, and compassionate service.</p>
+      <a href="#contact" class="btn-primary" style="margin-top:.5rem">Plan Your Visit</a>
+    </div>
+    <div class="welcome-visual reveal-right">
+      <div class="cross-card" onclick="openModal('verse')">
+        <svg class="cross-svg" viewBox="0 0 200 280" fill="none"><rect x="88" y="10" width="24" height="220" rx="12" fill="#c9973a" opacity=".9"/><rect x="30" y="70" width="140" height="24" rx="12" fill="#c9973a" opacity=".9"/><ellipse cx="100" cy="80" rx="55" ry="45" fill="#e8bb6a" opacity=".08"/></svg>
+        <div class="cross-card-quote">"I can do all things through Christ who strengthens me." <cite>— Philippians 4:13</cite></div>
+      </div>
+      <div class="accent-badge">Est.<br>in<br>Faith</div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="section pillars-section">
+  <div class="section-inner">
+    <div class="pillars-header reveal"><div class="section-label" style="justify-content:center">Our Foundation</div><h2 style="color:var(--cream)">What We <em>Believe</em></h2></div>
+    <div class="pillars-grid">
+      <div class="pillar reveal d1" onclick="openModal('scripture')"><svg class="pillar-icon" viewBox="0 0 48 48" fill="none"><path d="M8 32L24 12L40 32" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="24" y1="12" x2="24" y2="42" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="25" x2="34" y2="25" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/></svg><h3>Holy Scripture</h3><p>We believe the Bible is the inspired, infallible Word of God — the supreme authority for faith, doctrine, and Christian living.</p></div>
+      <div class="pillar reveal d2" onclick="openModal('prayer')"><svg class="pillar-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="#c9973a" stroke-width="1.5" fill="none"/><path d="M24 8V24L34 34" stroke="#c9973a" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#c9973a"/></svg><h3>Prayer &amp; Worship</h3><p>We are a house of prayer, lifting our voices to God in Spirit and in truth, believing that prayer is the heartbeat of the Church.</p></div>
+      <div class="pillar reveal d3" onclick="openModal('holiness')"><svg class="pillar-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6C24 6 8 14 8 26C8 34.8 15.2 42 24 42C32.8 42 40 34.8 40 26C40 14 24 6 24 6Z" stroke="#c9973a" stroke-width="1.5" fill="none"/><path d="M16 26C16 26 18 34 24 34C30 34 32 26 32 26" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/></svg><h3>Holiness of Life</h3><p>We believe in the sanctifying work of the Holy Spirit, calling every believer to live a life set apart for God's glory.</p></div>
+      <div class="pillar reveal d1" onclick="openModal('cross')"><svg class="pillar-icon" viewBox="0 0 48 48" fill="none"><path d="M24 4L44 14V34L24 44L4 34V14L24 4Z" stroke="#c9973a" stroke-width="1.5" fill="none"/><circle cx="24" cy="24" r="6" fill="#c9973a"/></svg><h3>The Cross</h3><p>Our salvation rests entirely on the atoning sacrifice of Jesus Christ — crucified, buried, and risen — the only Saviour.</p></div>
+      <div class="pillar reveal d2" onclick="openModal('community')"><svg class="pillar-icon" viewBox="0 0 48 48" fill="none"><circle cx="16" cy="22" r="8" stroke="#c9973a" stroke-width="1.5" fill="none"/><circle cx="32" cy="22" r="8" stroke="#c9973a" stroke-width="1.5" fill="none"/><path d="M24 30V42" stroke="#c9973a" stroke-width="1.5" stroke-linecap="round"/></svg><h3>Community &amp; Love</h3><p>We are called to love one another as Christ loved the Church — in service, sacrifice, and joyful fellowship together.</p></div>
+      <div class="pillar reveal d3" onclick="openModal('mission')"><svg class="pillar-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6L28 18H40L30 26L34 38L24 30L14 38L18 26L8 18H20L24 6Z" stroke="#c9973a" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><h3>Global Mission</h3><p>The Great Commission compels us — to go into all the world, making disciples of every nation, baptizing and teaching them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section services-section">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="reveal-left"><div class="section-label">Gather With Us</div><h2>Service <em>Times</em></h2></div>
+      <p class="reveal-right" style="max-width:360px;font-size:.9rem;color:var(--muted);line-height:1.75">All are welcome at the table of the Lord. Come as you are and encounter the living God.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal d1" onclick="openModal('sm')"><div class="service-day">Sunday</div><h3>Morning Worship</h3><div class="service-time">9:00 AM</div><p>Intimate worship and the Word — perfect for families and first-time visitors.</p></div>
+      <div class="service-card reveal d2" onclick="openModal('smain')"><div class="service-day">Sunday</div><h3>Main Worship Service</h3><div class="service-time">11:00 AM</div><p>Our flagship Sunday celebration with vibrant praise and powerful preaching.</p></div>
+      <div class="service-card reveal d3" onclick="openModal('sp')"><div class="service-day">Wednesday</div><h3>Prayer &amp; Fasting</h3><div class="service-time">6:30 PM</div><p>A midweek gathering devoted to intercession and seeking the face of God.</p></div>
+      <div class="service-card reveal d4" onclick="openModal('sb')"><div class="service-day">Friday</div><h3>Bible Study</h3><div class="service-time">7:00 PM</div><p>In-depth, verse-by-verse teaching that equips you for everyday life in Christ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERMONS -->
+<section id="sermons" class="section sermons-section">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:2.5rem"><div class="section-label">Messages</div><h2>Watch &amp; <em>Listen</em></h2></div>
+    <div class="sermon-tabs reveal">
+      <button class="sermon-tab active" data-tab="recent">Recent Sermons</button>
+      <button class="sermon-tab" data-tab="series">Sermon Series</button>
+      <button class="sermon-tab" data-tab="topical">Topical</button>
+    </div>
+    <div class="sermon-panel active" id="tab-recent">
+      <div class="sermon-card" data-title="Walking in the Spirit Daily" data-date="Apr 27, 2025" data-dur="42 min"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Apr 27, 2025</div><h4>Walking in the Spirit Daily</h4><p>What it means to be led by the Holy Spirit in every area of life.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 42 min</div></div></div>
+      <div class="sermon-card" data-title="The Power of Surrendered Prayer" data-date="Apr 20, 2025" data-dur="38 min"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Apr 20, 2025</div><h4>The Power of Surrendered Prayer</h4><p>How surrender unlocks heaven's response to our deepest needs.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 38 min</div></div></div>
+      <div class="sermon-card" data-title="Holiness Is Not Optional" data-date="Apr 13, 2025" data-dur="51 min"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Apr 13, 2025</div><h4>Holiness Is Not Optional</h4><p>Scripture calls every believer to a radical, holy standard of living.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 51 min</div></div></div>
+    </div>
+    <div class="sermon-panel" id="tab-series">
+      <div class="sermon-card" data-title="Fruit of the Spirit" data-date="Series · 6 Parts" data-dur="6 messages"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Series · 6 Parts</div><h4>Fruit of the Spirit</h4><p>Walking through Galatians 5 — what the Spirit produces in a yielded life.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 messages</div></div></div>
+      <div class="sermon-card" data-title="Armour of God" data-date="Series · 4 Parts" data-dur="4 messages"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Series · 4 Parts</div><h4>Armour of God</h4><p>Ephesians 6 unpacked — equipping believers for spiritual warfare.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 messages</div></div></div>
+      <div class="sermon-card" data-title="Kingdom Come" data-date="Series · 8 Parts" data-dur="8 messages"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Series · 8 Parts</div><h4>Kingdom Come</h4><p>Exploring the prayer Jesus taught us and what it means for our world.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 8 messages</div></div></div>
+    </div>
+    <div class="sermon-panel" id="tab-topical">
+      <div class="sermon-card" data-title="By His Stripes We Are Healed" data-date="Topic: Healing" data-dur="44 min"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Topic: Healing</div><h4>By His Stripes We Are Healed</h4><p>Isaiah 53 and the full redemption Christ purchased for our bodies.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 44 min</div></div></div>
+      <div class="sermon-card" data-title="God's Design for the Home" data-date="Topic: Marriage" data-dur="57 min"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Topic: Marriage</div><h4>God's Design for the Home</h4><p>Biblical foundations for marriage, family, and raising children in God.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 57 min</div></div></div>
+      <div class="sermon-card" data-title="You Were Made For This" data-date="Topic: Purpose" data-dur="48 min"><div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><div class="sermon-body"><div class="sermon-date">Topic: Purpose</div><h4>You Were Made For This</h4><p>Discovering and walking boldly in the God-given purpose in your story.</p><div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 48 min</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="section events-section">
+  <div class="section-inner">
+    <div class="reveal"><div class="section-label">Stay Connected</div><h2>Upcoming <em>Events</em></h2></div>
+    <div class="events-list reveal">
+      <div class="event-row" data-eid="e1"><div class="event-date"><div class="month">May</div><div class="day">04</div></div><div class="event-info"><h4>Prayer &amp; Revival Night</h4><p>7:00 PM · Main Sanctuary</p></div><span class="event-badge badge-special">Special</span></div>
+      <div class="event-expand" id="e1"><p>An evening of extended worship and powerful intercession for our nation and the nations. Open gathering — bring a friend!</p><a href="#prayer" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Submit a Prayer Request</a></div>
+      <div class="event-row" data-eid="e2"><div class="event-date"><div class="month">May</div><div class="day">11</div></div><div class="event-info"><h4>Youth Sunday Service</h4><p>9:00 AM &amp; 11:00 AM · Sanctuary</p></div><span class="event-badge badge-regular">Monthly</span></div>
+      <div class="event-expand" id="e2"><p>Young people take the pulpit, lead the praise team, and call the altar call! A service dedicated to the next generation stepping into their calling.</p><a href="#contact" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Register to Attend</a></div>
+      <div class="event-row" data-eid="e3"><div class="event-date"><div class="month">May</div><div class="day">18</div></div><div class="event-info"><h4>Community Outreach &amp; Food Drive</h4><p>10:00 AM · Church Grounds</p></div><span class="event-badge badge-special">Outreach</span></div>
+      <div class="event-expand" id="e3"><p>Serving our neighbours with love — food, prayer, and compassion. All volunteers are welcome. Contact the office to sign up your team.</p><a href="#contact" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Volunteer Today</a></div>
+      <div class="event-row" data-eid="e4"><div class="event-date"><div class="month">Jun</div><div class="day">07</div></div><div class="event-info"><h4>Annual Holiness Convention</h4><p>All Day · Main Sanctuary</p></div><span class="event-badge badge-special">Annual</span></div>
+      <div class="event-expand" id="e4"><p>Three days of intensive teaching, powerful worship, and fire from the Lord. Guest speakers, all-night prayer, and life-changing altar calls. This is the event of the year!</p><a href="#contact" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Get Convention Details</a></div>
+      <div class="event-row" data-eid="e5"><div class="event-date"><div class="month">Jun</div><div class="day">22</div></div><div class="event-info"><h4>Water Baptism Service</h4><p>11:00 AM · Sanctuary</p></div><span class="event-badge badge-regular">Quarterly</span></div>
+      <div class="event-expand" id="e5"><p>Celebrating new life in Christ! Contact the church office to register for baptism. Family and friends warmly invited to witness this beautiful act of obedience.</p><a href="#contact" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Register for Baptism</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="t-header reveal"><div class="section-label" style="justify-content:center">Testimonies</div><h2 style="color:var(--cream)">What God Has <em>Done</em></h2></div>
+    <div class="testimonials-track reveal">
+      <div class="testimonials-slider" id="tSlider">
+        <div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">I walked into Shiloh broken and lost. Through the prayers of this family, God restored my marriage, my health, and my hope. This church is truly a place of miracles.</p><div class="t-author">— Grace M., Member since 2019</div></div></div>
+        <div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">The Bible teaching here transformed how I read Scripture. I've grown more in two years at Shiloh than in twenty years of church-going. God's Word is alive.</p><div class="t-author">— David K., Member since 2022</div></div></div>
+        <div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">When I was diagnosed with cancer, the prayer warriors at Shiloh stood with me. I am healed today — a walking testimony to the power of God and this community.</p><div class="t-author">— Esther W., Member since 2020</div></div></div>
+        <div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">Shiloh's Youth Ministry gave my teenagers a foundation in faith at the exact moment they needed it most. Pastors who truly care about the next generation.</p><div class="t-author">— Samuel O., Member since 2021</div></div></div>
+      </div>
+      <div class="t-controls">
+        <div class="t-arrows">
+          <button class="t-arrow" id="tPrev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="t-arrow" id="tNext"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <div class="t-dots" id="tDots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASTOR -->
+<section id="pastor" class="section pastor-section">
+  <div class="section-inner pastor-grid">
+    <div class="reveal-left">
+      <div class="pastor-placeholder"><svg class="pastor-icon" viewBox="0 0 200 260" fill="none"><ellipse cx="100" cy="80" rx="45" ry="50" stroke="#c9973a" stroke-width="2" fill="none"/><path d="M20 240C20 180 60 155 100 155C140 155 180 180 180 240" stroke="#c9973a" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="pastor-tag">Senior Pastor</div></div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-label" style="color:var(--gold)">Our Leadership</div>
+      <h2 style="color:var(--cream)">Guided by the <em>Holy Spirit</em></h2>
+      <div class="pastor-name">Bishop Paul Oyare</div>
+      <p class="body-text" style="color:rgba(245,240,232,.58)">Our Senior Pastor leads Shiloh with a heart burning for God's presence and a deep passion for souls. With years of faithful ministry, our pastor carries a vision to see revival in every community we touch.</p>
+      <p class="body-text" style="color:rgba(245,240,232,.58)">Under anointed leadership, our church family has grown in holiness, unity, and Kingdom impact — going beyond our walls to serve our city and the world.</p>
+      <a href="#contact" class="btn-ghost" style="margin-top:1rem">Connect with Leadership</a>
+    </div>
+  </div>
+</section>
+
+<!-- GIVING -->
+<section id="give" class="section giving-section">
+  <div class="giving-inner reveal">
+    <div class="section-label">Support the Vision</div>
+    <h2>Give to the <em>Kingdom</em></h2>
+    <p class="giving-desc">Your generosity fuels missions, community outreach, and the work of God in our city and beyond. Every gift is an act of worship.</p>
+    <div class="giving-amounts">
+      <button class="give-btn" data-amt="500">KES 500</button>
+      <button class="give-btn selected" data-amt="1000">KES 1,000</button>
+      <button class="give-btn" data-amt="2500">KES 2,500</button>
+      <button class="give-btn" data-amt="5000">KES 5,000</button>
+      <input class="give-custom" type="number" placeholder="Other amount" id="giveCustom">
+    </div>
+    <button class="btn-primary" style="background:var(--deep);color:var(--cream)" id="giveNow">Give Now →</button>
+  </div>
+</section>
+
+<!-- PRAYER -->
+<section id="prayer" class="section">
+  <div class="section-inner prayer-grid">
+    <div class="reveal-left">
+      <div class="section-label">Intercession</div>
+      <h2>Submit a <em>Prayer</em> Request</h2>
+      <p class="body-text">We believe in the power of united prayer. Our prayer team intercedes faithfully for every request submitted. You are not alone in your need.</p>
+      <p class="body-text">All prayer requests are treated with the highest confidentiality. Our team prays every Wednesday at 6:30 PM.</p>
+      <div style="margin-top:2rem;padding:1.5rem;background:rgba(201,151,58,.08);border-left:3px solid var(--gold);border-radius:2px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--navy);line-height:1.6">"The effective, fervent prayer of a righteous man avails much."</div>
+        <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:.5rem">— James 5:16</div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="prayer-form-box" id="pFormWrap">
+        <h3>Your Prayer Request</h3>
+        <div class="prayer-count" id="pCount">✦ 47 prayer requests submitted this month</div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="pName" placeholder="Your name"><div class="ferr" id="pNameErr">Please enter your name</div></div>
+          <div class="form-group"><label>Email (optional)</label><input type="email" id="pEmail" placeholder="For follow-up"></div>
+        </div>
+        <div class="form-group"><label>Category</label><select id="pCat"><option value="">Select…</option><option>Health &amp; Healing</option><option>Family &amp; Marriage</option><option>Financial Breakthrough</option><option>Salvation of Loved One</option><option>Guidance &amp; Direction</option><option>Other</option></select></div>
+        <div class="form-group"><label>Your Request</label><textarea id="pReq" rows="4" placeholder="Share what is on your heart…"></textarea><div class="ferr" id="pReqErr">Please share your prayer request</div></div>
+        <label class="check-label"><input type="checkbox" id="pConf"> Keep my request confidential (team only)</label>
+        <label class="check-label" style="margin-bottom:1.2rem"><input type="checkbox" id="pCont"> I'd like someone to contact me</label>
+        <button class="btn-primary" style="width:100%" onclick="submitPrayer()">Submit Prayer Request</button>
+      </div>
+      <div class="fsuccess" id="pSuccess"><div style="font-size:2.5rem;margin-bottom:.75rem">🙏</div><h4>Request Received</h4><p>Thank you for trusting us with your prayer. Our team will be interceding for you faithfully. God hears every prayer.</p><button class="btn-primary" style="margin-top:1.25rem" onclick="resetPrayer()">Submit Another Request</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-section">
+  <div class="section-inner contact-grid">
+    <div class="reveal-left">
+      <div class="section-label">Find Us</div>
+      <h2>Get in <em>Touch</em></h2>
+      <p class="body-text" style="margin-bottom:2rem">We'd love to hear from you. Whether you're visiting for the first time or looking to get involved, our doors and hearts are always open.</p>
+      <div class="contact-item"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9973a" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong class="ci-label">Location</strong><p class="ci-val">123 Faith Avenue, Nairobi, Kenya</p></div></div>
+      <div class="contact-item"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9973a" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.06 1.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.28-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div><div><strong class="ci-label">Phone</strong><p class="ci-val">+254 700 000 000</p></div></div>
+      <div class="contact-item"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9973a" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><strong class="ci-label">Email</strong><p class="ci-val">info@shilohholiness.org</p></div></div>
+      <div class="contact-item"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c9973a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><strong class="ci-label">Office Hours</strong><p class="ci-val">Mon – Fri: 9:00 AM – 5:00 PM<br>Saturday: 10:00 AM – 2:00 PM</p></div></div>
+      <div class="map-box" onclick="window.open('https://maps.google.com/?q=Nairobi+Kenya','_blank')"><p>📍 Click to open in Google Maps</p></div>
+    </div>
+    <div class="reveal-right">
+      <div class="contact-form-box" id="cFormWrap">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="cFirst" placeholder="John"><div class="ferr" id="cFirstErr">Required</div></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="cLast" placeholder="Doe"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="cEmail" placeholder="john@email.com"><div class="ferr" id="cEmailErr">Valid email required</div></div>
+        <div class="form-group"><label>Subject</label><select id="cSubj"><option value="">Select a topic…</option><option>First-Time Visit</option><option>Prayer Request</option><option>Baptism Registration</option><option>Volunteering</option><option>Pastoral Counselling</option><option>Other</option></select></div>
+        <div class="form-group"><label>Message</label><textarea id="cMsg" placeholder="How can we help you?"></textarea><div class="ferr" id="cMsgErr">Please enter a message</div></div>
+        <button class="btn-primary" style="width:100%" onclick="submitContact()">Send Message</button>
+      </div>
+      <div class="fsuccess" id="cSuccess"><div style="font-size:2.5rem;margin-bottom:.75rem">✉️</div><h4>Message Sent!</h4><p>Thank you for reaching out. A member of our team will be in touch with you soon. God bless you!</p><button class="btn-primary" style="margin-top:1.25rem" onclick="resetContact()">Send Another Message</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;gap:.75rem;align-items:center"><svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#c9973a" stroke-width="1.2" opacity=".4"/><rect x="18.5" y="8" width="3" height="24" rx="1.5" fill="#c9973a"/><rect x="10" y="15" width="20" height="3" rx="1.5" fill="#c9973a"/></svg><div class="nav-logo-text">Shiloh Holiness<span>Global Ministry</span></div></div>
+      <p>Walking in holiness, empowered by the Spirit, and united in the love of Jesus Christ — locally rooted and globally reaching.</p>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#sermons">Sermons</a></li><li><a href="#services">Service Times</a></li><li><a href="#events">Events</a></li><li><a href="#give">Give Online</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Ministries</h4><ul><li><a href="#">Children's Ministry</a></li><li><a href="#">Youth Ministry</a></li><li><a href="#">Women's Fellowship</a></li><li><a href="#">Men's Fellowship</a></li><li><a href="#">Missions &amp; Outreach</a></li><li><a href="#">Prayer Ministry</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Shiloh Holiness Global Ministry. All rights reserved. · Built to glorify God.</p>
+    <div class="footer-social">
+      <div class="social-btn"><svg viewBox="0 0 24 24" fill="rgba(245,240,232,.5)"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+      <div class="social-btn"><svg viewBox="0 0 24 24" fill="rgba(245,240,232,.5)"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></div>
+      <div class="social-btn"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,240,232,.5)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="rgba(245,240,232,.5)" stroke="none"/></svg></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="mOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div id="mContent"></div>
+  </div>
+</div>
+
+<script>
+// PARTICLES
+(function(){const c=document.getElementById('particles');for(let i=0;i<22;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*4+2;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${-s}px;animation-duration:${Math.random()*14+10}s;animation-delay:${Math.random()*12}s`;c.appendChild(p)}})();
+
+// HAMBURGER
+const ham=document.getElementById('ham'),drawer=document.getElementById('drawer'),dOv=document.getElementById('dOverlay');
+function toggleDrawer(){ham.classList.toggle('open');drawer.classList.toggle('open');dOv.classList.toggle('open');document.body.style.overflow=drawer.classList.contains('open')?'hidden':''}
+ham.addEventListener('click',toggleDrawer);
+dOv.addEventListener('click',toggleDrawer);
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',()=>{if(drawer.classList.contains('open'))toggleDrawer()}));
+
+// NAV SCROLL
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50),{passive:true});
+
+// BACK TO TOP
+const bt=document.getElementById('backTop');
+window.addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>400),{passive:true});
+
+// SCROLL REVEAL
+const rvEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');} })},{threshold:.1,rootMargin:'0px 0px -40px 0px'}).observe=function(){};
+const ro=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+rvEls.forEach(el=>ro.observe(el));
+
+// COUNTER
+document.querySelectorAll('.ctr').forEach(el=>{
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){const t=+el.dataset.t,dur=1800;let st=null;(function step(ts){if(!st)st=ts;const p=Math.min((ts-st)/dur,1),v=1-Math.pow(1-p,3);el.textContent=Math.round(v*t).toLocaleString();if(p<1)requestAnimationFrame(step)})(performance.now());e.target.disconnect()}},{threshold:.5}).observe(el);
+});
+
+// ACTIVE NAV
+const sects=document.querySelectorAll('section[id]'),navAs=document.querySelectorAll('.nav-links a[data-s]');
+window.addEventListener('scroll',()=>{let cur='';sects.forEach(s=>{if(scrollY>=s.offsetTop-130)cur=s.id});navAs.forEach(a=>a.classList.toggle('active',a.dataset.s===cur))},{passive:true});
+
+// SERMON TABS
+document.querySelectorAll('.sermon-tab').forEach(tab=>{tab.addEventListener('click',function(){document.querySelectorAll('.sermon-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.sermon-panel').forEach(p=>p.classList.remove('active'));this.classList.add('active');document.getElementById('tab-'+this.dataset.tab).classList.add('active')})});
+
+// SERMON CARD CLICK
+document.querySelectorAll('.sermon-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const t=card.dataset.title,d=card.dataset.date,dur=card.dataset.dur;
+    showModal(`<h3>${t}</h3><div class="modal-sub">${d}</div><p>This sermon is available on our YouTube channel and podcast. Duration: <strong>${dur}</strong>.</p><p><a href="#" class="btn-primary" style="margin-top:.5rem;display:inline-block">▶ Watch on YouTube</a></p>`);
+  });
+});
+
+// EVENTS ACCORDION
+document.querySelectorAll('.event-row').forEach(row=>{
+  row.addEventListener('click',()=>{
+    const id=row.dataset.eid,el=document.getElementById(id),isOpen=el.classList.contains('open');
+    document.querySelectorAll('.event-expand').forEach(e=>e.classList.remove('open'));
+    if(!isOpen)el.classList.add('open');
+  });
+});
+
+// TESTIMONIALS
+let tCur=0;
+const tSlider=document.getElementById('tSlider'),tSlides=document.querySelectorAll('.t-slide'),tTotal=tSlides.length;
+const dotsC=document.getElementById('tDots');
+tSlides.forEach((_,i)=>{const d=document.createElement('button');d.className='t-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
+function goTo(n){tCur=(n+tTotal)%tTotal;tSlider.style.transform=`translateX(-${tCur*100}%)`;document.querySelectorAll('.t-dot').forEach((d,i)=>d.classList.toggle('active',i===tCur))}
+document.getElementById('tPrev').addEventListener('click',()=>goTo(tCur-1));
+document.getElementById('tNext').addEventListener('click',()=>goTo(tCur+1));
+let ap=setInterval(()=>goTo(tCur+1),5000);
+const tt=document.querySelector('.testimonials-track');
+tt.addEventListener('mouseenter',()=>clearInterval(ap));
+tt.addEventListener('mouseleave',()=>{ap=setInterval(()=>goTo(tCur+1),5000)});
+
+// GIVING
+document.querySelectorAll('.give-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.give-btn').forEach(b=>b.classList.remove('selected'));this.classList.add('selected');document.getElementById('giveCustom').value=''})});
+document.getElementById('giveCustom').addEventListener('input',()=>document.querySelectorAll('.give-btn').forEach(b=>b.classList.remove('selected')));
+document.getElementById('giveNow').addEventListener('click',()=>{
+  const sel=document.querySelector('.give-btn.selected'),custom=document.getElementById('giveCustom').value;
+  const amt=custom?Number(custom).toLocaleString():(sel?sel.dataset.amt:'1,000');
+  showModal(`<h3>Give Online</h3><div class="modal-sub">Secure Giving · KES ${amt}</div><p>To complete your gift of <strong>KES ${amt}</strong>, use one of the options below:</p><p>• <strong>M-Pesa Paybill:</strong> 000000 · Account: SHILOH<br>• <strong>Bank Transfer:</strong> Contact the office for details<br>• <strong>Sunday Offering:</strong> Give in person during any service</p><p style="font-size:.82rem;color:var(--muted);margin-top:1rem">Every contribution is an act of worship. God will honour your faithfulness. Thank you!</p>`);
+});
+
+// MODALS
+const beliefModals={
+  verse:{t:'The Word of Life',s:'Anchor Scripture',b:'<p>"I can do all things through Christ who strengthens me." — Philippians 4:13</p><p>This is the anchor verse of Shiloh Holiness Global Ministry — a declaration that in Christ, no challenge is too great, no mountain too high, and no promise too impossible. We stand on this truth every day.</p>'},
+  scripture:{t:'Holy Scripture',s:'Our Beliefs',b:'<p>We hold the Bible to be the fully inspired, inerrant, and authoritative Word of God — the final standard for all matters of faith and conduct.</p><p>We study it, preach it, and live by it — believing that the Word of God is living and active, sharper than any two-edged sword.</p>'},
+  prayer:{t:'Prayer & Worship',s:'Our Beliefs',b:'<p>We are a church built on prayer. Corporate intercession, personal devotion, and Spirit-led worship form the backbone of everything we do.</p><p>We gather weekly for prayer services because we believe that a praying church is an unstoppable church in God\'s Kingdom.</p>'},
+  holiness:{t:'Holiness of Life',s:'Our Beliefs',b:'<p>We believe that God\'s standard for His people is holiness — not as a burden, but as the natural fruit of a life surrendered to the Holy Spirit.</p><p>"Be holy, because I am holy." — 1 Peter 1:16. This is our calling and our delight.</p>'},
+  cross:{t:'The Cross',s:'Our Beliefs',b:'<p>The atoning death, burial, and resurrection of Jesus Christ is the cornerstone of our faith. There is no other name under heaven by which we must be saved.</p><p>We preach Christ crucified — the power of God and the wisdom of God (1 Corinthians 1:23–24).</p>'},
+  community:{t:'Community & Love',s:'Our Beliefs',b:'<p>The Church is not a building — it is a family. We are committed to loving one another with authentic, sacrificial, and joyful community life.</p><p>"By this everyone will know that you are my disciples, if you love one another." — John 13:35</p>'},
+  mission:{t:'Global Mission',s:'Our Beliefs',b:'<p>We take the Great Commission seriously. Our vision extends beyond our local community to reach nations and peoples who have not yet heard the Gospel.</p><p>"Go and make disciples of all nations." — Matthew 28:19</p>'},
+  sm:{t:'Morning Worship',s:'Sunday · 9:00 AM',b:'<p>Our 9:00 AM Sunday service is an intimate time of worship and the Word. Ideal for families with children and early risers who love starting their Sunday in God\'s presence.</p><p>Children\'s Ministry runs concurrently for ages 2–12. No prior booking required.</p>'},
+  smain:{t:'Main Worship Service',s:'Sunday · 11:00 AM',b:'<p>Our flagship Sunday celebration brings the full congregation together for vibrant praise, powerful preaching, and an open altar call.</p><p>This service is live-streamed on YouTube for those unable to attend. All are welcome!</p>'},
+  sp:{t:'Prayer & Fasting',s:'Wednesday · 6:30 PM',b:'<p>Every Wednesday we set aside the busyness of the week to seek God\'s face through intercession and fasting. This is one of the most powerful nights of the week.</p><p>No registration needed. Bring your prayer list and come expectant!</p>'},
+  sb:{t:'Friday Bible Study',s:'Friday · 7:00 PM',b:'<p>In-depth, verse-by-verse teaching through Scripture. Whether you are a new believer or a seasoned saint, you will grow every Friday evening.</p><p>Printed study notes provided. Children\'s care available. Light refreshments served after the session.</p>'},
+};
+function openModal(key){
+  const d=beliefModals[key];if(!d)return;
+  showModal(`<h3>${d.t}</h3><div class="modal-sub">${d.s}</div>${d.b}`);
+}
+function showModal(html){document.getElementById('mContent').innerHTML=html;document.getElementById('mOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(e){if(e.target===document.getElementById('mOverlay'))closeModalBtn()}
+function closeModalBtn(){document.getElementById('mOverlay').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn()});
+
+// PRAYER FORM
+function submitPrayer(){
+  let ok=true;
+  const n=document.getElementById('pName'),r=document.getElementById('pReq');
+  const ne=document.getElementById('pNameErr'),re=document.getElementById('pReqErr');
+  if(!n.value.trim()){n.classList.add('err');ne.classList.add('show');ok=false}else{n.classList.remove('err');ne.classList.remove('show')}
+  if(!r.value.trim()||r.value.trim().length<5){r.classList.add('err');re.classList.add('show');ok=false}else{r.classList.remove('err');re.classList.remove('show')}
+  if(!ok)return;
+  document.getElementById('pFormWrap').style.display='none';
+  document.getElementById('pSuccess').style.display='block';
+  const c=document.getElementById('pCount');if(c){const m=c.textContent.match(/(\d+)/);if(m)c.textContent=`✦ ${+m[1]+1} prayer requests submitted this month`}
+}
+function resetPrayer(){
+  document.getElementById('pFormWrap').style.display='block';
+  document.getElementById('pSuccess').style.display='none';
+  ['pName','pEmail','pReq'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.classList.remove('err')}});
+  document.getElementById('pCat').selectedIndex=0;
+  ['pNameErr','pReqErr'].forEach(id=>document.getElementById(id).classList.remove('show'));
+}
+
+// CONTACT FORM
+function submitContact(){
+  let ok=true;
+  const fn=document.getElementById('cFirst'),em=document.getElementById('cEmail'),msg=document.getElementById('cMsg');
+  const fne=document.getElementById('cFirstErr'),eme=document.getElementById('cEmailErr'),msge=document.getElementById('cMsgErr');
+  if(!fn.value.trim()){fn.classList.add('err');fne.classList.add('show');ok=false}else{fn.classList.remove('err');fne.classList.remove('show')}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){em.classList.add('err');eme.classList.add('show');ok=false}else{em.classList.remove('err');eme.classList.remove('show')}
+  if(!msg.value.trim()||msg.value.trim().length<5){msg.classList.add('err');msge.classList.add('show');ok=false}else{msg.classList.remove('err');msge.classList.remove('show')}
+  if(!ok)return;
+  document.getElementById('cFormWrap').style.display='none';
+  document.getElementById('cSuccess').style.display='block';
+}
+function resetContact(){
+  document.getElementById('cFormWrap').style.display='block';
+  document.getElementById('cSuccess').style.display='none';
+  ['cFirst','cLast','cEmail','cMsg'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.classList.remove('err')}});
+  document.getElementById('cSubj').selectedIndex=0;
+  ['cFirstErr','cEmailErr','cMsgErr'].forEach(id=>document.getElementById(id).classList.remove('show'));
+}
+
+// ─── ADMIN SYNC: Load changes saved from admin panel ───
+(function applyAdminState(){
+  let s;
+  try{s=JSON.parse(localStorage.getItem('shilohAdminState')||'{}');}catch(e){return;}
+  if(!s||!Object.keys(s).length)return;
+
+  function set(sel,val,prop='textContent'){if(!val)return;const el=document.querySelector(sel);if(el)el[prop]=val;}
+  function setAll(sel,val,prop='textContent'){if(!val)return;document.querySelectorAll(sel).forEach(el=>el[prop]=val);}
+
+  // Hero
+  if(s.heroHeadline){
+    const h=document.querySelector('.hero h1');
+    if(h&&s.heroHighlight){
+      const parts=s.heroHeadline.split(s.heroHighlight);
+      h.innerHTML=parts[0]+'<em>'+s.heroHighlight+'</em>'+(parts[1]||'');
+    }
+  }
+  if(s.heroSub)set('.hero-sub',s.heroSub);
+  if(s.heroBt1)set('.hero-actions .btn-primary',s.heroBt1);
+  if(s.heroBt2)set('.hero-actions .btn-ghost',s.heroBt2);
+  if(s.heroEyebrow)set('.hero-eyebrow span',s.heroEyebrow);
+  if(s.ticker1){const ts=document.querySelectorAll('.ticker-item');if(ts[0])ts[0].innerHTML='<strong>'+s.ticker1.split('—')[0].trim()+'</strong>'+(s.ticker1.includes('—')?' — '+s.ticker1.split('—')[1].trim():'');}
+  if(s.verse)set('.cross-card-quote',s.verse+(s.verseRef?' <cite>— '+s.verseRef+'</cite>':''));
+
+  // Stats
+  if(s.statMembers)document.querySelectorAll('.ctr')[0].dataset.t=s.statMembers;
+  if(s.statYears)document.querySelectorAll('.ctr')[1].dataset.t=s.statYears;
+  if(s.statNations)document.querySelectorAll('.ctr')[2].dataset.t=s.statNations;
+  if(s.statBaptised)document.querySelectorAll('.ctr')[3].dataset.t=s.statBaptised;
+  if(s.statMembersL)document.querySelectorAll('.stat-label')[0].textContent=s.statMembersL;
+  if(s.statYearsL)document.querySelectorAll('.stat-label')[1].textContent=s.statYearsL;
+  if(s.statNationsL)document.querySelectorAll('.stat-label')[2].textContent=s.statNationsL;
+  if(s.statBaptisedL)document.querySelectorAll('.stat-label')[3].textContent=s.statBaptisedL;
+
+  // About
+  const bps=document.querySelectorAll('#about .body-text');
+  if(s.aboutP1&&bps[0])bps[0].textContent=s.aboutP1;
+  if(s.aboutP2&&bps[1])bps[1].textContent=s.aboutP2;
+
+  // Pastor
+  if(s.pastorName)set('.pastor-name',s.pastorName);
+  if(s.pastorTitle)set('.pastor-tag',s.pastorTitle);
+  const pbps=document.querySelectorAll('#pastor .body-text');
+  if(s.pastorBio1&&pbps[0])pbps[0].textContent=s.pastorBio1;
+  if(s.pastorBio2&&pbps[1])pbps[1].textContent=s.pastorBio2;
+
+  // Contact
+  const cItems=document.querySelectorAll('.contact-item .ci-val');
+  if(s.contactAddr&&cItems[0])cItems[0].textContent=s.contactAddr;
+  if(s.contactPhone&&cItems[1])cItems[1].textContent=s.contactPhone;
+  if(s.contactEmail&&cItems[2])cItems[2].textContent=s.contactEmail;
+  if(s.contactHrs1&&s.contactHrs2&&cItems[3])cItems[3].innerHTML=s.contactHrs1+'<br>'+s.contactHrs2;
+  if(s.contactMap){const mb=document.querySelector('.map-box');if(mb)mb.onclick=()=>window.open(s.contactMap,'_blank');}
+
+  // Services — rebuild service cards
+  if(s.services&&s.services.length){
+    const grid=document.querySelector('.services-grid');
+    if(grid){
+      grid.innerHTML=s.services.map((sv,i)=>`
+        <div class="service-card reveal d${i+1}" onclick="openModal('s${i}')">
+          <div class="service-day">${sv.day}</div>
+          <h3>${sv.name}</h3>
+          <div class="service-time">${sv.time}</div>
+          <p>${sv.desc}</p>
+        </div>
+      `).join('');
+      // Add modals for new services
+      s.services.forEach((sv,i)=>{
+        modals['s'+i]={t:sv.name,s:sv.day+' · '+sv.time,b:'<p>'+sv.desc+'</p>'};
+      });
+    }
+    // Rebuild ticker if needed
+    const ti=document.querySelectorAll('.ticker-item');
+    const sunSvcs=s.services.filter(sv=>sv.day==='Sunday');
+    if(sunSvcs.length&&ti[0])ti[0].innerHTML='<strong>Sunday Worship</strong> — '+sunSvcs.map(sv=>sv.time).join(' & ');
+    const wedSvcs=s.services.filter(sv=>sv.day==='Wednesday');
+    if(wedSvcs.length&&ti[1])ti[1].innerHTML='<strong>'+wedSvcs[0].name+'</strong> — '+wedSvcs[0].time;
+    const friSvcs=s.services.filter(sv=>sv.day==='Friday');
+    if(friSvcs.length&&ti[2])ti[2].innerHTML='<strong>'+friSvcs[0].name+'</strong> — '+friSvcs[0].time;
+  }
+
+  // Events — rebuild events list
+  if(s.events&&s.events.length){
+    const evList=document.querySelector('.events-list');
+    if(evList){
+      evList.innerHTML=s.events.filter(e=>e.active).map(e=>`
+        <div class="event-row" data-eid="ea${e.id}">
+          <div class="event-date"><div class="month">${e.month}</div><div class="day">${e.day}</div></div>
+          <div class="event-info"><h4>${e.title}</h4><p>${e.time} · ${e.location}</p></div>
+          <span class="event-badge ${e.badge==='Special'||e.badge==='Outreach'||e.badge==='Annual'?'badge-special':'badge-regular'}">${e.badge}</span>
+        </div>
+        <div class="event-expand" id="ea${e.id}"><p>${e.desc}</p><a href="#contact" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Register to Attend</a></div>
+      `).join('');
+      document.querySelectorAll('.event-row').forEach(row=>{
+        row.addEventListener('click',()=>{
+          const id=row.dataset.eid,el=document.getElementById(id),isOpen=el.classList.contains('open');
+          document.querySelectorAll('.event-expand').forEach(e=>e.classList.remove('open'));
+          if(!isOpen)el.classList.add('open');
+        });
+      });
+    }
+  }
+
+  // Testimonials — rebuild slider
+  if(s.testimonials&&s.testimonials.length){
+    const active=s.testimonials.filter(t=>t.active);
+    if(active.length){
+      const slider=document.getElementById('tSlider');
+      if(slider){
+        slider.innerHTML=active.map(t=>`
+          <div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">${t.text}</p><div class="t-author">— ${t.author}, Member since ${t.since}</div></div></div>
+        `).join('');
+        // Reinit dots
+        const dotsC=document.getElementById('tDots');
+        if(dotsC){
+          dotsC.innerHTML='';
+          active.forEach((_,i)=>{const d=document.createElement('button');d.className='t-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
+        }
+        tCur=0;tSlides=document.querySelectorAll('.t-slide');tTotal=active.length;
+      }
+    }
+  }
+
+  // Sermons — rebuild sermon panels
+  if(s.sermons&&s.sermons.length){
+    ['recent','series','topical'].forEach(cat=>{
+      const panel=document.getElementById('tab-'+cat);
+      if(!panel)return;
+      const catName=cat==='recent'?'Recent':cat==='series'?'Series':'Topical';
+      const filtered=s.sermons.filter(sm=>sm.category===catName);
+      if(!filtered.length)return;
+      panel.innerHTML=filtered.map(sm=>`
+        <div class="sermon-card" data-title="${sm.title}" data-date="${sm.date}" data-dur="${sm.duration}">
+          <div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+          <div class="sermon-body"><div class="sermon-date">${sm.date}</div><h4>${sm.title}</h4><p>${sm.desc||''}</p>
+          <div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${sm.duration}</div></div>
+        </div>
+      `).join('');
+      panel.querySelectorAll('.sermon-card').forEach(card=>{
+        card.addEventListener('click',()=>{
+          const t=card.dataset.title,d=card.dataset.date,dur=card.dataset.dur;
+          showModal(`<h3>${t}</h3><div class="modal-sub">${d}</div><p>Duration: <strong>${dur}</strong>.</p><p><a href="${s.socialYt||'#'}" target="_blank" class="btn-primary" style="margin-top:.5rem;display:inline-block">▶ Watch on YouTube</a></p>`);
+        });
+      });
+    });
+  }
+
+  // Footer copyright
+  if(s.copyright)set('.footer-bottom p',s.copyright);
+  if(s.siteName){setAll('.nav-logo-text','');const l=document.querySelector('.nav-logo-text');if(l)l.innerHTML=s.siteName+'<span>Admin-Managed</span>';}
+
+  // M-Pesa details in giving modal
+  if(s.mpesaPaybill||s.mpesaAccount){
+    const origBelief=window.beliefModals||{};
+    // Will be picked up when give modal opens
+    window.__mpesa={paybill:s.mpesaPaybill,account:s.mpesaAccount};
+  }
+
+  // Admin link in footer
+  const fb=document.querySelector('.footer-bottom');
+  if(fb&&!fb.querySelector('.admin-link')){
+    const a=document.createElement('a');
+    a.href='shiloh-admin.html';a.className='admin-link';
+    a.style.cssText='font-size:.72rem;color:rgba(201,151,58,.4);text-decoration:none;transition:color .3s';
+    a.textContent='⚙ Admin';a.onmouseover=()=>a.style.color='var(--gold)';a.onmouseout=()=>a.style.color='rgba(201,151,58,.4)';
+    fb.appendChild(a);
+  }
+
+  // Secret admin login overlay
+  const secretOverlay = document.getElementById('secretAdminLogin');
+  const secretInput = document.getElementById('secretAdminPass');
+  const secretError = document.getElementById('secretAdminError');
+
+  function showSecretLogin(){
+    if(!secretOverlay) return;
+    secretOverlay.style.display='flex';
+    secretOverlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    if(secretInput){ secretInput.value=''; secretInput.focus(); }
+    if(secretError) secretError.style.display='none';
+  }
+  function hideSecretLogin(){
+    if(!secretOverlay) return;
+    secretOverlay.style.display='none';
+    secretOverlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  function checkAdminSecret(){
+    if(!secretInput || !secretError) return;
+    const secret = 'shiloh2025';
+    if(secretInput.value.trim()===secret){
+      window.location.href='shiloh-admin.html';
+    } else {
+      secretError.style.display='block';
+      secretInput.value='';
+      secretInput.focus();
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='a'){
+      e.preventDefault();
+      showSecretLogin();
+    }
+  });
+
+  let logoClickCount = 0;
+  let logoClickTimer = null;
+  window.countLogoClick = function(e){
+    if(e) e.preventDefault();
+    logoClickCount += 1;
+    if(logoClickTimer) clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(()=>{ logoClickCount = 0; logoClickTimer = null; }, 2500);
+    if(logoClickCount >= 5){
+      window.location.href = 'shiloh-admin.html';
+    }
+    return false;
+  };
+
+  if(secretOverlay){
+    secretOverlay.addEventListener('click', e => {
+      if(e.target===secretOverlay) hideSecretLogin();
+    });
+  }
+
+  window.showSecretLogin = showSecretLogin;
+  window.hideSecretLogin = hideSecretLogin;
+  window.checkAdminSecret = checkAdminSecret;
+})();
+</script>
+</body>
+</html>
