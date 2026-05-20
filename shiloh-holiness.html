@@ -151,6 +151,8 @@ h2 em{font-style:italic;color:var(--gold)}
 .sermon-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.1)}
 .sermon-thumb{background:var(--navy);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .sermon-thumb::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(201,151,58,.2),transparent 60%)}
+.sermon-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sermon-thumb.has-image::before{background:linear-gradient(to top,rgba(13,27,46,.45),transparent 58%)}
 .play-btn{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s;position:relative;z-index:1}
 .play-btn svg{width:20px;height:20px;fill:var(--deep);margin-left:3px}
 .sermon-card:hover .play-btn{transform:scale(1.12);box-shadow:0 0 0 8px rgba(201,151,58,.2)}
@@ -208,6 +210,8 @@ h2 em{font-style:italic;color:var(--gold)}
 .pastor-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
 .pastor-placeholder{background:linear-gradient(135deg,rgba(201,151,58,.18),rgba(13,27,46,.85));border-radius:4px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,151,58,.2);position:relative;overflow:hidden}
 .pastor-placeholder::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,151,58,.12),transparent 60%)}
+.pastor-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pastor-placeholder.has-photo::after{background:linear-gradient(to top,rgba(13,27,46,.55),transparent 45%)}
 .pastor-icon{width:48%;opacity:.22}
 .pastor-tag{position:absolute;bottom:-1px;left:-1px;background:var(--gold);color:var(--deep);padding:.6rem 1.2rem;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
 .pastor-name{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-light);font-style:italic;margin-bottom:1.5rem}
@@ -245,6 +249,11 @@ textarea{resize:vertical;min-height:100px}
 .fsuccess p{font-size:.88rem;color:var(--muted)}
 .check-label{display:flex;align-items:center;gap:.6rem;cursor:pointer;font-size:.88rem;color:var(--text);margin-bottom:.6rem}
 .check-label input[type=checkbox]{width:auto;cursor:pointer}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.empty-public{border:1px dashed rgba(201,151,58,.28);border-radius:4px;padding:1.4rem;text-align:center;color:var(--muted);font-size:.88rem;background:rgba(255,255,255,.04)}
+button[disabled],.btn-primary[aria-disabled=true]{opacity:.58;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.site-notice{position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:180;width:min(92vw,980px);display:none;align-items:center;justify-content:center;text-align:center;padding:.75rem 1rem;border:1px solid rgba(201,151,58,.35);background:rgba(9,21,38,.94);color:var(--cream);box-shadow:0 10px 36px rgba(0,0,0,.28);font-size:.84rem;line-height:1.5}
+.site-notice.show{display:flex}
 
 /* CONTACT */
 .contact-section{background:var(--cream)}
@@ -318,6 +327,7 @@ footer{background:var(--deep);padding:3rem 5% 2rem;border-top:1px solid rgba(201
 </style>
 </head>
 <body>
+<div class="site-notice" id="siteNotice"></div>
 <div id="secretAdminLogin" class="admin-login-overlay" aria-hidden="true">
   <div class="admin-login-box" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
     <h2 id="adminLoginTitle">Admin Access</h2>
@@ -562,9 +572,10 @@ footer{background:var(--deep);padding:3rem 5% 2rem;border-top:1px solid rgba(201
       <div class="prayer-form-box" id="pFormWrap">
         <h3>Your Prayer Request</h3>
         <div class="prayer-count" id="pCount">✦ 47 prayer requests submitted this month</div>
+        <div class="hp-field" aria-hidden="true"><label>Website</label><input type="text" id="pWebsite" tabindex="-1" autocomplete="off"></div>
         <div class="form-row">
           <div class="form-group"><label>First Name</label><input type="text" id="pName" placeholder="Your name"><div class="ferr" id="pNameErr">Please enter your name</div></div>
-          <div class="form-group"><label>Email (optional)</label><input type="email" id="pEmail" placeholder="For follow-up"></div>
+          <div class="form-group"><label>Email (optional)</label><input type="text" inputmode="email" autocomplete="email" id="pEmail" placeholder="For follow-up"></div>
         </div>
         <div class="form-group"><label>Category</label><select id="pCat"><option value="">Select…</option><option>Health &amp; Healing</option><option>Family &amp; Marriage</option><option>Financial Breakthrough</option><option>Salvation of Loved One</option><option>Guidance &amp; Direction</option><option>Other</option></select></div>
         <div class="form-group"><label>Your Request</label><textarea id="pReq" rows="4" placeholder="Share what is on your heart…"></textarea><div class="ferr" id="pReqErr">Please share your prayer request</div></div>
@@ -593,11 +604,12 @@ footer{background:var(--deep);padding:3rem 5% 2rem;border-top:1px solid rgba(201
     <div class="reveal-right">
       <div class="contact-form-box" id="cFormWrap">
         <h3>Send Us a Message</h3>
+        <div class="hp-field" aria-hidden="true"><label>Website</label><input type="text" id="cWebsite" tabindex="-1" autocomplete="off"></div>
         <div class="form-row">
           <div class="form-group"><label>First Name</label><input type="text" id="cFirst" placeholder="John"><div class="ferr" id="cFirstErr">Required</div></div>
           <div class="form-group"><label>Last Name</label><input type="text" id="cLast" placeholder="Doe"></div>
         </div>
-        <div class="form-group"><label>Email Address</label><input type="email" id="cEmail" placeholder="john@email.com"><div class="ferr" id="cEmailErr">Valid email required</div></div>
+        <div class="form-group"><label>Email Address</label><input type="text" inputmode="email" autocomplete="email" id="cEmail" placeholder="john@email.com"><div class="ferr" id="cEmailErr">Valid email required</div></div>
         <div class="form-group"><label>Subject</label><select id="cSubj"><option value="">Select a topic…</option><option>First-Time Visit</option><option>Prayer Request</option><option>Baptism Registration</option><option>Volunteering</option><option>Pastoral Counselling</option><option>Other</option></select></div>
         <div class="form-group"><label>Message</label><textarea id="cMsg" placeholder="How can we help you?"></textarea><div class="ferr" id="cMsgErr">Please enter a message</div></div>
         <button class="btn-primary" style="width:100%" onclick="submitContact()">Send Message</button>
@@ -638,6 +650,73 @@ footer{background:var(--deep);padding:3rem 5% 2rem;border-top:1px solid rgba(201
 </div>
 
 <script>
+const API_BASE_URL = (() => {
+  if (window.SHILOH_API_BASE_URL) return window.SHILOH_API_BASE_URL.replace(/\/+$/, '');
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    if (location.port === '4000') return location.origin;
+    return `${location.protocol}//${location.hostname || 'localhost'}:4000`;
+  }
+  return 'http://localhost:4000';
+})();
+
+let givingSettings = { mpesaPaybill: '000000', mpesaAccount: 'SHILOH' };
+let siteFeatures = {
+  websiteLive: true,
+  sermonArchivePublic: true,
+  prayerRequestFormEnabled: true,
+  eventRegistrationEnabled: true,
+  maintenanceMode: false
+};
+const publicEventsById = new Map();
+
+function esc(value){return String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function setText(sel,val){if(val===undefined||val===null||val==='')return;const el=document.querySelector(sel);if(el)el.textContent=val;}
+function setHtml(sel,val){if(val===undefined||val===null||val==='')return;const el=document.querySelector(sel);if(el)el.innerHTML=val;}
+function setAllText(sel,val){if(val===undefined||val===null||val==='')return;document.querySelectorAll(sel).forEach(el=>el.textContent=val);}
+function publicEmpty(message){return `<div class="empty-public">${esc(message)}</div>`;}
+function friendlyError(err){
+  const fields=err?.fields&&typeof err.fields==='object'?Object.values(err.fields).flat().join(' '):'';
+  return fields || err?.message || 'Something went wrong. Please try again.';
+}
+function featureEnabled(key){return siteFeatures[key] !== false;}
+function setBrand(name,tagline){
+  if(!name)return;
+  const compact=name.replace(/Global Ministry/i,'').trim()||name;
+  document.querySelectorAll('.nav-logo-text').forEach(el=>{el.innerHTML=`${esc(compact)}<span>${esc(tagline||'Global Ministry')}</span>`;});
+}
+function minutesLabel(seconds){if(!seconds)return 'Message';const mins=Math.round(seconds/60);return `${mins} min`;}
+function dateParts(iso){
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime())) return {month:'',day:'',label:''};
+  return {
+    month:d.toLocaleDateString('en-KE',{month:'short'}).toUpperCase(),
+    day:d.toLocaleDateString('en-KE',{day:'2-digit'}),
+    label:d.toLocaleDateString('en-KE',{month:'short',day:'numeric',year:'numeric'})
+  };
+}
+function localDateTime(iso){
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString('en-KE',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+}
+async function apiRequest(path,{method='GET',body}={}){
+  const res=await fetch(`${API_BASE_URL}${path}`,{
+    method,
+    credentials:'include',
+    headers:body?{'Content-Type':'application/json','Accept':'application/json'}:{'Accept':'application/json'},
+    body:body?JSON.stringify(body):undefined
+  });
+  let payload=null;
+  try{payload=await res.json();}catch(e){}
+  if(!res.ok){
+    const err=new Error(payload?.error?.message||'Request failed');
+    err.code=payload?.error?.code||`HTTP_${res.status}`;
+    err.fields=payload?.error?.fields||{};
+    throw err;
+  }
+  return payload;
+}
+
 // PARTICLES
 (function(){const c=document.getElementById('particles');for(let i=0;i<22;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*4+2;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${-s}px;animation-duration:${Math.random()*14+10}s;animation-delay:${Math.random()*12}s`;c.appendChild(p)}})();
 
@@ -658,13 +737,20 @@ window.addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>400),{pa
 
 // SCROLL REVEAL
 const rvEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');} })},{threshold:.1,rootMargin:'0px 0px -40px 0px'}).observe=function(){};
 const ro=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+function observeRevealElements(root=document){
+  root.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+    if(el.dataset.revealObserved)return;
+    el.dataset.revealObserved='1';
+    ro.observe(el);
+  });
+}
 rvEls.forEach(el=>ro.observe(el));
 
 // COUNTER
 document.querySelectorAll('.ctr').forEach(el=>{
-  new IntersectionObserver(([e])=>{if(e.isIntersecting){const t=+el.dataset.t,dur=1800;let st=null;(function step(ts){if(!st)st=ts;const p=Math.min((ts-st)/dur,1),v=1-Math.pow(1-p,3);el.textContent=Math.round(v*t).toLocaleString();if(p<1)requestAnimationFrame(step)})(performance.now());e.target.disconnect()}},{threshold:.5}).observe(el);
+  const counterObserver=new IntersectionObserver(([e],observer)=>{if(e.isIntersecting){const t=+el.dataset.t,dur=1800;let st=null;(function step(ts){if(!st)st=ts;const p=Math.min((ts-st)/dur,1),v=1-Math.pow(1-p,3);el.textContent=Math.round(v*t).toLocaleString();if(p<1)requestAnimationFrame(step)})(performance.now());observer.unobserve(el)}},{threshold:.5});
+  counterObserver.observe(el);
 });
 
 // ACTIVE NAV
@@ -693,7 +779,8 @@ document.querySelectorAll('.event-row').forEach(row=>{
 
 // TESTIMONIALS
 let tCur=0;
-const tSlider=document.getElementById('tSlider'),tSlides=document.querySelectorAll('.t-slide'),tTotal=tSlides.length;
+const tSlider=document.getElementById('tSlider');
+let tSlides=document.querySelectorAll('.t-slide'),tTotal=tSlides.length;
 const dotsC=document.getElementById('tDots');
 tSlides.forEach((_,i)=>{const d=document.createElement('button');d.className='t-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
 function goTo(n){tCur=(n+tTotal)%tTotal;tSlider.style.transform=`translateX(-${tCur*100}%)`;document.querySelectorAll('.t-dot').forEach((d,i)=>d.classList.toggle('active',i===tCur))}
@@ -709,9 +796,35 @@ document.querySelectorAll('.give-btn').forEach(btn=>{btn.addEventListener('click
 document.getElementById('giveCustom').addEventListener('input',()=>document.querySelectorAll('.give-btn').forEach(b=>b.classList.remove('selected')));
 document.getElementById('giveNow').addEventListener('click',()=>{
   const sel=document.querySelector('.give-btn.selected'),custom=document.getElementById('giveCustom').value;
-  const amt=custom?Number(custom).toLocaleString():(sel?sel.dataset.amt:'1,000');
-  showModal(`<h3>Give Online</h3><div class="modal-sub">Secure Giving · KES ${amt}</div><p>To complete your gift of <strong>KES ${amt}</strong>, use one of the options below:</p><p>• <strong>M-Pesa Paybill:</strong> 000000 · Account: SHILOH<br>• <strong>Bank Transfer:</strong> Contact the office for details<br>• <strong>Sunday Offering:</strong> Give in person during any service</p><p style="font-size:.82rem;color:var(--muted);margin-top:1rem">Every contribution is an act of worship. God will honour your faithfulness. Thank you!</p>`);
+  const amount=custom?Number(custom):(sel?Number(sel.dataset.amt):1000);
+  const safeAmount=Number.isFinite(amount)&&amount>0?Math.round(amount):1000;
+  showModal(`<h3>Give Online</h3><div class="modal-sub">M-Pesa STK Push · KES ${safeAmount.toLocaleString()}</div><p>Enter your M-Pesa phone number and the backend will initiate a secure STK Push. Payment status is confirmed only by Safaricom callback.</p>
+    <div class="form-group"><label>Your Name (optional)</label><input type="text" id="donorName" placeholder="Your name"></div>
+    <div class="form-group"><label>M-Pesa Phone Number</label><input type="tel" id="donorPhone" placeholder="2547XXXXXXXX"></div>
+    <div class="hp-field" aria-hidden="true"><label>Website</label><input type="text" id="donorWebsite" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" id="donorAmount" value="${safeAmount}">
+    <button class="btn-primary" id="donationSubmitBtn" style="width:100%;margin-top:.6rem" onclick="submitDonationFromModal()">Send STK Push</button>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:1rem">Manual option: Paybill <strong>${esc(givingSettings.mpesaPaybill)}</strong>, Account <strong>${esc(givingSettings.mpesaAccount)}</strong>.</p>`);
 });
+
+async function submitDonationFromModal(){
+  const phone=document.getElementById('donorPhone')?.value.trim();
+  const donorName=document.getElementById('donorName')?.value.trim();
+  const amount=Number(document.getElementById('donorAmount')?.value||0);
+  const website=document.getElementById('donorWebsite')?.value.trim();
+  const btn=document.getElementById('donationSubmitBtn');
+  if(!phone||phone.length<9){showModal('<h3>Phone Required</h3><p>Please enter a valid M-Pesa phone number to continue.</p>');return;}
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Sending request...';}
+    const res=await apiRequest('/api/public/donations/initiate',{method:'POST',body:{amount,phone,donorName:donorName||undefined,purpose:'General Giving',website:website||undefined}});
+    showModal(`<h3>Check Your Phone</h3><div class="modal-sub">Donation request sent</div><p>${esc(res.data.customerMessage||'Enter your M-Pesa PIN on your phone to complete the donation.')}</p>`);
+  }catch(err){
+    const message=err.code==='MPESA_NOT_CONFIGURED'?'M-Pesa is not configured on this local backend yet. Add Daraja credentials in .env before testing live STK Push.':friendlyError(err);
+    showModal(`<h3>Donation Not Started</h3><p>${esc(message)}</p><p style="font-size:.82rem;color:var(--muted);margin-top:1rem">You can still use Paybill <strong>${esc(givingSettings.mpesaPaybill)}</strong>, Account <strong>${esc(givingSettings.mpesaAccount)}</strong>.</p>`);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Send STK Push';}
+  }
+}
 
 // MODALS
 const beliefModals={
@@ -737,16 +850,33 @@ function closeModalBtn(){document.getElementById('mOverlay').classList.remove('o
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn()});
 
 // PRAYER FORM
-function submitPrayer(){
+async function submitPrayer(){
   let ok=true;
   const n=document.getElementById('pName'),r=document.getElementById('pReq');
   const ne=document.getElementById('pNameErr'),re=document.getElementById('pReqErr');
   if(!n.value.trim()){n.classList.add('err');ne.classList.add('show');ok=false}else{n.classList.remove('err');ne.classList.remove('show')}
-  if(!r.value.trim()||r.value.trim().length<5){r.classList.add('err');re.classList.add('show');ok=false}else{r.classList.remove('err');re.classList.remove('show')}
+  if(!r.value.trim()||r.value.trim().length<10){r.classList.add('err');re.classList.add('show');ok=false}else{r.classList.remove('err');re.classList.remove('show')}
   if(!ok)return;
-  document.getElementById('pFormWrap').style.display='none';
-  document.getElementById('pSuccess').style.display='block';
-  const c=document.getElementById('pCount');if(c){const m=c.textContent.match(/(\d+)/);if(m)c.textContent=`✦ ${+m[1]+1} prayer requests submitted this month`}
+  const btn=document.querySelector('#pFormWrap .btn-primary');
+  if(btn){btn.disabled=true;btn.textContent='Submitting...';}
+  try{
+    await apiRequest('/api/public/prayer-requests',{method:'POST',body:{
+      firstName:n.value.trim(),
+      email:document.getElementById('pEmail').value.trim()||undefined,
+      category:document.getElementById('pCat').value||undefined,
+      requestText:r.value.trim(),
+      isConfidential:document.getElementById('pConf').checked,
+      wantsContact:document.getElementById('pCont').checked,
+      website:document.getElementById('pWebsite')?.value.trim()||undefined
+    }});
+    document.getElementById('pFormWrap').style.display='none';
+    document.getElementById('pSuccess').style.display='block';
+    const c=document.getElementById('pCount');if(c){const m=c.textContent.match(/(\d+)/);if(m)c.textContent=`✦ ${+m[1]+1} prayer requests submitted this month`}
+  }catch(err){
+    showModal(`<h3>Prayer Request Not Sent</h3><p>${esc(friendlyError(err))}</p>`);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Submit Prayer Request';}
+  }
 }
 function resetPrayer(){
   document.getElementById('pFormWrap').style.display='block';
@@ -757,16 +887,32 @@ function resetPrayer(){
 }
 
 // CONTACT FORM
-function submitContact(){
+async function submitContact(){
   let ok=true;
   const fn=document.getElementById('cFirst'),em=document.getElementById('cEmail'),msg=document.getElementById('cMsg');
   const fne=document.getElementById('cFirstErr'),eme=document.getElementById('cEmailErr'),msge=document.getElementById('cMsgErr');
   if(!fn.value.trim()){fn.classList.add('err');fne.classList.add('show');ok=false}else{fn.classList.remove('err');fne.classList.remove('show')}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){em.classList.add('err');eme.classList.add('show');ok=false}else{em.classList.remove('err');eme.classList.remove('show')}
-  if(!msg.value.trim()||msg.value.trim().length<5){msg.classList.add('err');msge.classList.add('show');ok=false}else{msg.classList.remove('err');msge.classList.remove('show')}
+  if(!msg.value.trim()||msg.value.trim().length<10){msg.classList.add('err');msge.classList.add('show');ok=false}else{msg.classList.remove('err');msge.classList.remove('show')}
   if(!ok)return;
-  document.getElementById('cFormWrap').style.display='none';
-  document.getElementById('cSuccess').style.display='block';
+  const btn=document.querySelector('#cFormWrap .btn-primary');
+  if(btn){btn.disabled=true;btn.textContent='Sending...';}
+  try{
+    await apiRequest('/api/public/contact-messages',{method:'POST',body:{
+      firstName:fn.value.trim(),
+      lastName:document.getElementById('cLast').value.trim()||undefined,
+      email:em.value.trim(),
+      subject:document.getElementById('cSubj').value||undefined,
+      message:msg.value.trim(),
+      website:document.getElementById('cWebsite')?.value.trim()||undefined
+    }});
+    document.getElementById('cFormWrap').style.display='none';
+    document.getElementById('cSuccess').style.display='block';
+  }catch(err){
+    showModal(`<h3>Message Not Sent</h3><p>${esc(friendlyError(err))}</p>`);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Send Message';}
+  }
 }
 function resetContact(){
   document.getElementById('cFormWrap').style.display='block';
@@ -776,235 +922,273 @@ function resetContact(){
   ['cFirstErr','cEmailErr','cMsgErr'].forEach(id=>document.getElementById(id).classList.remove('show'));
 }
 
-// ─── ADMIN SYNC: Load changes saved from admin panel ───
-(function applyAdminState(){
-  let s;
-  try{s=JSON.parse(localStorage.getItem('shilohAdminState')||'{}');}catch(e){return;}
-  if(!s||!Object.keys(s).length)return;
-
-  function set(sel,val,prop='textContent'){if(!val)return;const el=document.querySelector(sel);if(el)el[prop]=val;}
-  function setAll(sel,val,prop='textContent'){if(!val)return;document.querySelectorAll(sel).forEach(el=>el[prop]=val);}
-
-  // Hero
-  if(s.heroHeadline){
-    const h=document.querySelector('.hero h1');
-    if(h&&s.heroHighlight){
-      const parts=s.heroHeadline.split(s.heroHighlight);
-      h.innerHTML=parts[0]+'<em>'+s.heroHighlight+'</em>'+(parts[1]||'');
-    }
+// ─── BACKEND SYNC ───
+function renderHeadline(headline,highlight){
+  const h=document.querySelector('.hero h1');
+  if(!h||!headline)return;
+  if(highlight&&headline.includes(highlight)){
+    const parts=headline.split(highlight);
+    h.innerHTML=`${esc(parts[0])}<em>${esc(highlight)}</em>${esc(parts.slice(1).join(highlight))}`;
+  }else{
+    h.textContent=headline;
   }
-  if(s.heroSub)set('.hero-sub',s.heroSub);
-  if(s.heroBt1)set('.hero-actions .btn-primary',s.heroBt1);
-  if(s.heroBt2)set('.hero-actions .btn-ghost',s.heroBt2);
-  if(s.heroEyebrow)set('.hero-eyebrow span',s.heroEyebrow);
-  if(s.ticker1){const ts=document.querySelectorAll('.ticker-item');if(ts[0])ts[0].innerHTML='<strong>'+s.ticker1.split('—')[0].trim()+'</strong>'+(s.ticker1.includes('—')?' — '+s.ticker1.split('—')[1].trim():'');}
-  if(s.verse)set('.cross-card-quote',s.verse+(s.verseRef?' <cite>— '+s.verseRef+'</cite>':''));
+}
 
-  // Stats
-  if(s.statMembers)document.querySelectorAll('.ctr')[0].dataset.t=s.statMembers;
-  if(s.statYears)document.querySelectorAll('.ctr')[1].dataset.t=s.statYears;
-  if(s.statNations)document.querySelectorAll('.ctr')[2].dataset.t=s.statNations;
-  if(s.statBaptised)document.querySelectorAll('.ctr')[3].dataset.t=s.statBaptised;
-  if(s.statMembersL)document.querySelectorAll('.stat-label')[0].textContent=s.statMembersL;
-  if(s.statYearsL)document.querySelectorAll('.stat-label')[1].textContent=s.statYearsL;
-  if(s.statNationsL)document.querySelectorAll('.stat-label')[2].textContent=s.statNationsL;
-  if(s.statBaptisedL)document.querySelectorAll('.stat-label')[3].textContent=s.statBaptisedL;
+function renderServicesFromApi(services){
+  if(!Array.isArray(services))return;
+  const grid=document.querySelector('.services-grid');
+  if(!grid)return;
+  if(!services.length){grid.innerHTML=publicEmpty('Service times will be posted soon.');return;}
+  grid.innerHTML=services.map((sv,i)=>`
+    <div class="service-card reveal d${(i%5)+1}" onclick="openModal('svc-${esc(sv.id)}')">
+      <div class="service-day">${esc(sv.day)}</div>
+      <h3>${esc(sv.name)}</h3>
+      <div class="service-time">${esc(sv.time)}</div>
+      <p>${esc(sv.description)}</p>
+    </div>
+  `).join('');
+  services.forEach(sv=>{beliefModals[`svc-${sv.id}`]={t:sv.name,s:`${sv.day} · ${sv.time}`,b:`<p>${esc(sv.description)}</p>`};});
+  const ticker=document.querySelectorAll('.ticker-item');
+  const sunday=services.filter(sv=>sv.day==='Sunday');
+  if(sunday.length&&ticker[0])ticker[0].innerHTML=`<strong>Sunday Worship</strong> — ${sunday.map(sv=>esc(sv.time)).join(' & ')}`;
+  const wed=services.find(sv=>sv.day==='Wednesday');
+  const fri=services.find(sv=>sv.day==='Friday');
+  if(wed&&ticker[1])ticker[1].innerHTML=`<strong>${esc(wed.name)}</strong> — ${esc(wed.time)}`;
+  if(fri&&ticker[2])ticker[2].innerHTML=`<strong>${esc(fri.name)}</strong> — ${esc(fri.time)}`;
+  observeRevealElements(grid);
+}
 
-  // About
-  const bps=document.querySelectorAll('#about .body-text');
-  if(s.aboutP1&&bps[0])bps[0].textContent=s.aboutP1;
-  if(s.aboutP2&&bps[1])bps[1].textContent=s.aboutP2;
-
-  // Pastor
-  if(s.pastorName)set('.pastor-name',s.pastorName);
-  if(s.pastorTitle)set('.pastor-tag',s.pastorTitle);
-  const pbps=document.querySelectorAll('#pastor .body-text');
-  if(s.pastorBio1&&pbps[0])pbps[0].textContent=s.pastorBio1;
-  if(s.pastorBio2&&pbps[1])pbps[1].textContent=s.pastorBio2;
-
-  // Contact
-  const cItems=document.querySelectorAll('.contact-item .ci-val');
-  if(s.contactAddr&&cItems[0])cItems[0].textContent=s.contactAddr;
-  if(s.contactPhone&&cItems[1])cItems[1].textContent=s.contactPhone;
-  if(s.contactEmail&&cItems[2])cItems[2].textContent=s.contactEmail;
-  if(s.contactHrs1&&s.contactHrs2&&cItems[3])cItems[3].innerHTML=s.contactHrs1+'<br>'+s.contactHrs2;
-  if(s.contactMap){const mb=document.querySelector('.map-box');if(mb)mb.onclick=()=>window.open(s.contactMap,'_blank');}
-
-  // Services — rebuild service cards
-  if(s.services&&s.services.length){
-    const grid=document.querySelector('.services-grid');
-    if(grid){
-      grid.innerHTML=s.services.map((sv,i)=>`
-        <div class="service-card reveal d${i+1}" onclick="openModal('s${i}')">
-          <div class="service-day">${sv.day}</div>
-          <h3>${sv.name}</h3>
-          <div class="service-time">${sv.time}</div>
-          <p>${sv.desc}</p>
-        </div>
-      `).join('');
-      // Add modals for new services
-      s.services.forEach((sv,i)=>{
-        modals['s'+i]={t:sv.name,s:sv.day+' · '+sv.time,b:'<p>'+sv.desc+'</p>'};
-      });
-    }
-    // Rebuild ticker if needed
-    const ti=document.querySelectorAll('.ticker-item');
-    const sunSvcs=s.services.filter(sv=>sv.day==='Sunday');
-    if(sunSvcs.length&&ti[0])ti[0].innerHTML='<strong>Sunday Worship</strong> — '+sunSvcs.map(sv=>sv.time).join(' & ');
-    const wedSvcs=s.services.filter(sv=>sv.day==='Wednesday');
-    if(wedSvcs.length&&ti[1])ti[1].innerHTML='<strong>'+wedSvcs[0].name+'</strong> — '+wedSvcs[0].time;
-    const friSvcs=s.services.filter(sv=>sv.day==='Friday');
-    if(friSvcs.length&&ti[2])ti[2].innerHTML='<strong>'+friSvcs[0].name+'</strong> — '+friSvcs[0].time;
-  }
-
-  // Events — rebuild events list
-  if(s.events&&s.events.length){
-    const evList=document.querySelector('.events-list');
-    if(evList){
-      evList.innerHTML=s.events.filter(e=>e.active).map(e=>`
-        <div class="event-row" data-eid="ea${e.id}">
-          <div class="event-date"><div class="month">${e.month}</div><div class="day">${e.day}</div></div>
-          <div class="event-info"><h4>${e.title}</h4><p>${e.time} · ${e.location}</p></div>
-          <span class="event-badge ${e.badge==='Special'||e.badge==='Outreach'||e.badge==='Annual'?'badge-special':'badge-regular'}">${e.badge}</span>
-        </div>
-        <div class="event-expand" id="ea${e.id}"><p>${e.desc}</p><a href="#contact" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem">Register to Attend</a></div>
-      `).join('');
-      document.querySelectorAll('.event-row').forEach(row=>{
-        row.addEventListener('click',()=>{
-          const id=row.dataset.eid,el=document.getElementById(id),isOpen=el.classList.contains('open');
-          document.querySelectorAll('.event-expand').forEach(e=>e.classList.remove('open'));
-          if(!isOpen)el.classList.add('open');
-        });
-      });
-    }
-  }
-
-  // Testimonials — rebuild slider
-  if(s.testimonials&&s.testimonials.length){
-    const active=s.testimonials.filter(t=>t.active);
-    if(active.length){
-      const slider=document.getElementById('tSlider');
-      if(slider){
-        slider.innerHTML=active.map(t=>`
-          <div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">${t.text}</p><div class="t-author">— ${t.author}, Member since ${t.since}</div></div></div>
-        `).join('');
-        // Reinit dots
-        const dotsC=document.getElementById('tDots');
-        if(dotsC){
-          dotsC.innerHTML='';
-          active.forEach((_,i)=>{const d=document.createElement('button');d.className='t-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});
-        }
-        tCur=0;tSlides=document.querySelectorAll('.t-slide');tTotal=active.length;
-      }
-    }
-  }
-
-  // Sermons — rebuild sermon panels
-  if(s.sermons&&s.sermons.length){
-    ['recent','series','topical'].forEach(cat=>{
-      const panel=document.getElementById('tab-'+cat);
-      if(!panel)return;
-      const catName=cat==='recent'?'Recent':cat==='series'?'Series':'Topical';
-      const filtered=s.sermons.filter(sm=>sm.category===catName);
-      if(!filtered.length)return;
-      panel.innerHTML=filtered.map(sm=>`
-        <div class="sermon-card" data-title="${sm.title}" data-date="${sm.date}" data-dur="${sm.duration}">
-          <div class="sermon-thumb"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
-          <div class="sermon-body"><div class="sermon-date">${sm.date}</div><h4>${sm.title}</h4><p>${sm.desc||''}</p>
-          <div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${sm.duration}</div></div>
-        </div>
-      `).join('');
-      panel.querySelectorAll('.sermon-card').forEach(card=>{
-        card.addEventListener('click',()=>{
-          const t=card.dataset.title,d=card.dataset.date,dur=card.dataset.dur;
-          showModal(`<h3>${t}</h3><div class="modal-sub">${d}</div><p>Duration: <strong>${dur}</strong>.</p><p><a href="${s.socialYt||'#'}" target="_blank" class="btn-primary" style="margin-top:.5rem;display:inline-block">▶ Watch on YouTube</a></p>`);
-        });
-      });
+function bindEventRows(){
+  document.querySelectorAll('.event-row').forEach(row=>{
+    row.addEventListener('click',()=>{
+      const id=row.dataset.eid,el=document.getElementById(id);
+      if(!el)return;
+      const isOpen=el.classList.contains('open');
+      document.querySelectorAll('.event-expand').forEach(e=>e.classList.remove('open'));
+      if(!isOpen)el.classList.add('open');
     });
-  }
-
-  // Footer copyright
-  if(s.copyright)set('.footer-bottom p',s.copyright);
-  if(s.siteName){setAll('.nav-logo-text','');const l=document.querySelector('.nav-logo-text');if(l)l.innerHTML=s.siteName+'<span>Admin-Managed</span>';}
-
-  // M-Pesa details in giving modal
-  if(s.mpesaPaybill||s.mpesaAccount){
-    const origBelief=window.beliefModals||{};
-    // Will be picked up when give modal opens
-    window.__mpesa={paybill:s.mpesaPaybill,account:s.mpesaAccount};
-  }
-
-  // Admin link in footer
-  const fb=document.querySelector('.footer-bottom');
-  if(fb&&!fb.querySelector('.admin-link')){
-    const a=document.createElement('a');
-    a.href='shiloh-admin.html';a.className='admin-link';
-    a.style.cssText='font-size:.72rem;color:rgba(201,151,58,.4);text-decoration:none;transition:color .3s';
-    a.textContent='⚙ Admin';a.onmouseover=()=>a.style.color='var(--gold)';a.onmouseout=()=>a.style.color='rgba(201,151,58,.4)';
-    fb.appendChild(a);
-  }
-
-  // Secret admin login overlay
-  const secretOverlay = document.getElementById('secretAdminLogin');
-  const secretInput = document.getElementById('secretAdminPass');
-  const secretError = document.getElementById('secretAdminError');
-
-  function showSecretLogin(){
-    if(!secretOverlay) return;
-    secretOverlay.style.display='flex';
-    secretOverlay.setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden';
-    if(secretInput){ secretInput.value=''; secretInput.focus(); }
-    if(secretError) secretError.style.display='none';
-  }
-  function hideSecretLogin(){
-    if(!secretOverlay) return;
-    secretOverlay.style.display='none';
-    secretOverlay.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
-  }
-  function checkAdminSecret(){
-    if(!secretInput || !secretError) return;
-    const secret = 'shiloh2025';
-    if(secretInput.value.trim()===secret){
-      window.location.href='shiloh-admin.html';
-    } else {
-      secretError.style.display='block';
-      secretInput.value='';
-      secretInput.focus();
-    }
-  }
-
-  document.addEventListener('keydown', e => {
-    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='a'){
-      e.preventDefault();
-      showSecretLogin();
-    }
   });
+}
 
-  let logoClickCount = 0;
-  let logoClickTimer = null;
-  window.countLogoClick = function(e){
-    if(e) e.preventDefault();
-    logoClickCount += 1;
-    if(logoClickTimer) clearTimeout(logoClickTimer);
-    logoClickTimer = setTimeout(()=>{ logoClickCount = 0; logoClickTimer = null; }, 2500);
-    if(logoClickCount >= 5){
-      window.location.href = 'shiloh-admin.html';
-    }
-    return false;
-  };
+function renderEventsFromApi(events){
+  if(!Array.isArray(events))return;
+  const list=document.querySelector('.events-list');
+  if(!list)return;
+  publicEventsById.clear();
+  if(!events.length){list.innerHTML=publicEmpty('Upcoming events will be posted soon.');return;}
+  list.innerHTML=events.map(event=>{
+    publicEventsById.set(event.id,event);
+    const d=dateParts(event.startsAt);
+    const badge=event.badge||'Event';
+    const registration=event.registrationEnabled&&featureEnabled('eventRegistrationEnabled')?`<button type="button" class="btn-primary" style="font-size:.72rem;padding:.6rem 1.4rem" onclick="event.stopPropagation();openEventRegistration('${esc(event.id)}')">Register to Attend</button>`:'';
+    return `
+      <div class="event-row" data-eid="api-${esc(event.id)}">
+        <div class="event-date"><div class="month">${esc(d.month)}</div><div class="day">${esc(d.day)}</div></div>
+        <div class="event-info"><h4>${esc(event.title)}</h4><p>${esc(localDateTime(event.startsAt))} · ${esc(event.location)}</p></div>
+        <span class="event-badge ${badge==='Special'||badge==='Outreach'||badge==='Annual'?'badge-special':'badge-regular'}">${esc(badge)}</span>
+      </div>
+      <div class="event-expand" id="api-${esc(event.id)}"><p>${esc(event.description)}</p>${registration}</div>
+    `;
+  }).join('');
+  bindEventRows();
+  observeRevealElements(list);
+}
 
-  if(secretOverlay){
-    secretOverlay.addEventListener('click', e => {
-      if(e.target===secretOverlay) hideSecretLogin();
+function openEventRegistration(eventId){
+  const ev=publicEventsById.get(eventId);
+  if(!ev)return;
+  showModal(`<h3>Register for ${esc(ev.title)}</h3><div class="modal-sub">${esc(localDateTime(ev.startsAt))}</div>
+    <div class="form-group"><label>Your Name</label><input type="text" id="regName" placeholder="Your name"></div>
+    <div class="form-group"><label>Email</label><input type="text" inputmode="email" autocomplete="email" id="regEmail" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="+254..."></div>
+    <div class="form-group"><label>Notes (optional)</label><textarea id="regNotes" rows="3" placeholder="Anything we should know?"></textarea></div>
+    <div class="hp-field" aria-hidden="true"><label>Website</label><input type="text" id="regWebsite" tabindex="-1" autocomplete="off"></div>
+    <button class="btn-primary" id="registrationSubmitBtn" style="width:100%" onclick="submitEventRegistration('${esc(eventId)}')">Submit Registration</button>`);
+}
+
+async function submitEventRegistration(eventId){
+  const name=document.getElementById('regName')?.value.trim();
+  const email=document.getElementById('regEmail')?.value.trim();
+  const phone=document.getElementById('regPhone')?.value.trim();
+  const btn=document.getElementById('registrationSubmitBtn');
+  if(!name||(!email&&!phone)){showModal('<h3>Missing Details</h3><p>Please enter your name and either email or phone.</p>');return;}
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Submitting...';}
+    await apiRequest('/api/public/event-registrations',{method:'POST',body:{eventId,name,email:email||undefined,phone:phone||undefined,notes:document.getElementById('regNotes')?.value.trim()||undefined,website:document.getElementById('regWebsite')?.value.trim()||undefined}});
+    showModal('<h3>Registration Received</h3><p>Thank you. Your event registration has been sent to the church team.</p>');
+  }catch(err){
+    showModal(`<h3>Registration Not Sent</h3><p>${esc(friendlyError(err))}</p>`);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Submit Registration';}
+  }
+}
+
+function bindSermonCards(root=document){
+  root.querySelectorAll('.sermon-card').forEach(card=>{
+    card.addEventListener('click',()=>{
+      const t=card.dataset.title,d=card.dataset.date,dur=card.dataset.dur,url=card.dataset.url,audio=card.dataset.audio;
+      showModal(`<h3>${esc(t)}</h3><div class="modal-sub">${esc(d)}</div><p>Duration: <strong>${esc(dur)}</strong>.</p>${audio?`<audio controls src="${esc(audio)}" style="width:100%;margin-top:1rem"></audio>`:''}${url?`<p><a href="${esc(url)}" target="_blank" class="btn-primary" style="margin-top:.8rem;display:inline-block">Watch Sermon</a></p>`:''}`);
     });
+  });
+}
+
+function renderSermonsFromApi(sermons){
+  if(!Array.isArray(sermons))return;
+  const groups={recent:[],series:[],topical:[]};
+  sermons.forEach(sermon=>{
+    const key=(sermon.category?.slug||sermon.category?.name||'recent').toLowerCase();
+    const bucket=groups[key]||groups.recent;
+    bucket.push(sermon);
+  });
+  Object.entries(groups).forEach(([key,items])=>{
+    const panel=document.getElementById('tab-'+key);
+    if(!panel)return;
+    if(!items.length){panel.innerHTML=publicEmpty('No published sermons in this category yet.');return;}
+    panel.innerHTML=items.map(sm=>{
+      const d=dateParts(sm.preachedAt);
+      const thumb=sm.thumbnail?.thumbnailUrl||sm.thumbnail?.publicUrl||'';
+      const audio=sm.audioMedia?.publicUrl||'';
+      return `<div class="sermon-card" data-title="${esc(sm.title)}" data-date="${esc(d.label)}" data-dur="${esc(minutesLabel(sm.durationSeconds))}" data-url="${esc(sm.videoUrl||'')}" data-audio="${esc(audio)}">
+        <div class="sermon-thumb ${thumb?'has-image':''}">${thumb?`<img src="${esc(thumb)}" alt="${esc(sm.thumbnail?.altText||sm.title)}">`:''}<div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+        <div class="sermon-body"><div class="sermon-date">${esc(d.label)}</div><h4>${esc(sm.title)}</h4><p>${esc(sm.description||'')}</p>
+        <div class="sermon-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${esc(minutesLabel(sm.durationSeconds))}${audio?' · Audio':''}</div></div>
+      </div>`;
+    }).join('');
+    bindSermonCards(panel);
+    observeRevealElements(panel);
+  });
+}
+
+function renderTestimonialsFromApi(testimonials){
+  if(!Array.isArray(testimonials)||!tSlider)return;
+  if(!testimonials.length){
+    tSlider.innerHTML='<div class="t-slide"><div class="t-card"><p class="t-text">Testimonies will be posted soon.</p></div></div>';
+    tCur=0;tSlides=document.querySelectorAll('.t-slide');tTotal=tSlides.length;
+    if(dotsC)dotsC.innerHTML='';
+    return;
+  }
+  tSlider.innerHTML=testimonials.map(t=>`<div class="t-slide"><div class="t-card"><div class="quote-mark">"</div><p class="t-text">${esc(t.text)}</p><div class="t-author">— ${esc(t.authorName)}${t.memberSince?`, Member since ${esc(t.memberSince)}`:''}</div></div></div>`).join('');
+  tCur=0;tSlides=document.querySelectorAll('.t-slide');tTotal=tSlides.length;
+  if(dotsC){dotsC.innerHTML='';tSlides.forEach((_,i)=>{const d=document.createElement('button');d.className='t-dot'+(i===0?' active':'');d.addEventListener('click',()=>goTo(i));dotsC.appendChild(d)});}
+  goTo(0);
+}
+
+function applyFeatureFlags(features){
+  siteFeatures={...siteFeatures,...(features||{})};
+  const notice=document.getElementById('siteNotice');
+  const noticeText=siteFeatures.maintenanceMode
+    ? 'The website is in maintenance mode. Some public actions may be temporarily unavailable.'
+    : (!siteFeatures.websiteLive ? 'The website is currently marked offline in admin settings.' : '');
+  if(notice){
+    notice.textContent=noticeText;
+    notice.classList.toggle('show',Boolean(noticeText));
+  }
+  const sermonsSection=document.getElementById('sermons');
+  if(sermonsSection)sermonsSection.style.display=featureEnabled('sermonArchivePublic')?'':'none';
+  document.querySelectorAll('a[href="#sermons"]').forEach(link=>{link.style.display=featureEnabled('sermonArchivePublic')?'':'none';});
+  if(!featureEnabled('prayerRequestFormEnabled')){
+    const box=document.getElementById('pFormWrap');
+    if(box)box.innerHTML='<h3>Prayer Requests Paused</h3><p style="color:var(--muted);line-height:1.7">The prayer request form is temporarily closed. Please contact the church office for urgent prayer needs.</p>';
+  }
+}
+
+function applySocialLinks(social){
+  const urls=[social.facebookUrl,social.youtubeUrl,social.instagramUrl,social.whatsappUrl];
+  document.querySelectorAll('.footer-social .social-btn').forEach((btn,index)=>{
+    const url=urls[index];
+    if(!url){btn.style.display='none';return;}
+    btn.style.display='';
+    btn.setAttribute('role','link');
+    btn.setAttribute('tabindex','0');
+    btn.setAttribute('aria-label',['Facebook','YouTube','Instagram','WhatsApp'][index]||'Social link');
+    btn.onclick=()=>window.open(url,'_blank','noopener');
+    btn.onkeydown=(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open(url,'_blank','noopener');}};
+  });
+}
+
+function renderSiteData(data){
+  const settings=data.settings||{};
+  const hero=settings['site.hero']||{};
+  const about=settings['site.about']||{};
+  const contact=settings['site.contact']||{};
+  const giving=settings['site.giving']||{};
+  const identity=settings['site.identity']||{};
+  const seo=settings['site.seo']||{};
+  const social=settings['site.social']||{};
+  const features=settings['site.feature_flags']||{};
+
+  applyFeatureFlags(features);
+  if(seo.title)document.title=seo.title;
+  let meta=document.querySelector('meta[name="description"]');
+  if(!meta){meta=document.createElement('meta');meta.name='description';document.head.appendChild(meta);}
+  if(seo.description)meta.content=seo.description;
+  setBrand(identity.name,identity.tagline);
+  renderHeadline(hero.headline,hero.highlight);
+  setText('.hero-eyebrow span',hero.eyebrow);
+  setText('.hero-sub',hero.subtitle);
+  setText('.hero-actions .btn-primary',hero.primaryButtonText);
+  setText('.hero-actions .btn-ghost',hero.secondaryButtonText);
+  setHtml('.cross-card-quote',`${esc(about.verse||'')} ${about.verseReference?`<cite>— ${esc(about.verseReference)}</cite>`:''}`);
+  setText('#about h2',about.heading);
+  const aboutTexts=document.querySelectorAll('#about .body-text');
+  if(about.paragraph1&&aboutTexts[0])aboutTexts[0].textContent=about.paragraph1;
+  if(about.paragraph2&&aboutTexts[1])aboutTexts[1].textContent=about.paragraph2;
+
+  const leadership=settings['site.leadership']||{};
+  const firstLeader=data.leaders?.[0];
+  if(leadership.name||firstLeader){
+    setText('.pastor-name',leadership.name||firstLeader?.name);
+    setText('.pastor-tag',leadership.title||firstLeader?.title);
+    const p=document.querySelectorAll('#pastor .body-text');
+    if((leadership.bio1||firstLeader?.bio)&&p[0])p[0].textContent=leadership.bio1||firstLeader.bio;
+    if((leadership.bio2||firstLeader?.ministryArea)&&p[1])p[1].textContent=leadership.bio2||`Ministry focus: ${firstLeader.ministryArea}.`;
+    const photo=firstLeader?.photo?.publicUrl;
+    const holder=document.querySelector('.pastor-placeholder');
+    if(photo&&holder){
+      holder.classList.add('has-photo');
+      holder.innerHTML=`<img src="${esc(firstLeader.photo.thumbnailUrl||photo)}" alt="${esc(firstLeader.photo.altText||firstLeader.name)}"><div class="pastor-tag">${esc(leadership.title||firstLeader.title)}</div>`;
+    }
   }
 
-  window.showSecretLogin = showSecretLogin;
-  window.hideSecretLogin = hideSecretLogin;
-  window.checkAdminSecret = checkAdminSecret;
+  const cItems=document.querySelectorAll('.contact-item .ci-val');
+  if(contact.address&&cItems[0])cItems[0].textContent=contact.address;
+  if(contact.phone&&cItems[1])cItems[1].textContent=contact.phone;
+  if(contact.email&&cItems[2])cItems[2].textContent=contact.email;
+  if((contact.weekdayHours||contact.weekendHours)&&cItems[3])cItems[3].innerHTML=`${esc(contact.weekdayHours||'')}<br>${esc(contact.weekendHours||'')}`;
+  if(contact.mapUrl){const mb=document.querySelector('.map-box');if(mb)mb.onclick=()=>window.open(contact.mapUrl,'_blank');}
+  if(giving.tagline)setText('.giving-desc',giving.tagline);
+  givingSettings={mpesaPaybill:giving.mpesaPaybill||'000000',mpesaAccount:giving.mpesaAccount||'SHILOH'};
+  applySocialLinks(social);
+
+  renderServicesFromApi(data.services);
+  renderEventsFromApi(data.events);
+  renderSermonsFromApi(data.sermons);
+  renderTestimonialsFromApi(data.testimonials);
+}
+
+(async function loadBackendContent(){
+  try{
+    const res=await apiRequest('/api/public/site');
+    renderSiteData(res.data);
+  }catch(err){
+    console.warn('Could not load backend content',err);
+  }
 })();
+
+const fb=document.querySelector('.footer-bottom');
+if(fb&&!fb.querySelector('.admin-link')){
+  const a=document.createElement('a');
+  a.href='shiloh-admin.html';a.className='admin-link';
+  a.style.cssText='font-size:.72rem;color:rgba(201,151,58,.4);text-decoration:none;transition:color .3s';
+  a.textContent='Admin';a.onmouseover=()=>a.style.color='var(--gold)';a.onmouseout=()=>a.style.color='rgba(201,151,58,.4)';
+  fb.appendChild(a);
+}
+
+window.countLogoClick=function(e){if(e)e.preventDefault();window.location.href='shiloh-admin.html';return false;};
+window.showSecretLogin=function(){window.location.href='shiloh-admin.html';};
+window.hideSecretLogin=function(){const overlay=document.getElementById('secretAdminLogin');if(overlay)overlay.style.display='none';};
+window.checkAdminSecret=function(){window.location.href='shiloh-admin.html';};
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();window.location.href='shiloh-admin.html';}});
 </script>
 </body>
 </html>

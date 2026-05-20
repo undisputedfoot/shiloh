@@ -160,6 +160,37 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
 .badge-green{background:rgba(61,168,122,.12);color:var(--green);border:1px solid rgba(61,168,122,.2)}
 .badge-red{background:rgba(224,85,85,.12);color:var(--red);border:1px solid rgba(224,85,85,.2)}
 
+/* INBOX WORKFLOWS */
+.inbox-tools{display:grid;grid-template-columns:180px 1fr auto;gap:.75rem;align-items:end;margin-bottom:1rem}
+.inbox-list{display:flex;flex-direction:column;gap:.75rem}
+.inbox-item{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:1rem 1.15rem;display:grid;grid-template-columns:1fr auto;gap:1rem;transition:border-color .25s,background .25s}
+.inbox-item:hover{border-color:rgba(201,151,58,.25);background:rgba(255,255,255,.035)}
+.inbox-title{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:var(--cream);font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+.inbox-sub{font-size:.74rem;color:var(--muted);display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.45rem}
+.inbox-text{font-size:.82rem;color:var(--text);line-height:1.55;max-width:900px}
+.inbox-actions{display:flex;align-items:flex-start;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.inbox-actions select{min-width:140px;padding:.45rem .65rem;font-size:.72rem}
+.inbox-meta{margin-top:.8rem;color:var(--muted);font-size:.75rem}
+.empty-state{border:1px dashed var(--border);border-radius:6px;padding:1.25rem;text-align:center;color:var(--muted);font-size:.85rem;background:rgba(255,255,255,.02)}
+.detail-grid{display:grid;grid-template-columns:130px 1fr;gap:.55rem .9rem;font-size:.84rem}
+.detail-grid .k{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.detail-grid .v{color:var(--text);line-height:1.5}
+@media(max-width:900px){.inbox-tools{grid-template-columns:1fr}.inbox-item{grid-template-columns:1fr}.inbox-actions{justify-content:flex-start}}
+
+/* MEDIA LIBRARY */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.media-card{background:var(--card2);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-height:240px}
+.media-preview{aspect-ratio:16/10;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted)}
+.media-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.media-preview svg{width:42px;height:42px;opacity:.62}
+.media-body{padding:.85rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.media-name{color:var(--cream);font-size:.86rem;font-weight:600;word-break:break-word}
+.media-meta{color:var(--muted);font-size:.72rem;line-height:1.45}
+.media-actions{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.media-pick{display:grid;grid-template-columns:64px 1fr;gap:.75rem;align-items:center;background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:.65rem;margin:.45rem 0}
+.media-pick-thumb{width:64px;aspect-ratio:1;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.media-pick-thumb img{width:100%;height:100%;object-fit:cover}
+
 /* COLOR SWATCHES */
 .color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem}
 .color-swatch{border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .25s}
@@ -228,11 +259,11 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
     </div>
     <h2>Sign In</h2>
     <p>Enter your admin credentials to access the control panel.</p>
-    <div class="l-field"><label>Username</label><input type="text" id="loginUser" placeholder="admin" value="admin"></div>
+    <div class="l-field"><label>Email</label><input type="text" inputmode="email" autocomplete="username" id="loginUser" placeholder="admin@shilohholiness.org" value="admin@shilohholiness.org"></div>
     <div class="l-field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
     <button class="login-btn" onclick="doLogin()">Sign In to Dashboard</button>
-    <div class="login-err" id="loginErr">Incorrect credentials. Please try again.</div>
-    <div class="login-hint">Default password: <strong>shiloh2025</strong></div>
+    <div class="login-err" id="loginErr">Login failed. Please check your admin credentials.</div>
+    <div class="login-hint">Use the backend admin account created from your local <strong>.env</strong>.</div>
   </div>
 </div>
 
@@ -249,17 +280,27 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
   <nav class="sb-nav">
     <div class="sb-section">Main</div>
     <div class="sb-item active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="sb-label">Dashboard</span></div>
+    <div class="sb-section">Inboxes</div>
+    <div class="sb-item" data-page="prayer"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.65-7 11-7 11z"/></svg><span class="sb-label">Prayer Requests</span></div>
+    <div class="sb-item" data-page="messages"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="sb-label">Messages</span></div>
+    <div class="sb-item" data-page="registrations"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span class="sb-label">Registrations</span></div>
+    <div class="sb-section">Finance</div>
+    <div class="sb-item" data-page="donations"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M7 15h.01M11 15h2"/></svg><span class="sb-label">Donations</span></div>
     <div class="sb-section">Content</div>
     <div class="sb-item" data-page="hero"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="sb-label">Hero Section</span></div>
     <div class="sb-item" data-page="services"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="sb-label">Services</span></div>
     <div class="sb-item" data-page="events"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="sb-label">Events</span></div>
     <div class="sb-item" data-page="sermons"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg><span class="sb-label">Sermons</span></div>
+    <div class="sb-item" data-page="media"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span class="sb-label">Media Library</span></div>
     <div class="sb-item" data-page="testimonials"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="sb-label">Testimonials</span></div>
     <div class="sb-section">Church</div>
     <div class="sb-item" data-page="pastor"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sb-label">Leadership</span></div>
     <div class="sb-item" data-page="stats"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="sb-label">Stats</span></div>
     <div class="sb-item" data-page="contact"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="sb-label">Contact Info</span></div>
     <div class="sb-section">Settings</div>
+    <div class="sb-item" data-page="golive"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/><path d="M19 3v4M21 5h-4"/></svg><span class="sb-label">Go Live</span></div>
+    <div class="sb-item" data-page="notifications"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="22 6 12 13 2 6"/></svg><span class="sb-label">Notifications</span></div>
+    <div class="sb-item" data-page="users"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="sb-label">Users &amp; Roles</span></div>
     <div class="sb-item" data-page="theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg><span class="sb-label">Theme & Colors</span></div>
     <div class="sb-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="sb-label">Site Settings</span></div>
     <div class="sb-item" data-page="password"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><span class="sb-label">Change Password</span></div>
@@ -280,7 +321,7 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
     <div class="topbar-actions">
       <div class="saved-badge" id="savedBadge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Changes saved</div>
       <button class="preview-btn" onclick="openPreview()"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview Site</button>
-      <button class="publish-btn" onclick="publishAll()"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save &amp; Publish</button>
+      <button class="publish-btn" data-requires-write="content" onclick="publishAll()"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Save &amp; Publish</button>
     </div>
   </div>
   <div class="content" id="content">
@@ -291,16 +332,18 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
         <div class="dash-stat"><div class="label">Total Events</div><div class="value" id="ds-events">5</div><div class="sub warn">↑ Upcoming</div></div>
         <div class="dash-stat"><div class="label">Total Sermons</div><div class="value" id="ds-sermons">9</div><div class="sub">3 series</div></div>
         <div class="dash-stat"><div class="label">Testimonials</div><div class="value" id="ds-test">4</div><div class="sub">Active on site</div></div>
-        <div class="dash-stat"><div class="label">Prayer Requests</div><div class="value">47</div><div class="sub warn">This month</div></div>
+        <div class="dash-stat"><div class="label">New Submissions</div><div class="value" id="ds-inbox">0</div><div class="sub warn" id="ds-inbox-sub">Awaiting review</div></div>
       </div>
       <div class="card-grid">
         <div class="card">
           <div class="card-head"><div><h3>Quick Actions</h3><p>Common tasks</p></div></div>
           <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem">
-            <button class="btn btn-gold" onclick="navTo('events');openEventModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Event</button>
-            <button class="btn btn-outline" onclick="navTo('sermons');openSermonModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Sermon</button>
-            <button class="btn btn-outline" onclick="navTo('testimonials');openTestimonialModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Testimonial</button>
-            <button class="btn btn-outline" onclick="navTo('hero')" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Hero Text</button>
+            <button class="btn btn-gold" data-requires-page="events" onclick="if(navTo('events'))openEventModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Event</button>
+            <button class="btn btn-outline" data-requires-page="sermons" onclick="if(navTo('sermons'))openSermonModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Sermon</button>
+            <button class="btn btn-outline" data-requires-page="testimonials" onclick="if(navTo('testimonials'))openTestimonialModal()" style="justify-content:center"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Testimonial</button>
+            <button class="btn btn-outline" data-requires-page="prayer" onclick="navTo('prayer')" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.65-7 11-7 11z"/></svg>Review Prayer Requests</button>
+            <button class="btn btn-outline" data-requires-page="messages" onclick="navTo('messages')" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Review Messages</button>
+            <button class="btn btn-outline" data-requires-page="hero" onclick="navTo('hero')" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Hero Text</button>
             <button class="btn btn-outline" onclick="openPreview()" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Preview Website</button>
           </div>
         </div>
@@ -315,7 +358,7 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
           </div>
         </div>
       </div>
-      <div class="card">
+      <div class="card" data-requires-write="content">
         <div class="card-head"><div><h3>Site Status</h3><p>All systems</p></div></div>
         <div class="card-body">
           <div class="toggle-row"><div class="toggle-label">Website Live<small>Site is publicly visible</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Website visibility toggled')"><div class="toggle-slider"></div></label></div>
@@ -323,6 +366,103 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
           <div class="toggle-row"><div class="toggle-label">Prayer Request Form<small>Accept new prayer submissions</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Prayer form toggled')"><div class="toggle-slider"></div></label></div>
           <div class="toggle-row"><div class="toggle-label">Event Registration<small>Show register buttons on events</small></div><label class="toggle"><input type="checkbox" checked onchange="addActivity('Event registration toggled')"><div class="toggle-slider"></div></label></div>
           <div class="toggle-row"><div class="toggle-label">Maintenance Mode<small>Show maintenance page to visitors</small></div><label class="toggle"><input type="checkbox" onchange="toast('Maintenance mode toggled','info')"><div class="toggle-slider"></div></label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRAYER REQUESTS -->
+    <div class="page" id="page-prayer">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Prayer Request Inbox</h3><p>Review, assign, and archive submitted prayer needs</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadPrayerRequests()"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 4.36A9 9 0 0020.49 15"/></svg>Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Status</label><select id="prayerStatusFilter" onchange="loadPrayerRequests()"><option value="">All statuses</option><option>NEW</option><option>PRAYING</option><option>CONTACTED</option><option>ARCHIVED</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="prayerSearch" type="search" placeholder="Search name, category, request..." onkeydown="if(event.key==='Enter')loadPrayerRequests()"></div>
+            <button class="btn btn-gold" onclick="loadPrayerRequests()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Apply</button>
+          </div>
+          <div class="inbox-list" id="prayerRequestsList"></div>
+          <div class="inbox-meta" id="prayerRequestsMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT MESSAGES -->
+    <div class="page" id="page-messages">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Contact Messages</h3><p>Handle visitor messages and mark responses</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadContactMessages()"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 4.36A9 9 0 0020.49 15"/></svg>Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Status</label><select id="messageStatusFilter" onchange="loadContactMessages()"><option value="">All statuses</option><option>NEW</option><option>ASSIGNED</option><option>RESPONDED</option><option>ARCHIVED</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="messageSearch" type="search" placeholder="Search name, email, subject..." onkeydown="if(event.key==='Enter')loadContactMessages()"></div>
+            <button class="btn btn-gold" onclick="loadContactMessages()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Apply</button>
+          </div>
+          <div class="inbox-list" id="contactMessagesList"></div>
+          <div class="inbox-meta" id="contactMessagesMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENT REGISTRATIONS -->
+    <div class="page" id="page-registrations">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Event Registrations</h3><p>Confirm, cancel, or mark attendance for registrations</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadEventRegistrations()"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 4.36A9 9 0 0020.49 15"/></svg>Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Status</label><select id="registrationStatusFilter" onchange="loadEventRegistrations()"><option value="">All statuses</option><option>NEW</option><option>CONFIRMED</option><option>CANCELLED</option><option>ATTENDED</option><option>ARCHIVED</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="registrationSearch" type="search" placeholder="Search attendee, event, phone..." onkeydown="if(event.key==='Enter')loadEventRegistrations()"></div>
+            <button class="btn btn-gold" onclick="loadEventRegistrations()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Apply</button>
+          </div>
+          <div class="inbox-list" id="eventRegistrationsList"></div>
+          <div class="inbox-meta" id="eventRegistrationsMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DONATIONS -->
+    <div class="page" id="page-donations">
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="label">Pending</div><div class="value" id="dn-pending">0</div><div class="sub warn">Awaiting callback</div></div>
+        <div class="dash-stat"><div class="label">Successful</div><div class="value" id="dn-successful">0</div><div class="sub">Paid by M-Pesa</div></div>
+        <div class="dash-stat"><div class="label">Reconciled</div><div class="value" id="dn-reconciled">0</div><div class="sub">Finance reviewed</div></div>
+        <div class="dash-stat"><div class="label">Failed/Cancelled</div><div class="value" id="dn-failed">0</div><div class="sub warn">Needs review</div></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-head"><div><h3>M-Pesa Daraja Readiness</h3><p>Non-secret production and sandbox setup status</p></div><button class="btn btn-outline btn-sm" onclick="loadMpesaReadiness()">Refresh</button></div>
+          <div class="card-body" id="mpesaReadinessBox"><div class="empty-state">Loading M-Pesa readiness...</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Finance Actions</h3><p>Quick checks before going live</p></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem">
+            <button class="btn btn-outline" onclick="copyMpesaCallbackUrl()" style="justify-content:center"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><rect x="2" y="2" width="13" height="13" rx="2"/></svg>Copy Callback URL</button>
+            <button class="btn btn-outline" onclick="openGivingTest()" style="justify-content:center"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Open Giving Test</button>
+            <button class="btn btn-outline" onclick="expireStaleDonations()" style="justify-content:center"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Expire Stale Pending</button>
+            <button class="btn btn-gold" onclick="loadDonations()" style="justify-content:center"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.13-3.36L23 10M1 14l5.36 4.36A9 9 0 0020.49 15"/></svg>Refresh Donations</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-head">
+          <div><h3>Donation Reconciliation</h3><p>Review pending, successful, failed, and reconciled M-Pesa gifts</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadDonations()">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Status</label><select id="donationStatusFilter" onchange="loadDonations()"><option value="">All statuses</option><option>PENDING</option><option>SUCCESSFUL</option><option>FAILED</option><option>CANCELLED</option><option>RECONCILED</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="donationSearch" type="search" placeholder="Search donor, phone, receipt..." onkeydown="if(event.key==='Enter')loadDonations()"></div>
+            <button class="btn btn-gold" onclick="loadDonations()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Apply</button>
+          </div>
+          <div class="inbox-list" id="donationsList"></div>
+          <div class="inbox-meta" id="donationsMeta"></div>
         </div>
       </div>
     </div>
@@ -391,6 +531,37 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
       </div>
     </div>
 
+    <!-- MEDIA -->
+    <div class="page" id="page-media">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Media Library</h3><p>Upload images, audio, and documents for website content</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadMediaLibrary()">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field"><label>Upload File</label><input type="file" id="mediaUploadFile" accept=".jpg,.jpeg,.png,.webp,.pdf,.mp3,.m4a,audio/mpeg,audio/mp4,image/jpeg,image/png,image/webp,application/pdf"></div>
+            <div class="field"><label>Alt Text / Label</label><input type="text" id="mediaUploadAlt" placeholder="Pastor portrait, sermon audio, event flyer"></div>
+          </div>
+          <button class="btn btn-gold" onclick="uploadMediaFromLibrary()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Media</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-head">
+          <div><h3>Library Items</h3><p>Use these assets for leaders, sermons, and public pages</p></div>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Type</label><select id="mediaKindFilter" onchange="loadMediaLibrary()"><option value="">All media</option><option>IMAGE</option><option>AUDIO</option><option>DOCUMENT</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="mediaSearch" type="search" placeholder="Search filename, alt text, MIME..." onkeydown="if(event.key==='Enter')loadMediaLibrary()"></div>
+            <button class="btn btn-gold" onclick="loadMediaLibrary()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Apply</button>
+          </div>
+          <div class="media-grid" id="mediaGrid"></div>
+          <div class="inbox-meta" id="mediaMeta"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- TESTIMONIALS -->
     <div class="page" id="page-testimonials">
       <div class="card">
@@ -414,20 +585,19 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
           <div class="field"><label>Bio Paragraph 1</label><textarea id="p-bio1" oninput="liveSync()">Our Senior Pastor leads Shiloh Holiness Global Ministry with a heart burning for God's presence and a deep passion for souls. With years of faithful ministry, our pastor carries a vision to see revival in every community we touch.</textarea></div>
           <div class="field"><label>Bio Paragraph 2</label><textarea id="p-bio2" oninput="liveSync()">Under anointed leadership, our church family has grown in holiness, unity, and Kingdom impact — going beyond our walls to serve our city and the world.</textarea></div>
           <div class="field"><label>Photo Upload</label>
-            <div class="upload-box" onclick="toast('Photo upload coming soon','info')">
+            <div class="upload-box" onclick="navTo('media')">
               <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              <p>Click to upload pastor photo (JPG, PNG — max 5MB)</p>
+              <p>Open media library to upload pastor and leader photos</p>
             </div>
           </div>
         </div>
       </div>
       <div class="card">
-        <div class="card-head"><div><h3>Leadership Team</h3><p>Add additional leaders</p></div><button class="btn btn-outline btn-sm" onclick="toast('Leader added','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Leader</button></div>
-        <div class="card-body">
-          <div class="list-item"><div class="list-item-body"><div class="list-item-title">Rev. [Pastor's Name]</div><div class="list-item-sub">Senior Pastor · Preaching &amp; Vision</div></div><span class="badge badge-gold">Senior</span></div>
-          <div class="list-item"><div class="list-item-body"><div class="list-item-title">[Associate Pastor]</div><div class="list-item-sub">Associate Pastor · Pastoral Care</div></div><span class="badge badge-blue">Associate</span></div>
-          <div class="list-item"><div class="list-item-body"><div class="list-item-title">[Youth Pastor]</div><div class="list-item-sub">Youth Minister · Ages 13–25</div></div><span class="badge badge-green">Youth</span></div>
+        <div class="card-head">
+          <div><h3>Leadership Team</h3><p>Create leaders, attach photos, and publish them on the site</p></div>
+          <button class="btn btn-gold btn-sm" onclick="openLeaderModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Leader</button>
         </div>
+        <div class="card-body" id="leadersList"></div>
       </div>
     </div>
 
@@ -474,6 +644,106 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
           <div class="field"><label>YouTube Channel URL</label><input type="url" id="s-yt" value="https://youtube.com/shilohholiness" oninput="liveSync()"></div>
           <div class="field"><label>Instagram Profile URL</label><input type="url" id="s-ig" value="https://instagram.com/shilohholiness" oninput="liveSync()"></div>
           <div class="field"><label>WhatsApp Community Link</label><input type="url" id="s-wa" value="" oninput="liveSync()" placeholder="https://chat.whatsapp.com/..."></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="page" id="page-notifications">
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="label">Pending</div><div class="value" id="nt-pending">0</div><div class="sub warn">Awaiting send</div></div>
+        <div class="dash-stat"><div class="label">Sent</div><div class="value" id="nt-sent">0</div><div class="sub">Delivered or logged</div></div>
+        <div class="dash-stat"><div class="label">Failed</div><div class="value" id="nt-failed">0</div><div class="sub warn">Needs retry</div></div>
+        <div class="dash-stat"><div class="label">Provider</div><div class="value" id="nt-provider">-</div><div class="sub">SMTP or local log</div></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-head"><div><h3>Process Queue</h3><p>Send pending and failed notification records</p></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:.65rem">
+            <div class="field"><label>Batch Limit</label><input type="number" id="notificationBatchLimit" min="1" max="100" value="20"></div>
+            <button class="btn btn-gold" onclick="processNotificationQueue()">Process Notifications</button>
+            <button class="btn btn-outline" onclick="loadNotifications()">Refresh Queue</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Send Test Email</h3><p>Verify the configured email provider without exposing SMTP secrets</p></div></div>
+          <div class="card-body">
+            <div class="field"><label>Recipient Email</label><input type="email" id="testEmailRecipient" placeholder="you@example.com"></div>
+            <div class="field"><label>Subject</label><input type="text" id="testEmailSubject" value="Shiloh email delivery test"></div>
+            <div class="field"><label>Message</label><textarea id="testEmailMessage" rows="3">This is a test email from Shiloh Holiness Global Ministry.</textarea></div>
+            <button class="btn btn-gold" onclick="sendTestNotification()">Send Test Email</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-head">
+          <div><h3>Notification Queue</h3><p>Auto-replies, admin alerts, password reset emails, and donation messages</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadNotifications()">Refresh</button>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Status</label><select id="notificationStatusFilter" onchange="loadNotifications()"><option value="">All statuses</option><option>PENDING</option><option>SENT</option><option>FAILED</option></select></div>
+            <div class="field" style="margin:0"><label>Type</label><select id="notificationTypeFilter" onchange="loadNotifications()"><option value="">All types</option><option>PRAYER_REQUEST</option><option>CONTACT_MESSAGE</option><option>DONATION</option><option>PASSWORD_RESET</option><option>EVENT_REG</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="notificationSearch" type="search" placeholder="Search recipient, subject..." onkeydown="if(event.key==='Enter')loadNotifications()"></div>
+            <button class="btn btn-outline" onclick="loadNotifications()">Apply</button>
+          </div>
+          <div class="inbox-list" id="notificationsList"></div>
+          <div class="inbox-meta" id="notificationsMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GO LIVE -->
+    <div class="page" id="page-golive">
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="label">Overall Status</div><div class="value" id="gl-status">-</div><div class="sub" id="gl-env">Environment</div></div>
+        <div class="dash-stat"><div class="label">Passed</div><div class="value" id="gl-passed">0</div><div class="sub">Automated checks</div></div>
+        <div class="dash-stat"><div class="label">Warnings</div><div class="value" id="gl-warnings">0</div><div class="sub warn">Needs attention</div></div>
+        <div class="dash-stat"><div class="label">Failed</div><div class="value" id="gl-failed">0</div><div class="sub warn">Launch blockers</div></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-head"><div><h3>Launch Metrics</h3><p>Live operational signals from the database</p></div><button class="btn btn-outline btn-sm" onclick="loadGoLiveReadiness()">Refresh</button></div>
+          <div class="card-body" id="goLiveMetrics"><div class="empty-state">Loading launch metrics...</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Release Commands</h3><p>Run these before deploying the production build</p></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:.65rem">
+            <button class="btn btn-outline" onclick="copyCommand('&quot;C:\\\\Program Files\\\\nodejs\\\\npm.cmd&quot; run check:prod')">Copy Readiness Command</button>
+            <button class="btn btn-outline" onclick="copyCommand('&quot;C:\\\\Program Files\\\\nodejs\\\\npm.cmd&quot; run jobs:maintenance')">Copy Maintenance Command</button>
+            <button class="btn btn-outline" onclick="copyCommand('&quot;C:\\\\Program Files\\\\nodejs\\\\npm.cmd&quot; run db:backup')">Copy Backup Command</button>
+            <button class="btn btn-outline" onclick="copyCommand('&quot;C:\\\\Program Files\\\\nodejs\\\\npm.cmd&quot; run prisma:deploy')">Copy Migration Command</button>
+            <button class="btn btn-outline" onclick="copyCommand('&quot;C:\\\\Program Files\\\\nodejs\\\\npm.cmd&quot; run build')">Copy Build Command</button>
+            <button class="btn btn-gold" onclick="window.open('/health/ready','_blank')">Open Health Check</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <div class="card-head"><div><h3>Automated Production Checks</h3><p>Environment, security, storage, notifications, payments, and users</p></div></div>
+        <div class="card-body"><div class="inbox-list" id="goLiveChecks"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>Manual Launch Confirmations</h3><p>These need a human check before the public launch</p></div></div>
+        <div class="card-body"><div class="inbox-list" id="goLiveManual"></div></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="page" id="page-users">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Users &amp; Roles</h3><p>Create accounts, assign access, and remove inactive admins</p></div>
+          <button class="btn btn-gold btn-sm" onclick="openUserModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add User</button>
+        </div>
+        <div class="card-body">
+          <div class="inbox-tools">
+            <div class="field" style="margin:0"><label>Role</label><select id="userRoleFilter" onchange="loadUsers()"><option value="">All roles</option><option>SUPER_ADMIN</option><option>EDITOR</option><option>FINANCE</option><option>PRAYER_TEAM</option><option>VIEWER</option></select></div>
+            <div class="field" style="margin:0"><label>Status</label><select id="userActiveFilter" onchange="loadUsers()"><option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option></select></div>
+            <div class="field" style="margin:0"><label>Search</label><input id="userSearch" type="search" placeholder="Search name or email..." onkeydown="if(event.key==='Enter')loadUsers()"></div>
+            <button class="btn btn-outline" onclick="loadUsers()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Apply</button>
+          </div>
+          <div class="inbox-list" id="usersList"></div>
+          <div class="inbox-meta" id="usersMeta"></div>
         </div>
       </div>
     </div>
@@ -578,8 +848,372 @@ html,body{height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:v
 <div class="toast-container" id="toasts"></div>
 
 <script>
+const API_BASE_URL = (() => {
+  if (window.SHILOH_API_BASE_URL) return window.SHILOH_API_BASE_URL.replace(/\/+$/, '');
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    if (location.port === '4000') return location.origin;
+    return `${location.protocol}//${location.hostname || 'localhost'}:4000`;
+  }
+  return 'http://localhost:4000';
+})();
+
+let currentAdminUser = null;
+
+const ROLE_PAGE_ACCESS = Object.freeze({
+  SUPER_ADMIN: ['dashboard','prayer','messages','registrations','donations','hero','services','events','sermons','media','testimonials','pastor','stats','contact','golive','notifications','users','theme','settings','password'],
+  EDITOR: ['dashboard','messages','registrations','hero','services','events','sermons','media','testimonials','pastor','stats','contact','theme','settings','password'],
+  FINANCE: ['dashboard','donations','password'],
+  PRAYER_TEAM: ['dashboard','prayer','password'],
+  VIEWER: ['dashboard','password']
+});
+const ROLE_DEFAULT_PAGE = Object.freeze({
+  SUPER_ADMIN: 'dashboard',
+  EDITOR: 'events',
+  FINANCE: 'donations',
+  PRAYER_TEAM: 'prayer',
+  VIEWER: 'dashboard'
+});
+const CONTENT_WRITE_ROLES = new Set(['SUPER_ADMIN','EDITOR']);
+
+function normalizeAdminRole(role){
+  return String(role||'VIEWER').toUpperCase();
+}
+function getCurrentAdminRole(){
+  return normalizeAdminRole(currentAdminUser?.role);
+}
+function pagesForRole(role=getCurrentAdminRole()){
+  return ROLE_PAGE_ACCESS[normalizeAdminRole(role)] || ROLE_PAGE_ACCESS.VIEWER;
+}
+function canAccessPage(page,role=getCurrentAdminRole()){
+  return Boolean(page) && pagesForRole(role).includes(page);
+}
+function defaultPageForRole(role=getCurrentAdminRole()){
+  return ROLE_DEFAULT_PAGE[normalizeAdminRole(role)] || 'dashboard';
+}
+function canWriteContent(role=getCurrentAdminRole()){
+  return CONTENT_WRITE_ROLES.has(normalizeAdminRole(role));
+}
+function setRoleVisibility(el,visible){
+  el.hidden=!visible;
+  if(visible) el.style.removeProperty('display');
+  else el.style.display='none';
+}
+function applyRoleAccess(user=currentAdminUser){
+  const role=normalizeAdminRole(user?.role);
+  const allowed=new Set(pagesForRole(role));
+  document.body.dataset.adminRole=role;
+  document.querySelectorAll('.sb-item[data-page]').forEach(item=>{
+    setRoleVisibility(item,allowed.has(item.dataset.page));
+    if(!allowed.has(item.dataset.page)) item.classList.remove('active');
+  });
+  document.querySelectorAll('.sb-section').forEach(section=>{
+    let hasVisibleItem=false;
+    let node=section.nextElementSibling;
+    while(node && !node.classList.contains('sb-section')){
+      if(node.classList.contains('sb-item') && !node.hidden) hasVisibleItem=true;
+      node=node.nextElementSibling;
+    }
+    setRoleVisibility(section,hasVisibleItem);
+  });
+  document.querySelectorAll('.page[id^="page-"]').forEach(pageEl=>{
+    const page=pageEl.id.replace(/^page-/,'');
+    const visible=allowed.has(page);
+    pageEl.dataset.allowed=visible?'true':'false';
+    if(!visible) pageEl.classList.remove('active');
+  });
+  document.querySelectorAll('[data-requires-page]').forEach(el=>{
+    setRoleVisibility(el,allowed.has(el.dataset.requiresPage));
+  });
+  document.querySelectorAll('[data-requires-role]').forEach(el=>{
+    const roles=(el.dataset.requiresRole||'').split(',').map(normalizeAdminRole);
+    setRoleVisibility(el,roles.includes(role));
+  });
+  document.querySelectorAll('[data-requires-write="content"]').forEach(el=>{
+    setRoleVisibility(el,canWriteContent(role));
+  });
+}
+
+function getCookie(name){
+  return document.cookie.split('; ').find(row=>row.startsWith(name+'='))?.split('=').slice(1).join('=') || '';
+}
+function getCsrfToken(){
+  return decodeURIComponent(getCookie('shiloh_session_csrf') || '');
+}
+async function apiRequest(path,{method='GET',body,csrf=false}={}){
+  const headers={Accept:'application/json'};
+  if(body)headers['Content-Type']='application/json';
+  if(csrf){
+    const token=getCsrfToken();
+    if(token)headers['x-csrf-token']=token;
+  }
+  const res=await fetch(`${API_BASE_URL}${path}`,{
+    method,
+    credentials:'include',
+    headers,
+    body:body?JSON.stringify(body):undefined
+  });
+  let payload=null;
+  try{payload=await res.json();}catch(e){}
+  if(!res.ok){
+    const err=new Error(payload?.error?.message||'Request failed');
+    err.code=payload?.error?.code||`HTTP_${res.status}`;
+    err.fields=payload?.error?.fields||{};
+    if(res.status===403 && currentAdminUser){
+      toast('Your role cannot access that action.','error');
+    }
+    throw err;
+  }
+  return payload;
+}
+async function apiUpload(path,formData){
+  const headers={Accept:'application/json'};
+  const token=getCsrfToken();
+  if(token)headers['x-csrf-token']=token;
+  const res=await fetch(`${API_BASE_URL}${path}`,{
+    method:'POST',
+    credentials:'include',
+    headers,
+    body:formData
+  });
+  let payload=null;
+  try{payload=await res.json();}catch(e){}
+  if(!res.ok){
+    const err=new Error(payload?.error?.message||'Upload failed');
+    err.payload=payload;
+    throw err;
+  }
+  return payload;
+}
+function showAppForUser(user){
+  currentAdminUser=user;
+  const name=user?.name||'Site Admin';
+  const role=String(user?.role||'ADMIN').replaceAll('_',' ');
+  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]?.toUpperCase()).join('')||'SA';
+  const nameEl=document.querySelector('.sb-user-name');
+  const roleEl=document.querySelector('.sb-user-role');
+  const avatarEl=document.querySelector('.sb-avatar');
+  if(nameEl)nameEl.textContent=name;
+  if(roleEl)roleEl.textContent=role;
+  if(avatarEl)avatarEl.textContent=initials;
+  applyRoleAccess(user);
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  navTo(defaultPageForRole(user?.role));
+  void loadAdminOverview();
+}
+function jsArg(value){return JSON.stringify(String(value));}
+function dateParts(iso){const d=new Date(iso);return Number.isNaN(d.getTime())?{month:'',day:'',label:''}:{month:d.toLocaleDateString('en-KE',{month:'short'}),day:d.toLocaleDateString('en-KE',{day:'2-digit'}),label:d.toLocaleString('en-KE',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};}
+function durationLabel(seconds){return seconds?`${Math.round(seconds/60)} min`:'';}
+function adminEsc(value){
+  return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+}
+function shortText(value,length=180){
+  const text=String(value??'').replace(/\s+/g,' ').trim();
+  return text.length>length?`${text.slice(0,length-1)}...`:text;
+}
+function formatAdminDate(iso){
+  const d=new Date(iso);
+  return Number.isNaN(d.getTime())?'':d.toLocaleString('en-KE',{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+}
+function buildQuery(params){
+  const q=new URLSearchParams();
+  Object.entries(params).forEach(([key,value])=>{if(value!==undefined&&value!==null&&String(value).trim()!=='')q.set(key,String(value).trim());});
+  return q.toString();
+}
+function statusBadgeClass(status){
+  if(['CONTACTED','RESPONDED','CONFIRMED','ATTENDED','SUCCESSFUL','RECONCILED','SENT'].includes(status))return 'badge-green';
+  if(['ARCHIVED','CANCELLED','FAILED'].includes(status))return 'badge-red';
+  if(['PRAYING','ASSIGNED'].includes(status))return 'badge-blue';
+  return 'badge-gold';
+}
+function inboxMeta(meta){
+  if(!meta)return '';
+  return `Showing page ${meta.page} of ${Math.max(meta.totalPages,1)} · ${meta.total} total`;
+}
+function setInboxLoading(id,label){
+  const el=document.getElementById(id);
+  if(el)el.innerHTML=`<div class="empty-state">Loading ${adminEsc(label)}...</div>`;
+}
+function setInboxError(id,message){
+  const el=document.getElementById(id);
+  if(el)el.innerHTML=`<div class="empty-state">${adminEsc(message)}</div>`;
+}
+function setFieldValue(id,value){
+  const el=document.getElementById(id);
+  if(el && value!==undefined && value!==null) el.value=value;
+}
+function localDateInput(iso){
+  const d=new Date(iso||Date.now());
+  if(Number.isNaN(d.getTime()))return '';
+  const offset=d.getTimezoneOffset()*60000;
+  return new Date(d.getTime()-offset).toISOString().slice(0,10);
+}
+function localTimeInput(iso){
+  const d=new Date(iso||Date.now());
+  if(Number.isNaN(d.getTime()))return '09:00';
+  const offset=d.getTimezoneOffset()*60000;
+  return new Date(d.getTime()-offset).toISOString().slice(11,16);
+}
+function isoFromLocalDateTime(dateValue,timeValue){
+  const date=dateValue||localDateInput(new Date().toISOString());
+  const time=timeValue||'09:00';
+  return new Date(`${date}T${time}:00`).toISOString();
+}
+function secondsFromDurationLabel(value){
+  const match=String(value||'').match(/\d+/);
+  return match?Number(match[0])*60:null;
+}
+function updateDashboardCounts(){
+  document.getElementById('ds-events').textContent=state.events.filter(e=>e.active).length;
+  document.getElementById('ds-sermons').textContent=state.sermons.length;
+  document.getElementById('ds-test').textContent=state.testimonials.filter(t=>t.active).length;
+}
+function mapEvent(e){
+  const d=dateParts(e.startsAt);
+  const time=new Date(e.startsAt).toLocaleTimeString('en-KE',{hour:'numeric',minute:'2-digit'});
+  return {id:e.id,startsAt:e.startsAt,endsAt:e.endsAt,month:d.month,day:d.day,title:e.title,time,location:e.location,desc:e.description,badge:e.badge||'Event',active:e.publicationStatus==='PUBLISHED',registrationEnabled:e.registrationEnabled,capacity:e.capacity};
+}
+function mapSermon(s){
+  const category=s.category||{};
+  return {id:s.id,title:s.title,date:dateParts(s.preachedAt).label,duration:durationLabel(s.durationSeconds),category:category.name||'Recent',categoryId:category.id||'',speaker:s.speaker,desc:s.description||'',url:s.videoUrl||'',preachedAt:s.preachedAt,durationSeconds:s.durationSeconds,audioMediaId:s.audioMediaId||'',audioMedia:s.audioMedia||null,thumbnailId:s.thumbnailId||'',thumbnail:s.thumbnail||null,active:s.publicationStatus==='PUBLISHED'};
+}
+function categoryOptions(selected){
+  const categories=state.sermonCategories?.length?state.sermonCategories:[{name:'Recent',id:''},{name:'Series',id:''},{name:'Topical',id:''}];
+  return categories.map(cat=>`<option value="${cat.id}" data-name="${cat.name}" ${cat.name===selected||cat.id===selected?'selected':''}>${cat.name}</option>`).join('');
+}
+function mapTestimonial(t){
+  return {id:t.id,text:t.text,author:t.authorName,since:t.memberSince||'',active:t.publicationStatus==='PUBLISHED'};
+}
+function mapService(s){
+  return {id:s.id,day:s.day,name:s.name,time:s.time,desc:s.description,sortOrder:s.sortOrder,active:s.publicationStatus==='PUBLISHED'};
+}
+function mapMedia(m){
+  return {...m,displayUrl:m.thumbnailUrl||m.publicUrl};
+}
+function mapLeader(l){
+  return {id:l.id,name:l.name,title:l.title,bio:l.bio||'',ministryArea:l.ministryArea||'',photoId:l.photoId||'',photo:l.photo||null,sortOrder:l.sortOrder||0,active:l.publicationStatus==='PUBLISHED'};
+}
+function mediaById(id){
+  return state.mediaFiles.find(item=>item.id===id)||null;
+}
+function mediaSelectOptions(kind,selectedId){
+  const items=state.mediaFiles.filter(item=>!kind||item.kind===kind);
+  return `<option value="">None selected</option>`+items.map(item=>`<option value="${item.id}" ${item.id===selectedId?'selected':''}>${adminEsc(item.originalName||item.altText||item.id)}${item.kind?` · ${item.kind}`:''}</option>`).join('');
+}
+function formatBytes(bytes){
+  const value=Number(bytes||0);
+  if(value<1024)return `${value} B`;
+  if(value<1024*1024)return `${(value/1024).toFixed(1)} KB`;
+  return `${(value/1024/1024).toFixed(1)} MB`;
+}
+function mediaPreview(media){
+  if(!media)return '<div class="media-preview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15h10M7 11h10M7 7h10"/></svg></div>';
+  if(media.kind==='IMAGE')return `<div class="media-preview"><img src="${adminEsc(media.thumbnailUrl||media.publicUrl)}" alt="${adminEsc(media.altText||media.originalName||'Media image')}"></div>`;
+  if(media.kind==='AUDIO')return '<div class="media-preview"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>';
+  return '<div class="media-preview"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>';
+}
+async function ensureMediaLoaded(){
+  if(state.mediaFiles.length)return;
+  try{
+    const res=await apiRequest('/api/admin/media?page=1&pageSize=100');
+    state.mediaFiles=(res.data||[]).map(mapMedia);
+    state.mediaMeta=res.meta;
+  }catch(error){
+    console.warn('Could not load media',error);
+  }
+}
+async function uploadSelectedFile(inputId,altText){
+  const input=document.getElementById(inputId);
+  const file=input?.files?.[0];
+  if(!file)return null;
+  return uploadMediaFile(file,altText);
+}
+async function uploadMediaFile(file,altText){
+  const fd=new FormData();
+  fd.append('file',file);
+  if(altText)fd.append('altText',altText);
+  const res=await apiUpload('/api/admin/media',fd);
+  const media=mapMedia(res.data);
+  state.mediaFiles=[media,...state.mediaFiles.filter(item=>item.id!==media.id)];
+  return media;
+}
+function applySiteSettingsToForm(settings){
+  const hero=settings['site.hero']||{};
+  const about=settings['site.about']||{};
+  const contact=settings['site.contact']||{};
+  const giving=settings['site.giving']||{};
+  const identity=settings['site.identity']||{};
+  const seo=settings['site.seo']||{};
+  const social=settings['site.social']||{};
+  setFieldValue('h-headline',hero.headline);
+  setFieldValue('h-highlight',hero.highlight);
+  setFieldValue('h-sub',hero.subtitle);
+  setFieldValue('h-btn1',hero.primaryButtonText);
+  setFieldValue('h-btn2',hero.secondaryButtonText);
+  setFieldValue('h-eyebrow',hero.eyebrow);
+  setFieldValue('h-verse',about.verse);
+  setFieldValue('h-verseref',about.verseReference);
+  setFieldValue('p-name',settings['site.leadership']?.name);
+  setFieldValue('p-title',settings['site.leadership']?.title);
+  setFieldValue('p-bio1',settings['site.leadership']?.bio1);
+  setFieldValue('p-bio2',settings['site.leadership']?.bio2);
+  setFieldValue('c-addr',contact.address);
+  setFieldValue('c-phone',contact.phone);
+  setFieldValue('c-email',contact.email);
+  setFieldValue('c-map',contact.mapUrl);
+  setFieldValue('c-hrs1',contact.weekdayHours);
+  setFieldValue('c-hrs2',contact.weekendHours);
+  setFieldValue('ss-name',identity.name);
+  setFieldValue('ss-tag',identity.tagline);
+  setFieldValue('ss-about-h',about.heading);
+  setFieldValue('ss-about1',about.paragraph1);
+  setFieldValue('ss-about2',about.paragraph2);
+  setFieldValue('ss-year',identity.establishedYear);
+  setFieldValue('g-paybill',giving.mpesaPaybill);
+  setFieldValue('g-account',giving.mpesaAccount);
+  setFieldValue('g-tag',giving.tagline);
+  setFieldValue('s-fb',social.facebookUrl);
+  setFieldValue('s-yt',social.youtubeUrl);
+  setFieldValue('s-ig',social.instagramUrl);
+  setFieldValue('s-wa',social.whatsappUrl);
+  setFieldValue('seo-title',seo.title);
+  setFieldValue('seo-desc',seo.description);
+}
+async function loadAdminOverview(){
+  try{
+    const [siteRes,settingsRes]=await Promise.all([
+      apiRequest('/api/public/site'),
+      apiRequest('/api/admin/site-settings')
+    ]);
+    const data=siteRes.data;
+    state.siteSettingIds=Object.fromEntries((settingsRes.data||[]).map(item=>[item.key,item.id]));
+    state.events=(data.events||[]).map(mapEvent);
+    state.sermons=(data.sermons||[]).map(mapSermon);
+    state.sermonCategories=[...new Map(state.sermons.map(s=>[s.category,s.categoryId]).filter(([,id])=>id).map(([name,id])=>[name,{name,id}])).values()];
+    state.testimonials=(data.testimonials||[]).map(mapTestimonial);
+    state.services=(data.services||[]).map(mapService);
+    state.leaders=(data.leaders||[]).map(mapLeader);
+    applySiteSettingsToForm(data.settings||{});
+    const leader=data.leaders?.[0];
+    if(leader && !data.settings?.['site.leadership']){
+      setFieldValue('p-name',leader.name);
+      setFieldValue('p-title',leader.title);
+      setFieldValue('p-bio1',leader.bio);
+      setFieldValue('p-bio2',leader.ministryArea?`Ministry focus: ${leader.ministryArea}.`:'');
+    }
+    updateDashboardCounts();
+    renderEvents();
+    renderSermons();
+    renderTestimonials();
+    renderServices();
+    renderLeaders();
+    void loadInboxCounts();
+  }catch(error){
+    toast('Could not load backend content summary','error');
+  }
+}
+
 // ─── STATE ───
-const DEFAULT_PW = 'shiloh2025';
 let state = {
   events: [
     {id:1,month:'May',day:'04',title:'Prayer & Revival Night',time:'7:00 PM',location:'Main Sanctuary',desc:'An evening of extended worship and powerful intercession for our nation and the nations.',badge:'Special',active:true},
@@ -608,7 +1242,23 @@ let state = {
     {id:3,day:'Wednesday',name:'Prayer & Fasting',time:'6:30 PM',desc:'A midweek gathering devoted to intercession and seeking the face of God.'},
     {id:4,day:'Friday',name:'Bible Study',time:'7:00 PM',desc:'In-depth, verse-by-verse teaching that equips you for everyday life in Christ.'},
   ],
-  password: DEFAULT_PW,
+  sermonCategories: [],
+  leaders: [],
+  mediaFiles: [],
+  siteSettingIds: {},
+  prayerRequests: [],
+  contactMessages: [],
+  eventRegistrations: [],
+  donations: [],
+  notifications: [],
+  adminUsers: [],
+  goLiveReadiness: null,
+  mpesaReadiness: null,
+  inboxMeta: {prayer:null,messages:null,registrations:null,donations:null,notifications:null},
+  usersMeta: null,
+  mediaMeta: null,
+  leadersMeta: null,
+  password: '',
 };
 
 // Load from localStorage
@@ -620,28 +1270,42 @@ function save() {
 }
 
 // ─── LOGIN ───
-function doLogin() {
-  const u = document.getElementById('loginUser').value.trim();
+async function doLogin() {
+  const email = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
-  const stored = localStorage.getItem('shilohAdminPw') || DEFAULT_PW;
-  if((u === 'admin' || u === 'Admin') && p === stored) {
+  const err = document.getElementById('loginErr');
+  const btn = document.querySelector('.login-btn');
+  err.style.display = 'none';
+  if(btn){btn.disabled=true;btn.textContent='Signing in...';}
+  try {
+    const res = await apiRequest('/api/auth/login', { method:'POST', body:{ email, password:p } });
     document.getElementById('loginScreen').style.animation = 'fadeUp .4s reverse both';
     setTimeout(() => {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('app').style.display = 'flex';
+      showAppForUser(res.data.user);
     }, 350);
-    toast('Welcome back, Admin!', 'success');
-  } else {
-    document.getElementById('loginErr').style.display = 'block';
+    toast(`Welcome back, ${res.data.user.name}!`, 'success');
+  } catch (error) {
+    err.textContent = error.message || 'Login failed. Please check your admin credentials.';
+    err.style.display = 'block';
     document.getElementById('loginPass').value = '';
+  } finally {
+    if(btn){btn.disabled=false;btn.textContent='Sign In to Dashboard';}
   }
 }
-function doLogout() {
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('loginScreen').style.display = 'flex';
-  document.getElementById('loginScreen').style.animation = 'fadeUp .5s both';
-  document.getElementById('loginPass').value = '';
-  document.getElementById('loginErr').style.display = 'none';
+async function doLogout() {
+  try {
+    await apiRequest('/api/auth/logout', { method:'POST', csrf:true });
+  } catch (error) {
+    console.warn('Logout request failed', error);
+  } finally {
+    currentAdminUser = null;
+    delete document.body.dataset.adminRole;
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginScreen').style.animation = 'fadeUp .5s both';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginErr').style.display = 'none';
+  }
 }
 
 // ─── SIDEBAR ───
@@ -654,46 +1318,113 @@ document.querySelectorAll('.sb-item').forEach(item => {
   item.addEventListener('click', () => navTo(item.dataset.page));
 });
 function navTo(page) {
+  const requestedPage=page;
+  if(!canAccessPage(page)){
+    page=defaultPageForRole();
+    if(currentAdminUser && requestedPage !== page){
+      toast('Your role cannot access that area.','error');
+    }
+  }
   document.querySelectorAll('.sb-item').forEach(i => i.classList.toggle('active', i.dataset.page === page));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
-  const titles = {dashboard:'Dashboard',hero:'Hero Section',services:'Service Times',events:'Events Manager',sermons:'Sermons',testimonials:'Testimonials',pastor:'Leadership',stats:'Statistics',contact:'Contact Info',theme:'Theme & Colors',settings:'Site Settings',password:'Change Password'};
-  const subs = {dashboard:'Overview',hero:'Edit homepage banner',services:'Manage services',events:'Upcoming events',sermons:'Sermon library',testimonials:'Member stories',pastor:'Pastor & leadership',stats:'Counter numbers',contact:'Church details',theme:'Colors & fonts',settings:'General config',password:'Security'};
+  const titles = {dashboard:'Dashboard',prayer:'Prayer Requests',messages:'Contact Messages',registrations:'Event Registrations',donations:'Donations',hero:'Hero Section',services:'Service Times',events:'Events Manager',sermons:'Sermons',media:'Media Library',testimonials:'Testimonials',pastor:'Leadership',stats:'Statistics',contact:'Contact Info',golive:'Go Live',notifications:'Notifications',users:'Users & Roles',theme:'Theme & Colors',settings:'Site Settings',password:'Change Password'};
+  const subs = {dashboard:'Overview',prayer:'Prayer team inbox',messages:'Visitor message workflow',registrations:'Event attendance workflow',donations:'Finance and M-Pesa reconciliation',hero:'Edit homepage banner',services:'Manage services',events:'Upcoming events',sermons:'Sermon library',media:'Uploads for leaders, sermons, documents, and audio',testimonials:'Member stories',pastor:'Pastor & leadership',stats:'Counter numbers',contact:'Church details',golive:'Production readiness checklist',notifications:'Email queue and delivery tests',users:'Admin accounts and access control',theme:'Colors & fonts',settings:'General config',password:'Security'};
   document.getElementById('pageTitle').innerHTML = (titles[page]||page) + ' <span>' + (subs[page]||'') + '</span>';
+  if(page === 'prayer') loadPrayerRequests();
+  if(page === 'messages') loadContactMessages();
+  if(page === 'registrations') loadEventRegistrations();
+  if(page === 'donations') loadFinanceDashboard();
   if(page === 'events') renderEvents();
   if(page === 'sermons') renderSermons();
+  if(page === 'media') loadMediaLibrary();
   if(page === 'testimonials') renderTestimonials();
   if(page === 'services') renderServices();
+  if(page === 'pastor') loadLeadershipDashboard();
+  if(page === 'golive') loadGoLiveReadiness();
+  if(page === 'notifications') loadNotificationDashboard();
+  if(page === 'users') loadUsers();
+  return requestedPage === page;
 }
 
 // ─── PUBLISH ───
-function publishAll() {
-  // Gather all field values into state for site to read
-  const fields = {
-    'h-headline':'heroHeadline','h-highlight':'heroHighlight','h-sub':'heroSub',
-    'h-btn1':'heroBt1','h-btn2':'heroBt2','h-eyebrow':'heroEyebrow',
-    't1':'ticker1','t2':'ticker2','t3':'ticker3',
-    'h-verse':'verse','h-verseref':'verseRef',
-    'p-name':'pastorName','p-title':'pastorTitle','p-bio1':'pastorBio1','p-bio2':'pastorBio2',
-    'st-members':'statMembers','st-years':'statYears','st-nations':'statNations','st-baptised':'statBaptised',
-    'st-members-l':'statMembersL','st-years-l':'statYearsL','st-nations-l':'statNationsL','st-baptised-l':'statBaptisedL',
-    'c-addr':'contactAddr','c-phone':'contactPhone','c-email':'contactEmail','c-map':'contactMap','c-hrs1':'contactHrs1','c-hrs2':'contactHrs2',
-    's-fb':'socialFb','s-yt':'socialYt','s-ig':'socialIg','s-wa':'socialWa',
-    'ss-name':'siteName','ss-tag':'siteTag','ss-about1':'aboutP1','ss-about2':'aboutP2','ss-copy':'copyright','ss-year':'estYear',
-    'g-paybill':'mpesaPaybill','g-account':'mpesaAccount','g-tag':'givingTag',
-    'seo-title':'seoTitle','seo-desc':'seoDesc',
-  };
-  Object.entries(fields).forEach(([elId, key]) => {
-    const el = document.getElementById(elId);
-    if(el) state[key] = el.value;
-  });
-  save();
-  addActivity('Site published — all changes saved');
-  toast('All changes published to site!', 'success');
-  document.getElementById('ds-events').textContent = state.events.filter(e=>e.active).length;
-  document.getElementById('ds-sermons').textContent = state.sermons.length;
-  document.getElementById('ds-test').textContent = state.testimonials.filter(t=>t.active).length;
+function fieldValue(id){return document.getElementById(id)?.value?.trim()||'';}
+async function upsertSiteSetting(key,value,description=''){
+  const existingId=state.siteSettingIds?.[key];
+  if(existingId){
+    await apiRequest(`/api/admin/site-settings/${existingId}`,{method:'PUT',csrf:true,body:{value,description}});
+    return existingId;
+  }
+  const res=await apiRequest('/api/admin/site-settings',{method:'POST',csrf:true,body:{key,value,description}});
+  state.siteSettingIds[key]=res.data.id;
+  return res.data.id;
 }
-function liveSync() { /* real-time feel — debounced save */ clearTimeout(window._st); window._st = setTimeout(publishAll, 1200); }
+async function publishAll() {
+  if(!canWriteContent()){
+    toast('Your role cannot publish content changes.','error');
+    return;
+  }
+  const settings=[
+    ['site.hero',{
+      eyebrow:fieldValue('h-eyebrow'),
+      headline:fieldValue('h-headline'),
+      subtitle:fieldValue('h-sub'),
+      highlight:fieldValue('h-highlight'),
+      primaryButtonText:fieldValue('h-btn1'),
+      secondaryButtonText:fieldValue('h-btn2')
+    },'Homepage hero content'],
+    ['site.about',{
+      heading:fieldValue('ss-about-h'),
+      paragraph1:fieldValue('ss-about1'),
+      paragraph2:fieldValue('ss-about2'),
+      verse:fieldValue('h-verse'),
+      verseReference:fieldValue('h-verseref')
+    },'About section content'],
+    ['site.contact',{
+      address:fieldValue('c-addr'),
+      phone:fieldValue('c-phone'),
+      email:fieldValue('c-email'),
+      mapUrl:fieldValue('c-map'),
+      weekdayHours:fieldValue('c-hrs1'),
+      weekendHours:fieldValue('c-hrs2')
+    },'Public contact details'],
+    ['site.giving',{
+      tagline:fieldValue('g-tag'),
+      mpesaPaybill:fieldValue('g-paybill'),
+      mpesaAccount:fieldValue('g-account')
+    },'Giving section content'],
+    ['site.social',{
+      facebookUrl:fieldValue('s-fb'),
+      youtubeUrl:fieldValue('s-yt'),
+      instagramUrl:fieldValue('s-ig'),
+      whatsappUrl:fieldValue('s-wa')
+    },'Public social media links'],
+    ['site.identity',{
+      name:fieldValue('ss-name'),
+      tagline:fieldValue('ss-tag'),
+      establishedYear:fieldValue('ss-year')
+    },'Church identity'],
+    ['site.seo',{
+      title:fieldValue('seo-title'),
+      description:fieldValue('seo-desc')
+    },'SEO metadata'],
+    ['site.leadership',{
+      name:fieldValue('p-name'),
+      title:fieldValue('p-title'),
+      bio1:fieldValue('p-bio1'),
+      bio2:fieldValue('p-bio2')
+    },'Leadership page text']
+  ];
+  try{
+    await Promise.all(settings.map(([key,value,description])=>upsertSiteSetting(key,value,description)));
+    save();
+    updateDashboardCounts();
+    addActivity('Site settings published to backend');
+    toast('All changes published to the backend!', 'success');
+  }catch(error){
+    toast(error.message||'Publishing failed','error');
+  }
+}
+function liveSync() { clearTimeout(window._st); window._st = setTimeout(()=>{void publishAll();}, 1200); }
 function showSaved() {
   const b = document.getElementById('savedBadge');
   b.classList.add('show');
@@ -701,6 +1432,933 @@ function showSaved() {
   window._sb = setTimeout(() => b.classList.remove('show'), 2200);
 }
 function openPreview() { window.open('shiloh-holiness.html', '_blank'); toast('Opening preview…', 'info'); }
+
+// ─── PHASE 8: INBOX WORKFLOWS ───
+const PRAYER_STATUSES=['NEW','PRAYING','CONTACTED','ARCHIVED'];
+const CONTACT_STATUSES=['NEW','ASSIGNED','RESPONDED','ARCHIVED'];
+const REGISTRATION_STATUSES=['NEW','CONFIRMED','CANCELLED','ATTENDED','ARCHIVED'];
+const DONATION_STATUSES=['PENDING','SUCCESSFUL','FAILED','CANCELLED','RECONCILED'];
+const USER_ROLES=['SUPER_ADMIN','EDITOR','FINANCE','PRAYER_TEAM','VIEWER'];
+
+function statusOptions(statuses,current){
+  return statuses.map(status=>`<option value="${status}" ${status===current?'selected':''}>${status.replaceAll('_',' ')}</option>`).join('');
+}
+function money(amount,currency='KES'){
+  const value=Number(amount||0);
+  return `${currency} ${Number.isFinite(value)?value.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}):adminEsc(amount)}`;
+}
+function nl2br(value){return adminEsc(value).replace(/\r?\n/g,'<br>');}
+function detailGrid(rows){
+  return `<div class="detail-grid">${rows.map(([label,value])=>`<div class="k">${adminEsc(label)}</div><div class="v">${value||'<span style="color:var(--muted)">Not provided</span>'}</div>`).join('')}</div>`;
+}
+async function loadInboxCounts(){
+  try{
+    const counts={prayer:0,messages:0,registrations:0};
+    const requests=[];
+    if(canAccessPage('prayer')){
+      requests.push(apiRequest('/api/admin/prayer-requests?page=1&pageSize=1&status=NEW').then(res=>{counts.prayer=res.meta?.total||0;}));
+    }
+    if(canAccessPage('messages')){
+      requests.push(apiRequest('/api/admin/contact-messages?page=1&pageSize=1&status=NEW').then(res=>{counts.messages=res.meta?.total||0;}));
+    }
+    if(canAccessPage('registrations')){
+      requests.push(apiRequest('/api/admin/event-registrations?page=1&pageSize=1&status=NEW').then(res=>{counts.registrations=res.meta?.total||0;}));
+    }
+    if(requests.length) await Promise.all(requests);
+    const p=counts.prayer,m=counts.messages,r=counts.registrations,total=p+m+r;
+    const totalEl=document.getElementById('ds-inbox');
+    const subEl=document.getElementById('ds-inbox-sub');
+    if(totalEl)totalEl.textContent=total;
+    if(subEl)subEl.textContent=requests.length?`${p} prayer · ${m} message · ${r} registration`:'No inbox access for this role';
+  }catch(error){
+    const subEl=document.getElementById('ds-inbox-sub');
+    if(subEl)subEl.textContent=error.code==='FORBIDDEN'?'Limited by role':'Login required';
+  }
+}
+
+async function loadPrayerRequests(page=1){
+  setInboxLoading('prayerRequestsList','prayer requests');
+  const status=document.getElementById('prayerStatusFilter')?.value||'';
+  const search=document.getElementById('prayerSearch')?.value||'';
+  const query=buildQuery({page,pageSize:20,status,search});
+  try{
+    const res=await apiRequest(`/api/admin/prayer-requests?${query}`);
+    state.prayerRequests=res.data||[];
+    state.inboxMeta.prayer=res.meta;
+    renderPrayerRequests();
+    await loadInboxCounts();
+  }catch(error){
+    setInboxError('prayerRequestsList',error.message||'Could not load prayer requests');
+  }
+}
+function renderPrayerRequests(){
+  const list=document.getElementById('prayerRequestsList');
+  const meta=document.getElementById('prayerRequestsMeta');
+  if(!list)return;
+  if(!state.prayerRequests.length){
+    list.innerHTML='<div class="empty-state">No prayer requests match this filter.</div>';
+  }else{
+    list.innerHTML=state.prayerRequests.map(item=>`
+      <div class="inbox-item">
+        <div>
+          <div class="inbox-title">${adminEsc(item.firstName)} <span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span>${item.isConfidential?'<span class="badge badge-red">Confidential</span>':''}</div>
+          <div class="inbox-sub"><span>${adminEsc(formatAdminDate(item.createdAt))}</span>${item.category?`<span>${adminEsc(item.category)}</span>`:''}${item.email?`<span>${adminEsc(item.email)}</span>`:''}${item.wantsContact?'<span>Wants contact</span>':''}</div>
+          <div class="inbox-text">${adminEsc(shortText(item.requestText))}</div>
+        </div>
+        <div class="inbox-actions">
+          <select onchange="updatePrayerRequestStatus('${item.id}',this.value)">${statusOptions(PRAYER_STATUSES,item.status)}</select>
+          <button class="btn btn-outline btn-sm" onclick="openPrayerRequestDetail('${item.id}')">View</button>
+          <button class="btn btn-danger btn-sm" onclick="deletePrayerRequest('${item.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.inboxMeta.prayer);
+}
+async function openPrayerRequestDetail(id){
+  try{
+    const res=await apiRequest(`/api/admin/prayer-requests/${id}`);
+    const item=res.data;
+    document.getElementById('modalTitle').textContent=`Prayer request from ${item.firstName}`;
+    document.getElementById('modalBody').innerHTML=detailGrid([
+      ['Status',`<span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span>`],
+      ['Submitted',adminEsc(formatAdminDate(item.createdAt))],
+      ['Email',item.email?`<a href="mailto:${adminEsc(item.email)}" style="color:var(--gold)">${adminEsc(item.email)}</a>`:''],
+      ['Category',adminEsc(item.category||'')],
+      ['Confidential',item.isConfidential?'Yes':'No'],
+      ['Wants Contact',item.wantsContact?'Yes':'No'],
+      ['Request',nl2br(item.requestText)]
+    ]);
+    document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Close</button><select id="detailStatus">${statusOptions(PRAYER_STATUSES,item.status)}</select><button class="btn btn-gold" onclick="updatePrayerRequestStatus('${item.id}',document.getElementById('detailStatus').value,true)">Update Status</button>`;
+    openModal();
+  }catch(error){toast(error.message||'Could not open prayer request','error');}
+}
+async function updatePrayerRequestStatus(id,status,close=false){
+  try{
+    await apiRequest(`/api/admin/prayer-requests/${id}`,{method:'PUT',csrf:true,body:{status}});
+    await loadPrayerRequests(state.inboxMeta.prayer?.page||1);
+    if(close)closeModalBtn();
+    addActivity(`Prayer request marked ${status}`);
+    toast('Prayer request updated','success');
+  }catch(error){toast(error.message||'Prayer request update failed','error');}
+}
+async function deletePrayerRequest(id){
+  if(!confirm('Delete this prayer request? This archives it from the active workflow.'))return;
+  try{
+    await apiRequest(`/api/admin/prayer-requests/${id}`,{method:'DELETE',csrf:true});
+    await loadPrayerRequests(state.inboxMeta.prayer?.page||1);
+    addActivity('Prayer request deleted');
+    toast('Prayer request deleted','info');
+  }catch(error){toast(error.message||'Prayer request delete failed','error');}
+}
+
+async function loadContactMessages(page=1){
+  setInboxLoading('contactMessagesList','contact messages');
+  const status=document.getElementById('messageStatusFilter')?.value||'';
+  const search=document.getElementById('messageSearch')?.value||'';
+  const query=buildQuery({page,pageSize:20,status,search});
+  try{
+    const res=await apiRequest(`/api/admin/contact-messages?${query}`);
+    state.contactMessages=res.data||[];
+    state.inboxMeta.messages=res.meta;
+    renderContactMessages();
+    await loadInboxCounts();
+  }catch(error){
+    setInboxError('contactMessagesList',error.message||'Could not load contact messages');
+  }
+}
+function renderContactMessages(){
+  const list=document.getElementById('contactMessagesList');
+  const meta=document.getElementById('contactMessagesMeta');
+  if(!list)return;
+  if(!state.contactMessages.length){
+    list.innerHTML='<div class="empty-state">No contact messages match this filter.</div>';
+  }else{
+    list.innerHTML=state.contactMessages.map(item=>`
+      <div class="inbox-item">
+        <div>
+          <div class="inbox-title">${adminEsc(`${item.firstName} ${item.lastName||''}`.trim())} <span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span></div>
+          <div class="inbox-sub"><span>${adminEsc(formatAdminDate(item.createdAt))}</span><span>${adminEsc(item.email)}</span>${item.subject?`<span>${adminEsc(item.subject)}</span>`:''}</div>
+          <div class="inbox-text">${adminEsc(shortText(item.message))}</div>
+        </div>
+        <div class="inbox-actions">
+          <select onchange="updateContactMessageStatus('${item.id}',this.value)">${statusOptions(CONTACT_STATUSES,item.status)}</select>
+          <button class="btn btn-outline btn-sm" onclick="openContactMessageDetail('${item.id}')">View</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteContactMessage('${item.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.inboxMeta.messages);
+}
+async function openContactMessageDetail(id){
+  try{
+    const res=await apiRequest(`/api/admin/contact-messages/${id}`);
+    const item=res.data;
+    document.getElementById('modalTitle').textContent=`Message from ${item.firstName}`;
+    document.getElementById('modalBody').innerHTML=detailGrid([
+      ['Status',`<span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span>`],
+      ['Submitted',adminEsc(formatAdminDate(item.createdAt))],
+      ['Name',adminEsc(`${item.firstName} ${item.lastName||''}`.trim())],
+      ['Email',`<a href="mailto:${adminEsc(item.email)}" style="color:var(--gold)">${adminEsc(item.email)}</a>`],
+      ['Subject',adminEsc(item.subject||'')],
+      ['Message',nl2br(item.message)]
+    ]);
+    document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Close</button><select id="detailStatus">${statusOptions(CONTACT_STATUSES,item.status)}</select><button class="btn btn-gold" onclick="updateContactMessageStatus('${item.id}',document.getElementById('detailStatus').value,true)">Update Status</button>`;
+    openModal();
+  }catch(error){toast(error.message||'Could not open message','error');}
+}
+async function updateContactMessageStatus(id,status,close=false){
+  try{
+    await apiRequest(`/api/admin/contact-messages/${id}`,{method:'PUT',csrf:true,body:{status}});
+    await loadContactMessages(state.inboxMeta.messages?.page||1);
+    if(close)closeModalBtn();
+    addActivity(`Contact message marked ${status}`);
+    toast('Contact message updated','success');
+  }catch(error){toast(error.message||'Contact message update failed','error');}
+}
+async function deleteContactMessage(id){
+  if(!confirm('Delete this contact message? This archives it from the active workflow.'))return;
+  try{
+    await apiRequest(`/api/admin/contact-messages/${id}`,{method:'DELETE',csrf:true});
+    await loadContactMessages(state.inboxMeta.messages?.page||1);
+    addActivity('Contact message deleted');
+    toast('Contact message deleted','info');
+  }catch(error){toast(error.message||'Contact message delete failed','error');}
+}
+
+async function loadEventRegistrations(page=1){
+  setInboxLoading('eventRegistrationsList','event registrations');
+  const status=document.getElementById('registrationStatusFilter')?.value||'';
+  const search=document.getElementById('registrationSearch')?.value||'';
+  const query=buildQuery({page,pageSize:20,status,search});
+  try{
+    const res=await apiRequest(`/api/admin/event-registrations?${query}`);
+    state.eventRegistrations=res.data||[];
+    state.inboxMeta.registrations=res.meta;
+    renderEventRegistrations();
+    await loadInboxCounts();
+  }catch(error){
+    setInboxError('eventRegistrationsList',error.message||'Could not load event registrations');
+  }
+}
+function renderEventRegistrations(){
+  const list=document.getElementById('eventRegistrationsList');
+  const meta=document.getElementById('eventRegistrationsMeta');
+  if(!list)return;
+  if(!state.eventRegistrations.length){
+    list.innerHTML='<div class="empty-state">No event registrations match this filter.</div>';
+  }else{
+    list.innerHTML=state.eventRegistrations.map(item=>`
+      <div class="inbox-item">
+        <div>
+          <div class="inbox-title">${adminEsc(item.name)} <span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span></div>
+          <div class="inbox-sub"><span>${adminEsc(item.eventTitle)}</span><span>${adminEsc(formatAdminDate(item.eventStartsAt))}</span>${item.email?`<span>${adminEsc(item.email)}</span>`:''}${item.phone?`<span>${adminEsc(item.phone)}</span>`:''}</div>
+          <div class="inbox-text">${adminEsc(shortText(item.notes||'No notes provided.',140))}</div>
+        </div>
+        <div class="inbox-actions">
+          <select onchange="updateEventRegistrationStatus('${item.id}',this.value)">${statusOptions(REGISTRATION_STATUSES,item.status)}</select>
+          <button class="btn btn-outline btn-sm" onclick="openEventRegistrationDetail('${item.id}')">View</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteEventRegistration('${item.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.inboxMeta.registrations);
+}
+async function openEventRegistrationDetail(id){
+  try{
+    const res=await apiRequest(`/api/admin/event-registrations/${id}`);
+    const item=res.data;
+    document.getElementById('modalTitle').textContent=`Registration: ${item.name}`;
+    document.getElementById('modalBody').innerHTML=detailGrid([
+      ['Status',`<span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span>`],
+      ['Submitted',adminEsc(formatAdminDate(item.createdAt))],
+      ['Event',`${adminEsc(item.eventTitle)}<br><span style="color:var(--muted)">${adminEsc(formatAdminDate(item.eventStartsAt))}</span>`],
+      ['Name',adminEsc(item.name)],
+      ['Email',item.email?`<a href="mailto:${adminEsc(item.email)}" style="color:var(--gold)">${adminEsc(item.email)}</a>`:''],
+      ['Phone',adminEsc(item.phone||'')],
+      ['Notes',nl2br(item.notes||'')]
+    ]);
+    document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Close</button><select id="detailStatus">${statusOptions(REGISTRATION_STATUSES,item.status)}</select><button class="btn btn-gold" onclick="updateEventRegistrationStatus('${item.id}',document.getElementById('detailStatus').value,true)">Update Status</button>`;
+    openModal();
+  }catch(error){toast(error.message||'Could not open registration','error');}
+}
+async function updateEventRegistrationStatus(id,status,close=false){
+  try{
+    await apiRequest(`/api/admin/event-registrations/${id}`,{method:'PUT',csrf:true,body:{status}});
+    await loadEventRegistrations(state.inboxMeta.registrations?.page||1);
+    if(close)closeModalBtn();
+    addActivity(`Event registration marked ${status}`);
+    toast('Registration updated','success');
+  }catch(error){toast(error.message||'Registration update failed','error');}
+}
+async function deleteEventRegistration(id){
+  if(!confirm('Delete this event registration? This archives it from the active workflow.'))return;
+  try{
+    await apiRequest(`/api/admin/event-registrations/${id}`,{method:'DELETE',csrf:true});
+    await loadEventRegistrations(state.inboxMeta.registrations?.page||1);
+    addActivity('Event registration deleted');
+    toast('Registration deleted','info');
+  }catch(error){toast(error.message||'Registration delete failed','error');}
+}
+
+// ─── PHASE 9: FINANCE AND DONATIONS ───
+async function loadFinanceDashboard(){
+  await Promise.all([loadMpesaReadiness(),loadDonationStats(),loadDonations()]);
+}
+async function loadDonationStats(){
+  try{
+    const results=await Promise.all(DONATION_STATUSES.map(status=>apiRequest(`/api/admin/donations?page=1&pageSize=1&status=${status}`)));
+    const totals=Object.fromEntries(DONATION_STATUSES.map((status,index)=>[status,results[index].meta?.total||0]));
+    document.getElementById('dn-pending').textContent=totals.PENDING||0;
+    document.getElementById('dn-successful').textContent=totals.SUCCESSFUL||0;
+    document.getElementById('dn-reconciled').textContent=totals.RECONCILED||0;
+    document.getElementById('dn-failed').textContent=(totals.FAILED||0)+(totals.CANCELLED||0);
+  }catch(error){
+    ['dn-pending','dn-successful','dn-reconciled','dn-failed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='-';});
+  }
+}
+async function loadMpesaReadiness(){
+  const box=document.getElementById('mpesaReadinessBox');
+  if(box)box.innerHTML='<div class="empty-state">Checking M-Pesa configuration...</div>';
+  try{
+    const res=await apiRequest('/api/admin/donations/mpesa-readiness');
+    state.mpesaReadiness=res.data;
+    renderMpesaReadiness();
+  }catch(error){
+    if(box)box.innerHTML=`<div class="empty-state">${adminEsc(error.message||'Could not check M-Pesa readiness')}</div>`;
+  }
+}
+function readinessLine(label,ok,detail=''){
+  return `<div class="toggle-row"><div class="toggle-label">${adminEsc(label)}${detail?`<small>${adminEsc(detail)}</small>`:''}</div><span class="badge ${ok?'badge-green':'badge-red'}">${ok?'Ready':'Missing'}</span></div>`;
+}
+function renderMpesaReadiness(){
+  const box=document.getElementById('mpesaReadinessBox');
+  const r=state.mpesaReadiness;
+  if(!box||!r)return;
+  box.innerHTML=`
+    ${readinessLine('Environment',true,r.environment)}
+    ${readinessLine('Shortcode',r.shortcodeConfigured)}
+    ${readinessLine('Consumer key',r.consumerKeyConfigured)}
+    ${readinessLine('Consumer secret',r.consumerSecretConfigured)}
+    ${readinessLine('Passkey',r.passkeyConfigured)}
+    ${readinessLine('Callback URL',Boolean(r.callbackUrl),r.callbackUrl||r.publicCallbackUrl)}
+    ${readinessLine('STK Push',r.readyForStkPush,'Needs all Daraja credentials and callback URL')}
+    ${readinessLine('Production callback',r.readyForProductionCallback,'Production requires HTTPS callback URL')}
+  `;
+}
+async function copyMpesaCallbackUrl(){
+  const url=state.mpesaReadiness?.callbackUrl||state.mpesaReadiness?.publicCallbackUrl||`${API_BASE_URL}/api/public/donations/mpesa-callback`;
+  try{
+    await navigator.clipboard.writeText(url);
+    toast('Callback URL copied','success');
+  }catch(error){
+    prompt('Copy this callback URL:',url);
+  }
+}
+function openGivingTest(){
+  window.open(`${API_BASE_URL}/website#give`,'_blank');
+}
+async function loadDonations(page=1){
+  setInboxLoading('donationsList','donations');
+  const status=document.getElementById('donationStatusFilter')?.value||'';
+  const search=document.getElementById('donationSearch')?.value||'';
+  const query=buildQuery({page,pageSize:20,status,search});
+  try{
+    const res=await apiRequest(`/api/admin/donations?${query}`);
+    state.donations=res.data||[];
+    state.inboxMeta.donations=res.meta;
+    renderDonations();
+  }catch(error){
+    setInboxError('donationsList',error.message||'Could not load donations');
+  }
+}
+function renderDonations(){
+  const list=document.getElementById('donationsList');
+  const meta=document.getElementById('donationsMeta');
+  if(!list)return;
+  if(!state.donations.length){
+    list.innerHTML='<div class="empty-state">No donations match this filter.</div>';
+  }else{
+    list.innerHTML=state.donations.map(item=>`
+      <div class="inbox-item">
+        <div>
+          <div class="inbox-title">${adminEsc(money(item.amount,item.currency))} <span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span></div>
+          <div class="inbox-sub"><span>${adminEsc(formatAdminDate(item.createdAt))}</span><span>${adminEsc(item.phone)}</span>${item.donorName?`<span>${adminEsc(item.donorName)}</span>`:''}${item.mpesaReceiptNumber?`<span>Receipt: ${adminEsc(item.mpesaReceiptNumber)}</span>`:''}</div>
+          <div class="inbox-text">${adminEsc(item.purpose||'General Giving')}${item.failedReason?` · ${adminEsc(item.failedReason)}`:''}${item.reconciliationNote?` · Note: ${adminEsc(shortText(item.reconciliationNote,90))}`:''}</div>
+        </div>
+        <div class="inbox-actions">
+          <button class="btn btn-outline btn-sm" onclick="openDonationDetail('${item.id}')">View</button>
+          ${item.status==='PENDING'?`<button class="btn btn-outline btn-sm" onclick="queryDonationStatus('${item.id}')">Check M-Pesa</button>`:''}
+          ${item.status==='SUCCESSFUL'?`<button class="btn btn-success btn-sm" onclick="openDonationUpdateModal('${item.id}','RECONCILED')">Reconcile</button>`:''}
+          ${item.status==='PENDING'?`<button class="btn btn-danger btn-sm" onclick="openDonationUpdateModal('${item.id}','CANCELLED')">Cancel</button>`:''}
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.inboxMeta.donations);
+}
+async function openDonationDetail(id){
+  try{
+    const res=await apiRequest(`/api/admin/donations/${id}`);
+    const item=res.data;
+    document.getElementById('modalTitle').textContent=`Donation ${money(item.amount,item.currency)}`;
+    document.getElementById('modalBody').innerHTML=detailGrid([
+      ['Status',`<span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span>`],
+      ['Donor',adminEsc(item.donorName||'Anonymous')],
+      ['Phone',adminEsc(item.phone)],
+      ['Purpose',adminEsc(item.purpose||'General Giving')],
+      ['Provider',adminEsc(item.provider)],
+      ['Receipt',adminEsc(item.mpesaReceiptNumber||'')],
+      ['Checkout ID',adminEsc(item.checkoutRequestId||'')],
+      ['Merchant ID',adminEsc(item.merchantRequestId||'')],
+      ['Created',adminEsc(formatAdminDate(item.createdAt))],
+      ['Paid At',adminEsc(item.paidAt?formatAdminDate(item.paidAt):'')],
+      ['Reconciled At',adminEsc(item.reconciledAt?formatAdminDate(item.reconciledAt):'')],
+      ['Failure Reason',adminEsc(item.failedReason||'')],
+      ['Finance Note',nl2br(item.reconciliationNote||'')]
+    ]);
+    document.getElementById('modalFoot').innerHTML=`
+      <button class="btn btn-outline" onclick="closeModalBtn()">Close</button>
+      ${item.status==='PENDING'?`<button class="btn btn-outline" onclick="queryDonationStatus('${item.id}')">Check M-Pesa</button>`:''}
+      ${item.status==='SUCCESSFUL'?`<button class="btn btn-success" onclick="openDonationUpdateModal('${item.id}','RECONCILED')">Reconcile</button>`:''}
+      ${item.status==='PENDING'?`<button class="btn btn-danger" onclick="openDonationUpdateModal('${item.id}','CANCELLED')">Cancel Pending</button>`:''}
+    `;
+    openModal();
+  }catch(error){toast(error.message||'Could not open donation','error');}
+}
+function openDonationUpdateModal(id,status){
+  const donation=state.donations.find(item=>item.id===id);
+  document.getElementById('modalTitle').textContent=status==='RECONCILED'?'Reconcile Donation':'Cancel Pending Donation';
+  document.getElementById('modalBody').innerHTML=`
+    <p style="color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:1rem">${status==='RECONCILED'?'Confirm that finance has matched this payment to the M-Pesa statement.':'Cancel only when the pending payment should no longer be expected.'}</p>
+    <div class="detail-grid" style="margin-bottom:1rem">
+      <div class="k">Amount</div><div class="v">${adminEsc(donation?money(donation.amount,donation.currency):'')}</div>
+      <div class="k">Donor</div><div class="v">${adminEsc(donation?.donorName||'Anonymous')}</div>
+      <div class="k">Phone</div><div class="v">${adminEsc(donation?.phone||'')}</div>
+    </div>
+    ${status==='CANCELLED'?'<div class="field"><label>Cancellation Reason</label><input type="text" id="donationFailReason" placeholder="Reason for cancelling this pending donation"></div>':''}
+    <div class="field"><label>Finance Note</label><textarea id="donationReconNote" rows="4" placeholder="Statement reference, reviewer name, or reconciliation note">${adminEsc(donation?.reconciliationNote||'')}</textarea></div>
+  `;
+  document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Back</button><button class="btn ${status==='RECONCILED'?'btn-success':'btn-danger'}" onclick="saveDonationUpdate('${id}','${status}')">${status==='RECONCILED'?'Mark Reconciled':'Cancel Donation'}</button>`;
+  openModal();
+}
+async function saveDonationUpdate(id,status){
+  const note=document.getElementById('donationReconNote')?.value.trim();
+  const failedReason=document.getElementById('donationFailReason')?.value.trim();
+  const body={status};
+  if(note)body.reconciliationNote=note;
+  if(failedReason)body.failedReason=failedReason;
+  try{
+    await apiRequest(`/api/admin/donations/${id}`,{method:'PUT',csrf:true,body});
+    closeModalBtn();
+    await Promise.all([loadDonationStats(),loadDonations(state.inboxMeta.donations?.page||1)]);
+    addActivity(`Donation marked ${status}`);
+    toast('Donation updated','success');
+  }catch(error){toast(error.message||'Donation update failed','error');}
+}
+async function queryDonationStatus(id){
+  try{
+    const res=await apiRequest(`/api/admin/donations/${id}/mpesa-status`,{method:'POST',csrf:true,body:{}});
+    const result=res.data;
+    toast(result.provider.resultDesc||result.provider.responseDescription||'M-Pesa status checked','success');
+    closeModalBtn();
+    await Promise.all([loadDonationStats(),loadDonations(state.inboxMeta.donations?.page||1)]);
+    if(result.donation?.status)addActivity(`M-Pesa status checked: ${result.donation.status}`);
+  }catch(error){
+    toast(error.message||'M-Pesa status check failed','error');
+  }
+}
+async function expireStaleDonations(){
+  if(!confirm('Mark pending donations older than the configured timeout as failed?'))return;
+  try{
+    const res=await apiRequest('/api/admin/donations/expire-stale',{method:'POST',csrf:true,body:{}});
+    await Promise.all([loadDonationStats(),loadDonations(state.inboxMeta.donations?.page||1)]);
+    addActivity(`Expired ${res.data.expired} stale pending donations`);
+    toast(`${res.data.expired} stale pending donation${res.data.expired===1?'':'s'} expired`,'success');
+  }catch(error){
+    toast(error.message||'Could not expire stale donations','error');
+  }
+}
+
+// ─── PHASE 13: NOTIFICATION OPERATIONS ───
+async function loadNotificationDashboard(){
+  await Promise.all([loadNotificationStats(),loadNotifications()]);
+}
+async function loadNotificationStats(){
+  try{
+    const statuses=['PENDING','SENT','FAILED'];
+    const results=await Promise.all(statuses.map(status=>apiRequest(`/api/admin/notifications?page=1&pageSize=1&status=${status}`)));
+    const totals=Object.fromEntries(statuses.map((status,index)=>[status,results[index].meta?.total||0]));
+    document.getElementById('nt-pending').textContent=totals.PENDING||0;
+    document.getElementById('nt-sent').textContent=totals.SENT||0;
+    document.getElementById('nt-failed').textContent=totals.FAILED||0;
+  }catch(error){
+    ['nt-pending','nt-sent','nt-failed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='-';});
+  }
+}
+async function loadNotifications(page=1){
+  setInboxLoading('notificationsList','notifications');
+  const status=document.getElementById('notificationStatusFilter')?.value||'';
+  const type=document.getElementById('notificationTypeFilter')?.value||'';
+  const search=document.getElementById('notificationSearch')?.value||'';
+  const query=buildQuery({page,pageSize:20,status,type,search});
+  try{
+    const res=await apiRequest(`/api/admin/notifications?${query}`);
+    state.notifications=res.data||[];
+    state.inboxMeta.notifications=res.meta;
+    renderNotifications();
+    updateNotificationProviderBadge();
+  }catch(error){
+    setInboxError('notificationsList',error.message||'Could not load notifications');
+    const meta=document.getElementById('notificationsMeta');
+    if(meta)meta.textContent='';
+  }
+}
+function updateNotificationProviderBadge(){
+  const el=document.getElementById('nt-provider');
+  if(!el)return;
+  const provider=state.notifications.find(item=>item.provider)?.provider;
+  el.textContent=provider?provider.toUpperCase():'-';
+}
+function renderNotifications(){
+  const list=document.getElementById('notificationsList');
+  const meta=document.getElementById('notificationsMeta');
+  if(!list)return;
+  if(!state.notifications.length){
+    list.innerHTML='<div class="empty-state">No notifications match this filter.</div>';
+  }else{
+    list.innerHTML=state.notifications.map(item=>`
+      <div class="inbox-item">
+        <div>
+          <div class="inbox-title">${adminEsc(item.subject)} <span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span></div>
+          <div class="inbox-sub"><span>${adminEsc(item.recipient)}</span><span>${adminEsc(item.type)}</span><span>Attempts: ${item.attemptCount}</span>${item.provider?`<span>Provider: ${adminEsc(item.provider)}</span>`:''}</div>
+          <div class="inbox-text">${adminEsc(shortText(item.bodyPreview||item.lastError||'No message preview.',160))}</div>
+        </div>
+        <div class="inbox-actions">
+          <button class="btn btn-outline btn-sm" onclick="openNotificationDetail('${item.id}')">View</button>
+          ${item.status!=='SENT'?`<button class="btn btn-gold btn-sm" onclick="sendNotification('${item.id}')">Send</button>`:''}
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.inboxMeta.notifications);
+}
+async function openNotificationDetail(id){
+  try{
+    const res=await apiRequest(`/api/admin/notifications/${id}`);
+    const item=res.data;
+    document.getElementById('modalTitle').textContent='Notification Detail';
+    document.getElementById('modalBody').innerHTML=detailGrid([
+      ['Status',`<span class="badge ${statusBadgeClass(item.status)}">${adminEsc(item.status)}</span>`],
+      ['Recipient',adminEsc(item.recipient)],
+      ['Subject',adminEsc(item.subject)],
+      ['Type',adminEsc(item.type)],
+      ['Provider',adminEsc(item.provider||'')],
+      ['Attempts',adminEsc(item.attemptCount)],
+      ['Created',adminEsc(formatAdminDate(item.createdAt))],
+      ['Sent At',item.sentAt?adminEsc(formatAdminDate(item.sentAt)):''],
+      ['Failed At',item.failedAt?adminEsc(formatAdminDate(item.failedAt)):''],
+      ['Last Error',nl2br(item.lastError||'')],
+      ['Preview',nl2br(item.bodyPreview||'')]
+    ]);
+    document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Close</button>${item.status!=='SENT'?`<button class="btn btn-gold" onclick="sendNotification('${item.id}',true)">Send Now</button>`:''}`;
+    openModal();
+  }catch(error){
+    toast(error.message||'Could not open notification','error');
+  }
+}
+async function sendNotification(id,close=false){
+  try{
+    const res=await apiRequest(`/api/admin/notifications/${id}/send`,{method:'POST',csrf:true,body:{}});
+    if(close)closeModalBtn();
+    await Promise.all([loadNotificationStats(),loadNotifications(state.inboxMeta.notifications?.page||1)]);
+    addActivity(`Notification sent to ${res.data.recipient}`);
+    toast(res.data.status==='SENT'?'Notification sent':'Notification failed','success');
+  }catch(error){
+    toast(error.message||'Notification send failed','error');
+  }
+}
+async function processNotificationQueue(){
+  const limit=Number(document.getElementById('notificationBatchLimit')?.value||20);
+  try{
+    const res=await apiRequest('/api/admin/notifications/process',{method:'POST',csrf:true,body:{limit}});
+    await Promise.all([loadNotificationStats(),loadNotifications()]);
+    addActivity(`Processed ${res.data.processed} notifications`);
+    toast(`Processed ${res.data.processed}: ${res.data.sent} sent, ${res.data.failed} failed`,'success');
+  }catch(error){
+    toast(error.message||'Notification processing failed','error');
+  }
+}
+async function sendTestNotification(){
+  const recipient=document.getElementById('testEmailRecipient')?.value.trim();
+  const subject=document.getElementById('testEmailSubject')?.value.trim()||'Shiloh email delivery test';
+  const message=document.getElementById('testEmailMessage')?.value.trim()||'This is a test email from Shiloh Holiness Global Ministry.';
+  if(!recipient){toast('Recipient email is required','error');return;}
+  try{
+    const res=await apiRequest('/api/admin/notifications/test',{method:'POST',csrf:true,body:{recipient,subject,message}});
+    await Promise.all([loadNotificationStats(),loadNotifications()]);
+    addActivity(`Test email sent to ${recipient}`);
+    toast(res.data.providerConfigured?'Test email sent through SMTP':'Test email logged; SMTP is not configured','success');
+  }catch(error){
+    toast(error.message||'Test email failed','error');
+  }
+}
+
+// ─── PHASE 12: PRODUCTION READINESS ───
+function readinessBadgeClass(status){
+  if(status==='PASS'||status==='ready')return 'badge-green';
+  if(status==='FAIL'||status==='blocked')return 'badge-red';
+  return 'badge-gold';
+}
+function renderReadinessItems(items){
+  if(!items?.length)return '<div class="empty-state">No checks returned.</div>';
+  return items.map(item=>`
+    <div class="inbox-item">
+      <div>
+        <div class="inbox-title">${adminEsc(item.label)} <span class="badge ${readinessBadgeClass(item.status)}">${adminEsc(item.status)}</span></div>
+        <div class="inbox-sub"><span>${adminEsc(item.category)}</span><span>${adminEsc(item.id)}</span></div>
+        <div class="inbox-text">${adminEsc(item.message)}${item.recommendation?` · ${adminEsc(item.recommendation)}`:''}</div>
+      </div>
+    </div>
+  `).join('');
+}
+async function loadGoLiveReadiness(){
+  const checks=document.getElementById('goLiveChecks');
+  const manual=document.getElementById('goLiveManual');
+  const metrics=document.getElementById('goLiveMetrics');
+  if(checks)checks.innerHTML='<div class="empty-state">Running production readiness checks...</div>';
+  if(manual)manual.innerHTML='<div class="empty-state">Loading manual launch checks...</div>';
+  if(metrics)metrics.innerHTML='<div class="empty-state">Loading launch metrics...</div>';
+  try{
+    const res=await apiRequest('/api/admin/readiness');
+    state.goLiveReadiness=res.data;
+    renderGoLiveReadiness();
+  }catch(error){
+    if(checks)checks.innerHTML=`<div class="empty-state">${adminEsc(error.message||'Could not load readiness checks')}</div>`;
+    if(manual)manual.innerHTML='';
+    if(metrics)metrics.innerHTML='';
+  }
+}
+function renderGoLiveReadiness(){
+  const report=state.goLiveReadiness;
+  if(!report)return;
+  const status=document.getElementById('gl-status');
+  const envEl=document.getElementById('gl-env');
+  const passed=document.getElementById('gl-passed');
+  const warnings=document.getElementById('gl-warnings');
+  const failed=document.getElementById('gl-failed');
+  if(status)status.textContent=String(report.status||'-').toUpperCase();
+  if(envEl)envEl.textContent=`${report.environment} · ${formatAdminDate(report.generatedAt)}`;
+  if(passed)passed.textContent=report.summary?.passed??0;
+  if(warnings)warnings.textContent=report.summary?.warnings??0;
+  if(failed)failed.textContent=report.summary?.failed??0;
+  const metrics=document.getElementById('goLiveMetrics');
+  if(metrics){
+    const m=report.metrics||{};
+    metrics.innerHTML=`
+      <div class="toggle-row"><div class="toggle-label">Active users<small>Admin accounts that can log in</small></div><span class="badge badge-blue">${m.activeUsers??0}</span></div>
+      <div class="toggle-row"><div class="toggle-label">Active super admins<small>Full-control accounts</small></div><span class="badge ${m.activeSuperAdmins?'badge-green':'badge-red'}">${m.activeSuperAdmins??0}</span></div>
+      <div class="toggle-row"><div class="toggle-label">Pending notifications<small>Should be processed by the scheduler</small></div><span class="badge ${(m.pendingNotifications??0)>0?'badge-gold':'badge-green'}">${m.pendingNotifications??0}</span></div>
+      <div class="toggle-row"><div class="toggle-label">Pending donations<small>Should be reconciled or expired</small></div><span class="badge ${(m.pendingDonations??0)>0?'badge-gold':'badge-green'}">${m.pendingDonations??0}</span></div>
+    `;
+  }
+  const checks=document.getElementById('goLiveChecks');
+  const manual=document.getElementById('goLiveManual');
+  if(checks)checks.innerHTML=renderReadinessItems(report.checks);
+  if(manual)manual.innerHTML=renderReadinessItems(report.manualChecks);
+}
+async function copyCommand(command){
+  const text=`& ${command}`;
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('Command copied','success');
+  }catch(error){
+    prompt('Copy this command:',text);
+  }
+}
+
+// ─── USERS AND ROLES ───
+function roleLabel(role){
+  return String(role||'').replaceAll('_',' ').toLowerCase().replace(/\b\w/g,char=>char.toUpperCase());
+}
+function userById(id){
+  return state.adminUsers.find(user=>user.id===id)||null;
+}
+async function loadUsers(page=1){
+  setInboxLoading('usersList','users');
+  const role=document.getElementById('userRoleFilter')?.value||'';
+  const isActive=document.getElementById('userActiveFilter')?.value||'';
+  const search=document.getElementById('userSearch')?.value||'';
+  const query=buildQuery({page,pageSize:20,role,isActive,search});
+  try{
+    const res=await apiRequest(`/api/admin/users?${query}`);
+    state.adminUsers=res.data||[];
+    state.usersMeta=res.meta;
+    renderUsers();
+  }catch(error){
+    setInboxError('usersList',error.message||'Could not load users');
+    const meta=document.getElementById('usersMeta');
+    if(meta)meta.textContent='';
+  }
+}
+function renderUsers(){
+  const list=document.getElementById('usersList');
+  const meta=document.getElementById('usersMeta');
+  if(!list)return;
+  if(!state.adminUsers.length){
+    list.innerHTML='<div class="empty-state">No users match this filter.</div>';
+  }else{
+    list.innerHTML=state.adminUsers.map(user=>`
+      <div class="inbox-item">
+        <div>
+          <div class="inbox-title">${adminEsc(user.name)} <span class="badge badge-blue">${adminEsc(roleLabel(user.role))}</span> <span class="badge ${user.isActive?'badge-green':'badge-red'}">${user.isActive?'Active':'Inactive'}</span></div>
+          <div class="inbox-sub"><span>${adminEsc(user.email)}</span><span>Created ${adminEsc(formatAdminDate(user.createdAt))}</span>${user.lastLoginAt?`<span>Last login ${adminEsc(formatAdminDate(user.lastLoginAt))}</span>`:'<span>No login yet</span>'}</div>
+        </div>
+        <div class="inbox-actions">
+          <button class="btn btn-outline btn-sm" onclick="openUserModal('${user.id}')">Edit</button>
+          <button class="btn btn-outline btn-sm" onclick="openUserPasswordModal('${user.id}')">Reset Password</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteUser('${user.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.usersMeta);
+}
+function roleOptions(selected){
+  return USER_ROLES.map(role=>`<option value="${role}" ${role===selected?'selected':''}>${adminEsc(roleLabel(role))}</option>`).join('');
+}
+function openUserModal(id){
+  const user=id?userById(id):null;
+  document.getElementById('modalTitle').textContent=user?'Edit User':'Add User';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="field-row"><div class="field"><label>Name</label><input type="text" id="usr-name" value="${adminEsc(user?.name||'')}" placeholder="Jane Admin"></div><div class="field"><label>Email</label><input type="email" id="usr-email" value="${adminEsc(user?.email||'')}" placeholder="jane@example.com"></div></div>
+    <div class="field-row"><div class="field"><label>Role</label><select id="usr-role">${roleOptions(user?.role||'VIEWER')}</select></div><div class="field"><label>Status</label><select id="usr-active"><option value="true" ${user?.isActive!==false?'selected':''}>Active</option><option value="false" ${user?.isActive===false?'selected':''}>Inactive</option></select></div></div>
+    ${user?'':`<div class="field"><label>Temporary Password</label><input type="password" id="usr-password" placeholder="At least 12 characters with upper, lower, number, and symbol"></div>`}
+  `;
+  document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button><button class="btn btn-gold" onclick="saveUser(${user?jsArg(user.id):'null'})">${user?'Update User':'Create User'}</button>`;
+  openModal();
+}
+async function saveUser(id){
+  const name=document.getElementById('usr-name')?.value.trim();
+  const email=document.getElementById('usr-email')?.value.trim();
+  const role=document.getElementById('usr-role')?.value;
+  const isActive=document.getElementById('usr-active')?.value==='true';
+  const body={name,email,role,isActive};
+  if(!name||!email||!role){toast('Name, email, and role are required','error');return;}
+  if(!id){
+    body.password=document.getElementById('usr-password')?.value||'';
+    if(body.password.length<12){toast('Temporary password must be at least 12 characters','error');return;}
+  }
+  try{
+    const path=id?`/api/admin/users/${id}`:'/api/admin/users';
+    const method=id?'PUT':'POST';
+    await apiRequest(path,{method,csrf:true,body});
+    closeModalBtn();
+    await loadUsers(state.usersMeta?.page||1);
+    addActivity(`Admin user ${id?'updated':'created'}`);
+    toast(`User ${id?'updated':'created'}`,'success');
+  }catch(error){
+    toast(error.message||'User save failed','error');
+  }
+}
+function openUserPasswordModal(id){
+  const user=userById(id);
+  document.getElementById('modalTitle').textContent=`Reset Password${user?`: ${user.name}`:''}`;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="field"><label>New Password</label><input type="password" id="usr-new-password" placeholder="At least 12 characters with upper, lower, number, and symbol"></div>
+    <div class="toggle-row"><div class="toggle-label">Revoke existing sessions<small>Signs this user out everywhere after password reset</small></div><label class="toggle"><input type="checkbox" id="usr-revoke-sessions" checked><div class="toggle-slider"></div></label></div>
+  `;
+  document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button><button class="btn btn-gold" onclick="resetUserPassword('${id}')">Reset Password</button>`;
+  openModal();
+}
+async function resetUserPassword(id){
+  const newPassword=document.getElementById('usr-new-password')?.value||'';
+  const revokeSessions=Boolean(document.getElementById('usr-revoke-sessions')?.checked);
+  if(newPassword.length<12){toast('New password must be at least 12 characters','error');return;}
+  try{
+    await apiRequest(`/api/admin/users/${id}/password`,{method:'POST',csrf:true,body:{newPassword,revokeSessions}});
+    closeModalBtn();
+    await loadUsers(state.usersMeta?.page||1);
+    addActivity('Admin user password reset');
+    toast('Password reset successfully','success');
+  }catch(error){
+    toast(error.message||'Password reset failed','error');
+  }
+}
+async function deleteUser(id){
+  const user=userById(id);
+  if(!confirm(`Delete ${user?.name||'this user'}? This deactivates the account and revokes active sessions.`))return;
+  try{
+    await apiRequest(`/api/admin/users/${id}`,{method:'DELETE',csrf:true});
+    await loadUsers(state.usersMeta?.page||1);
+    addActivity('Admin user deleted');
+    toast('User deleted','info');
+  }catch(error){
+    toast(error.message||'User delete failed','error');
+  }
+}
+
+// ─── MEDIA LIBRARY ───
+async function loadMediaLibrary(page=1){
+  const grid=document.getElementById('mediaGrid');
+  const meta=document.getElementById('mediaMeta');
+  if(grid)grid.innerHTML='<div class="empty-state" style="grid-column:1/-1">Loading media...</div>';
+  const kind=document.getElementById('mediaKindFilter')?.value||'';
+  const search=document.getElementById('mediaSearch')?.value||'';
+  try{
+    const res=await apiRequest(`/api/admin/media?${buildQuery({page,pageSize:48,kind,search})}`);
+    state.mediaFiles=(res.data||[]).map(mapMedia);
+    state.mediaMeta=res.meta;
+    renderMediaLibrary();
+  }catch(error){
+    if(grid)grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1">${adminEsc(error.message||'Could not load media')}</div>`;
+  }
+  if(meta)meta.textContent=inboxMeta(state.mediaMeta);
+}
+function renderMediaLibrary(){
+  const grid=document.getElementById('mediaGrid');
+  const meta=document.getElementById('mediaMeta');
+  if(!grid)return;
+  if(!state.mediaFiles.length){
+    grid.innerHTML='<div class="empty-state" style="grid-column:1/-1">No media uploaded yet.</div>';
+  }else{
+    grid.innerHTML=state.mediaFiles.map(item=>`
+      <div class="media-card">
+        ${mediaPreview(item)}
+        <div class="media-body">
+          <div class="media-name">${adminEsc(item.originalName||item.altText||item.id)}</div>
+          <div class="media-meta">${adminEsc(item.kind)} · ${adminEsc(item.mimeType)} · ${formatBytes(item.sizeBytes)}</div>
+          <div class="media-meta">${item.width&&item.height?`${item.width}×${item.height} · `:''}${adminEsc(formatAdminDate(item.createdAt))}</div>
+          ${item.altText?`<div class="media-meta">${adminEsc(item.altText)}</div>`:''}
+          <div class="media-actions">
+            <button class="btn btn-outline btn-sm" onclick="window.open('${adminEsc(item.publicUrl)}','_blank')">Open</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteMedia('${item.id}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  if(meta)meta.textContent=inboxMeta(state.mediaMeta);
+}
+async function uploadMediaFromLibrary(){
+  const input=document.getElementById('mediaUploadFile');
+  const file=input?.files?.[0];
+  const alt=document.getElementById('mediaUploadAlt')?.value.trim();
+  if(!file){toast('Choose a file to upload','error');return;}
+  try{
+    await uploadMediaFile(file,alt);
+    if(input)input.value='';
+    setFieldValue('mediaUploadAlt','');
+    await loadMediaLibrary();
+    toast('Media uploaded','success');
+  }catch(error){
+    toast(error.message||'Upload failed','error');
+  }
+}
+async function deleteMedia(id){
+  const item=state.mediaFiles.find(media=>media.id===id);
+  if(!confirm(`Delete "${item?.originalName||'this media file'}"?`))return;
+  try{
+    await apiRequest(`/api/admin/media/${id}`,{method:'DELETE',csrf:true});
+    state.mediaFiles=state.mediaFiles.filter(media=>media.id!==id);
+    renderMediaLibrary();
+    toast('Media deleted','info');
+  }catch(error){
+    toast(error.message||'Media delete failed','error');
+  }
+}
+
+// ─── LEADERSHIP ───
+async function loadLeadershipDashboard(){
+  await ensureMediaLoaded();
+  try{
+    const res=await apiRequest('/api/admin/leaders?page=1&pageSize=100');
+    state.leaders=(res.data||[]).map(mapLeader);
+    state.leadersMeta=res.meta;
+    renderLeaders();
+  }catch(error){
+    const el=document.getElementById('leadersList');
+    if(el)el.innerHTML=`<div class="empty-state">${adminEsc(error.message||'Could not load leaders')}</div>`;
+  }
+}
+function renderLeaders(){
+  const el=document.getElementById('leadersList');
+  if(!el)return;
+  if(!state.leaders.length){
+    el.innerHTML='<div class="empty-state">No leaders yet. Add the senior pastor or ministry leaders here.</div>';
+    return;
+  }
+  el.innerHTML=state.leaders.map(leader=>{
+    const photo=leader.photo||mediaById(leader.photoId);
+    return `<div class="list-item">
+      <div class="media-pick-thumb">${photo&&photo.publicUrl?`<img src="${adminEsc(photo.thumbnailUrl||photo.publicUrl)}" alt="${adminEsc(leader.name)}">`:'<svg viewBox="0 0 24 24" style="width:30px;height:30px;color:var(--muted)"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'}</div>
+      <div class="list-item-body">
+        <div class="list-item-title">${adminEsc(leader.name)}</div>
+        <div class="list-item-sub">${adminEsc(leader.title)}${leader.ministryArea?` · ${adminEsc(leader.ministryArea)}`:''}</div>
+        ${leader.bio?`<div class="list-item-sub" style="margin-top:.35rem">${adminEsc(shortText(leader.bio,130))}</div>`:''}
+      </div>
+      <span class="badge ${leader.active?'badge-green':'badge-blue'}">${leader.active?'Published':'Draft'}</span>
+      <div class="list-item-actions">
+        <button class="btn btn-outline btn-sm" onclick="openLeaderModal('${leader.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteLeader('${leader.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+async function openLeaderModal(id){
+  await ensureMediaLoaded();
+  const leader=id?state.leaders.find(item=>item.id===id):null;
+  document.getElementById('modalTitle').textContent=leader?'Edit Leader':'Add Leader';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="field-row"><div class="field"><label>Name</label><input type="text" id="ld-name" value="${adminEsc(leader?.name||'')}" placeholder="Bishop Paul Oyare"></div><div class="field"><label>Title</label><input type="text" id="ld-title" value="${adminEsc(leader?.title||'')}" placeholder="Senior Pastor"></div></div>
+    <div class="field"><label>Ministry Area</label><input type="text" id="ld-area" value="${adminEsc(leader?.ministryArea||'')}" placeholder="Preaching & Vision"></div>
+    <div class="field"><label>Bio</label><textarea id="ld-bio" rows="4" placeholder="Short ministry biography">${adminEsc(leader?.bio||'')}</textarea></div>
+    <div class="field-row"><div class="field"><label>Sort Order</label><input type="number" id="ld-order" min="0" value="${leader?.sortOrder??0}"></div><div class="field"><label>Status</label><select id="ld-status"><option value="PUBLISHED" ${leader?.active?'selected':''}>Published</option><option value="DRAFT" ${!leader?.active?'selected':''}>Draft</option><option value="ARCHIVED">Archived</option></select></div></div>
+    <div class="field"><label>Existing Photo</label><select id="ld-photo">${mediaSelectOptions('IMAGE',leader?.photoId||'')}</select></div>
+    <div class="field"><label>Upload New Photo</label><input type="file" id="ld-photo-upload" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></div>
+  `;
+  document.getElementById('modalFoot').innerHTML=`<button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button><button class="btn btn-gold" onclick="saveLeader(${leader?jsArg(leader.id):'null'})">${leader?'Update Leader':'Create Leader'}</button>`;
+  openModal();
+}
+async function saveLeader(id){
+  const name=fieldValue('ld-name');
+  const title=fieldValue('ld-title');
+  if(!name||!title){toast('Leader name and title are required','error');return;}
+  try{
+    const uploaded=await uploadSelectedFile('ld-photo-upload',name);
+    const body={
+      name,
+      title,
+      bio:fieldValue('ld-bio')||null,
+      ministryArea:fieldValue('ld-area')||null,
+      photoId:uploaded?.id||document.getElementById('ld-photo')?.value||null,
+      sortOrder:Number(document.getElementById('ld-order')?.value||0),
+      publicationStatus:document.getElementById('ld-status')?.value||'DRAFT'
+    };
+    const res=await apiRequest(id?`/api/admin/leaders/${id}`:'/api/admin/leaders',{method:id?'PUT':'POST',csrf:true,body});
+    const leader=mapLeader(res.data);
+    if(id){const i=state.leaders.findIndex(item=>item.id===id);if(i>=0)state.leaders[i]=leader;}else state.leaders.push(leader);
+    renderLeaders();
+    closeModalBtn();
+    toast(`Leader ${id?'updated':'created'}`,'success');
+  }catch(error){
+    toast(error.message||'Leader save failed','error');
+  }
+}
+async function deleteLeader(id){
+  const leader=state.leaders.find(item=>item.id===id);
+  if(!confirm(`Delete "${leader?.name||'this leader'}"?`))return;
+  try{
+    await apiRequest(`/api/admin/leaders/${id}`,{method:'DELETE',csrf:true});
+    state.leaders=state.leaders.filter(item=>item.id!==id);
+    renderLeaders();
+    toast('Leader deleted','info');
+  }catch(error){
+    toast(error.message||'Leader delete failed','error');
+  }
+}
 
 // ─── EVENTS ───
 function renderEvents() {
@@ -715,8 +2373,8 @@ function renderEvents() {
       </div>
       <span class="badge ${e.badge==='Special'||e.badge==='Outreach'||e.badge==='Annual'?'badge-gold':'badge-blue'}">${e.badge}</span>
       <div class="list-item-actions">
-        <button class="btn btn-outline btn-sm" onclick="openEventModal(${e.id})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteEvent(${e.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Delete</button>
+        <button class="btn btn-outline btn-sm" onclick="openEventModal(${jsArg(e.id)})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteEvent(${jsArg(e.id)})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Delete</button>
       </div>
     </div>
   `).join('');
@@ -725,44 +2383,54 @@ function openEventModal(id) {
   const ev = id ? state.events.find(e=>e.id===id) : null;
   document.getElementById('modalTitle').textContent = ev ? 'Edit Event' : 'Add New Event';
   document.getElementById('modalBody').innerHTML = `
-    <div class="field-row"><div class="field"><label>Month</label><input type="text" id="ev-month" value="${ev?ev.month:'Jun'}" placeholder="May"></div><div class="field"><label>Day</label><input type="text" id="ev-day" value="${ev?ev.day:'01'}" placeholder="15"></div></div>
+    <div class="field-row"><div class="field"><label>Date</label><input type="date" id="ev-date" value="${ev?localDateInput(ev.startsAt):localDateInput(new Date().toISOString())}"></div><div class="field"><label>Time</label><input type="time" id="ev-time" value="${ev?localTimeInput(ev.startsAt):'09:00'}"></div></div>
     <div class="field"><label>Event Title</label><input type="text" id="ev-title" value="${ev?ev.title:''}" placeholder="Revival Night"></div>
-    <div class="field-row"><div class="field"><label>Time</label><input type="text" id="ev-time" value="${ev?ev.time:'7:00 PM'}" placeholder="7:00 PM"></div><div class="field"><label>Location</label><input type="text" id="ev-loc" value="${ev?ev.location:'Main Sanctuary'}" placeholder="Sanctuary"></div></div>
+    <div class="field"><label>Location</label><input type="text" id="ev-loc" value="${ev?ev.location:'Main Sanctuary'}" placeholder="Sanctuary"></div>
     <div class="field"><label>Description</label><textarea id="ev-desc" rows="3" placeholder="Describe the event…">${ev?ev.desc:''}</textarea></div>
     <div class="field"><label>Badge Type</label><select id="ev-badge"><option ${ev&&ev.badge==='Special'?'selected':''}>Special</option><option ${ev&&ev.badge==='Monthly'?'selected':''}>Monthly</option><option ${ev&&ev.badge==='Outreach'?'selected':''}>Outreach</option><option ${ev&&ev.badge==='Annual'?'selected':''}>Annual</option><option ${ev&&ev.badge==='Quarterly'?'selected':''}>Quarterly</option></select></div>
   `;
   document.getElementById('modalFoot').innerHTML = `
     <button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button>
-    <button class="btn btn-gold" onclick="saveEvent(${ev?ev.id:'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${ev?'Update Event':'Add Event'}</button>
+    <button class="btn btn-gold" onclick="saveEvent(${ev?jsArg(ev.id):'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${ev?'Update Event':'Add Event'}</button>
   `;
   openModal();
 }
-function saveEvent(id) {
-  const ev = {
-    id: id || Date.now(),
-    month: document.getElementById('ev-month').value,
-    day: document.getElementById('ev-day').value,
-    title: document.getElementById('ev-title').value,
-    time: document.getElementById('ev-time').value,
-    location: document.getElementById('ev-loc').value,
-    desc: document.getElementById('ev-desc').value,
+async function saveEvent(id) {
+  const body = {
+    title: document.getElementById('ev-title').value.trim(),
+    startsAt: isoFromLocalDateTime(document.getElementById('ev-date').value,document.getElementById('ev-time').value),
+    location: document.getElementById('ev-loc').value.trim(),
+    description: document.getElementById('ev-desc').value.trim(),
     badge: document.getElementById('ev-badge').value,
-    active: true,
+    registrationEnabled: true,
+    publicationStatus: 'PUBLISHED'
   };
-  if(!ev.title) { toast('Please enter a title','error'); return; }
-  if(id) { const i = state.events.findIndex(e=>e.id===id); if(i>=0) state.events[i]=ev; }
-  else state.events.push(ev);
-  save(); renderEvents(); closeModalBtn();
-  addActivity(`Event "${ev.title}" ${id?'updated':'added'}`);
-  toast(`Event ${id?'updated':'added'} successfully!`, 'success');
+  if(!body.title) { toast('Please enter a title','error'); return; }
+  if(!body.location || body.description.length<5) { toast('Location and description are required','error'); return; }
+  try{
+    const res=await apiRequest(id?`/api/admin/events/${id}`:'/api/admin/events',{method:id?'PUT':'POST',csrf:true,body});
+    const ev=mapEvent(res.data);
+    if(id) { const i = state.events.findIndex(e=>e.id===id); if(i>=0) state.events[i]=ev; }
+    else state.events.push(ev);
+    save(); renderEvents(); closeModalBtn(); updateDashboardCounts();
+    addActivity(`Event "${ev.title}" ${id?'updated':'added'}`);
+    toast(`Event ${id?'updated':'added'} successfully!`, 'success');
+  }catch(error){
+    toast(error.message||'Event save failed','error');
+  }
 }
-function deleteEvent(id) {
+async function deleteEvent(id) {
   const ev = state.events.find(e=>e.id===id);
   if(!confirm(`Delete "${ev?.title}"? This cannot be undone.`)) return;
-  state.events = state.events.filter(e=>e.id!==id);
-  save(); renderEvents();
-  addActivity(`Event "${ev?.title}" deleted`);
-  toast('Event deleted.', 'info');
+  try{
+    await apiRequest(`/api/admin/events/${id}`,{method:'DELETE',csrf:true});
+    state.events = state.events.filter(e=>e.id!==id);
+    save(); renderEvents(); updateDashboardCounts();
+    addActivity(`Event "${ev?.title}" deleted`);
+    toast('Event deleted.', 'info');
+  }catch(error){
+    toast(error.message||'Event delete failed','error');
+  }
 }
 
 // ─── SERMONS ───
@@ -776,57 +2444,103 @@ function renderSermons() {
       <div style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">${cat}</div>
       ${state.sermons.filter(s=>s.category===cat).map(s=>`
         <div class="list-item">
+          ${s.thumbnail?.publicUrl?`<div class="media-pick-thumb"><img src="${adminEsc(s.thumbnail.thumbnailUrl||s.thumbnail.publicUrl)}" alt="${adminEsc(s.title)}"></div>`:''}
           <div class="list-item-body">
             <div class="list-item-title">${s.title}</div>
-            <div class="list-item-sub">${s.date} · ${s.duration} · ${s.speaker}</div>
+            <div class="list-item-sub">${s.date} · ${s.duration} · ${s.speaker}${s.audioMedia?.publicUrl?' · Audio attached':''}${s.thumbnail?.publicUrl?' · Thumbnail attached':''}</div>
           </div>
           <span class="badge ${s.category==='Recent'?'badge-green':s.category==='Series'?'badge-blue':'badge-gold'}">${s.category}</span>
           <div class="list-item-actions">
-            <button class="btn btn-outline btn-sm" onclick="openSermonModal(${s.id})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteSermon(${s.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Delete</button>
+            <button class="btn btn-outline btn-sm" onclick="openSermonModal(${jsArg(s.id)})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSermon(${jsArg(s.id)})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Delete</button>
           </div>
         </div>
       `).join('')}
     </div>
   `).join('');
 }
-function openSermonModal(id) {
+async function openSermonModal(id) {
+  await ensureMediaLoaded();
   const s = id ? state.sermons.find(x=>x.id===id) : null;
   document.getElementById('modalTitle').textContent = s ? 'Edit Sermon' : 'Add New Sermon';
   document.getElementById('modalBody').innerHTML = `
     <div class="field"><label>Sermon Title</label><input type="text" id="sm-title" value="${s?s.title:''}" placeholder="Walking in the Spirit"></div>
     <div class="field-row">
-      <div class="field"><label>Date / Label</label><input type="text" id="sm-date" value="${s?s.date:''}" placeholder="Apr 27, 2025"></div>
+      <div class="field"><label>Preached Date</label><input type="date" id="sm-date" value="${s?localDateInput(s.preachedAt):localDateInput(new Date().toISOString())}"></div>
       <div class="field"><label>Duration</label><input type="text" id="sm-dur" value="${s?s.duration:''}" placeholder="42 min"></div>
     </div>
     <div class="field-row">
       <div class="field"><label>Speaker</label><input type="text" id="sm-spk" value="${s?s.speaker:'Senior Pastor'}" placeholder="Senior Pastor"></div>
-      <div class="field"><label>Category</label><select id="sm-cat"><option ${s&&s.category==='Recent'?'selected':''}>Recent</option><option ${s&&s.category==='Series'?'selected':''}>Series</option><option ${s&&s.category==='Topical'?'selected':''}>Topical</option></select></div>
+      <div class="field"><label>Category</label><select id="sm-cat">${categoryOptions(s?s.category:'Recent')}</select></div>
     </div>
     <div class="field"><label>Description</label><textarea id="sm-desc" rows="3" placeholder="Brief description of the sermon…">${s?s.desc:''}</textarea></div>
     <div class="field"><label>YouTube / Video URL (optional)</label><input type="url" id="sm-url" value="${s?s.url||'':''}" placeholder="https://youtube.com/..."></div>
+    <div class="field-row">
+      <div class="field"><label>Thumbnail Image</label><select id="sm-thumb">${mediaSelectOptions('IMAGE',s?.thumbnailId||'')}</select></div>
+      <div class="field"><label>Audio File</label><select id="sm-audio">${mediaSelectOptions('AUDIO',s?.audioMediaId||'')}</select></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Upload New Thumbnail</label><input type="file" id="sm-thumb-upload" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></div>
+      <div class="field"><label>Upload New Audio</label><input type="file" id="sm-audio-upload" accept="audio/mpeg,audio/mp4,.mp3,.m4a"></div>
+    </div>
   `;
   document.getElementById('modalFoot').innerHTML = `
     <button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button>
-    <button class="btn btn-gold" onclick="saveSermon(${s?s.id:'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${s?'Update Sermon':'Add Sermon'}</button>
+    <button class="btn btn-gold" onclick="saveSermon(${s?jsArg(s.id):'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${s?'Update Sermon':'Add Sermon'}</button>
   `;
   openModal();
 }
-function saveSermon(id) {
-  const s = {id:id||Date.now(),title:document.getElementById('sm-title').value,date:document.getElementById('sm-date').value,duration:document.getElementById('sm-dur').value,speaker:document.getElementById('sm-spk').value,category:document.getElementById('sm-cat').value,desc:document.getElementById('sm-desc').value,url:document.getElementById('sm-url').value};
-  if(!s.title){toast('Please enter a title','error');return;}
-  if(id){const i=state.sermons.findIndex(x=>x.id===id);if(i>=0)state.sermons[i]=s;}else state.sermons.push(s);
-  save();renderSermons();closeModalBtn();
-  addActivity(`Sermon "${s.title}" ${id?'updated':'added'}`);
-  toast(`Sermon ${id?'updated':'added'}!`,'success');
+async function saveSermon(id) {
+  const categorySelect=document.getElementById('sm-cat');
+  const categoryId=categorySelect.value;
+  const existing=id?state.sermons.find(x=>x.id===id):null;
+  let uploadedThumb=null;
+  let uploadedAudio=null;
+  try{
+    uploadedThumb=await uploadSelectedFile('sm-thumb-upload',document.getElementById('sm-title').value.trim());
+    uploadedAudio=await uploadSelectedFile('sm-audio-upload',document.getElementById('sm-title').value.trim());
+  }catch(error){
+    toast(error.message||'Media upload failed','error');
+    return;
+  }
+  const body={
+    title:document.getElementById('sm-title').value.trim(),
+    speaker:document.getElementById('sm-spk').value.trim(),
+    preachedAt:document.getElementById('sm-date').value?new Date(`${document.getElementById('sm-date').value}T09:00:00`).toISOString():null,
+    durationSeconds:secondsFromDurationLabel(document.getElementById('sm-dur').value),
+    categoryId:categoryId||existing?.categoryId,
+    description:document.getElementById('sm-desc').value.trim()||null,
+    videoUrl:document.getElementById('sm-url').value.trim()||null,
+    thumbnailId:uploadedThumb?.id||document.getElementById('sm-thumb')?.value||null,
+    audioMediaId:uploadedAudio?.id||document.getElementById('sm-audio')?.value||null,
+    publicationStatus:'PUBLISHED'
+  };
+  if(!body.title){toast('Please enter a title','error');return;}
+  if(!body.speaker){toast('Please enter a speaker','error');return;}
+  if(!body.categoryId){toast('At least one sermon category must exist before saving sermons','error');return;}
+  try{
+    const res=await apiRequest(id?`/api/admin/sermons/${id}`:'/api/admin/sermons',{method:id?'PUT':'POST',csrf:true,body});
+    const sermon=mapSermon(res.data);
+    if(id){const i=state.sermons.findIndex(x=>x.id===id);if(i>=0)state.sermons[i]=sermon;}else state.sermons.push(sermon);
+    save();renderSermons();closeModalBtn();updateDashboardCounts();
+    addActivity(`Sermon "${sermon.title}" ${id?'updated':'added'}`);
+    toast(`Sermon ${id?'updated':'added'}!`,'success');
+  }catch(error){
+    toast(error.message||'Sermon save failed','error');
+  }
 }
-function deleteSermon(id){
+async function deleteSermon(id){
   const s=state.sermons.find(x=>x.id===id);
   if(!confirm(`Delete "${s?.title}"?`))return;
-  state.sermons=state.sermons.filter(x=>x.id!==id);
-  save();renderSermons();
-  addActivity(`Sermon "${s?.title}" deleted`);
-  toast('Sermon deleted.','info');
+  try{
+    await apiRequest(`/api/admin/sermons/${id}`,{method:'DELETE',csrf:true});
+    state.sermons=state.sermons.filter(x=>x.id!==id);
+    save();renderSermons();updateDashboardCounts();
+    addActivity(`Sermon "${s?.title}" deleted`);
+    toast('Sermon deleted.','info');
+  }catch(error){
+    toast(error.message||'Sermon delete failed','error');
+  }
 }
 
 // ─── TESTIMONIALS ───
@@ -839,10 +2553,10 @@ function renderTestimonials() {
         <div class="list-item-title">${t.author} <span style="font-weight:400;color:var(--muted)">· since ${t.since}</span></div>
         <div class="list-item-sub" style="margin-top:.3rem;line-height:1.5">${t.text.substring(0,100)}…</div>
       </div>
-      <label class="toggle" style="flex-shrink:0" title="Toggle visibility"><input type="checkbox" ${t.active?'checked':''} onchange="toggleTestimonial(${t.id},this.checked)"><div class="toggle-slider"></div></label>
+      <label class="toggle" style="flex-shrink:0" title="Toggle visibility"><input type="checkbox" ${t.active?'checked':''} onchange="toggleTestimonial(${jsArg(t.id)},this.checked)"><div class="toggle-slider"></div></label>
       <div class="list-item-actions">
-        <button class="btn btn-outline btn-sm" onclick="openTestimonialModal(${t.id})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteTestimonial(${t.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></button>
+        <button class="btn btn-outline btn-sm" onclick="openTestimonialModal(${jsArg(t.id)})"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTestimonial(${jsArg(t.id)})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></button>
       </div>
     </div>
   `).join('');
@@ -857,26 +2571,52 @@ function openTestimonialModal(id) {
   `;
   document.getElementById('modalFoot').innerHTML = `
     <button class="btn btn-outline" onclick="closeModalBtn()">Cancel</button>
-    <button class="btn btn-gold" onclick="saveTestimonial(${t?t.id:'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${t?'Update':'Add Testimonial'}</button>
+    <button class="btn btn-gold" onclick="saveTestimonial(${t?jsArg(t.id):'null'})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${t?'Update':'Add Testimonial'}</button>
   `;
   openModal();
 }
-function saveTestimonial(id) {
-  const t={id:id||Date.now(),author:document.getElementById('tm-author').value,since:document.getElementById('tm-since').value,text:document.getElementById('tm-text').value,active:true};
-  if(!t.author||!t.text){toast('Name and testimony are required','error');return;}
-  if(id){const i=state.testimonials.findIndex(x=>x.id===id);if(i>=0)state.testimonials[i]={...state.testimonials[i],...t};}else state.testimonials.push(t);
-  save();renderTestimonials();closeModalBtn();
-  addActivity(`Testimonial from ${t.author} ${id?'updated':'added'}`);
-  toast(`Testimonial ${id?'updated':'added'}!`,'success');
+async function saveTestimonial(id) {
+  const existing=id?state.testimonials.find(x=>x.id===id):null;
+  const body={
+    authorName:document.getElementById('tm-author').value.trim(),
+    memberSince:document.getElementById('tm-since').value.trim()||null,
+    text:document.getElementById('tm-text').value.trim(),
+    publicationStatus:existing?.active===false?'DRAFT':'PUBLISHED'
+  };
+  if(!body.authorName||!body.text){toast('Name and testimony are required','error');return;}
+  try{
+    const res=await apiRequest(id?`/api/admin/testimonials/${id}`:'/api/admin/testimonials',{method:id?'PUT':'POST',csrf:true,body});
+    const t=mapTestimonial(res.data);
+    if(id){const i=state.testimonials.findIndex(x=>x.id===id);if(i>=0)state.testimonials[i]=t;}else state.testimonials.push(t);
+    save();renderTestimonials();closeModalBtn();updateDashboardCounts();
+    addActivity(`Testimonial from ${t.author} ${id?'updated':'added'}`);
+    toast(`Testimonial ${id?'updated':'added'}!`,'success');
+  }catch(error){
+    toast(error.message||'Testimonial save failed','error');
+  }
 }
-function deleteTestimonial(id){
+async function deleteTestimonial(id){
   if(!confirm('Delete this testimonial?'))return;
-  state.testimonials=state.testimonials.filter(x=>x.id!==id);
-  save();renderTestimonials();toast('Testimonial deleted.','info');
+  try{
+    await apiRequest(`/api/admin/testimonials/${id}`,{method:'DELETE',csrf:true});
+    state.testimonials=state.testimonials.filter(x=>x.id!==id);
+    save();renderTestimonials();updateDashboardCounts();toast('Testimonial deleted.','info');
+  }catch(error){
+    toast(error.message||'Testimonial delete failed','error');
+  }
 }
-function toggleTestimonial(id,val){
-  const t=state.testimonials.find(x=>x.id===id);if(t)t.active=val;
-  save();toast(val?'Testimonial made visible':'Testimonial hidden','info');
+async function toggleTestimonial(id,val){
+  const t=state.testimonials.find(x=>x.id===id);if(!t)return;
+  try{
+    const res=await apiRequest(`/api/admin/testimonials/${id}`,{method:'PUT',csrf:true,body:{publicationStatus:val?'PUBLISHED':'DRAFT'}});
+    const updated=mapTestimonial(res.data);
+    const i=state.testimonials.findIndex(x=>x.id===id);if(i>=0)state.testimonials[i]=updated;
+    save();updateDashboardCounts();toast(val?'Testimonial made visible':'Testimonial hidden','info');
+  }catch(error){
+    t.active=!val;
+    renderTestimonials();
+    toast(error.message||'Visibility update failed','error');
+  }
 }
 
 // ─── SERVICES ───
@@ -887,24 +2627,57 @@ function renderServices() {
     <div style="background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:1.25rem;margin-bottom:1rem">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
         <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600">${s.day} Service</div>
-        <button class="btn btn-danger btn-sm" onclick="deleteService(${s.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Remove</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteService(${jsArg(s.id)})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Remove</button>
       </div>
       <div class="field-row-3" style="margin-bottom:0">
-        <div class="field"><label>Day</label><select onchange="state.services[${i}].day=this.value;save()"><option ${s.day==='Sunday'?'selected':''}>Sunday</option><option ${s.day==='Monday'?'selected':''}>Monday</option><option ${s.day==='Tuesday'?'selected':''}>Tuesday</option><option ${s.day==='Wednesday'?'selected':''}>Wednesday</option><option ${s.day==='Thursday'?'selected':''}>Thursday</option><option ${s.day==='Friday'?'selected':''}>Friday</option><option ${s.day==='Saturday'?'selected':''}>Saturday</option></select></div>
-        <div class="field"><label>Service Name</label><input type="text" value="${s.name}" oninput="state.services[${i}].name=this.value;save()"></div>
-        <div class="field"><label>Time</label><input type="text" value="${s.time}" oninput="state.services[${i}].time=this.value;save()"></div>
+        <div class="field"><label>Day</label><select onchange="state.services[${i}].day=this.value;scheduleServiceSave(${i})"><option ${s.day==='Sunday'?'selected':''}>Sunday</option><option ${s.day==='Monday'?'selected':''}>Monday</option><option ${s.day==='Tuesday'?'selected':''}>Tuesday</option><option ${s.day==='Wednesday'?'selected':''}>Wednesday</option><option ${s.day==='Thursday'?'selected':''}>Thursday</option><option ${s.day==='Friday'?'selected':''}>Friday</option><option ${s.day==='Saturday'?'selected':''}>Saturday</option></select></div>
+        <div class="field"><label>Service Name</label><input type="text" value="${s.name}" oninput="state.services[${i}].name=this.value;scheduleServiceSave(${i})"></div>
+        <div class="field"><label>Time</label><input type="text" value="${s.time}" oninput="state.services[${i}].time=this.value;scheduleServiceSave(${i})"></div>
       </div>
-      <div class="field" style="margin:0"><label>Description</label><textarea rows="2" oninput="state.services[${i}].desc=this.value;save()">${s.desc}</textarea></div>
+      <div class="field" style="margin:0"><label>Description</label><textarea rows="2" oninput="state.services[${i}].desc=this.value;scheduleServiceSave(${i})">${s.desc}</textarea></div>
     </div>
   `).join('') + `<button class="btn btn-gold" onclick="addService()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Service</button>`;
 }
-function addService() {
-  state.services.push({id:Date.now(),day:'Sunday',name:'New Service',time:'9:00 AM',desc:'Service description here.'});
-  save();renderServices();addActivity('New service time added');toast('Service added!','success');
+function servicePayload(s,i){
+  return {day:s.day,name:s.name.trim(),time:s.time.trim(),description:s.desc.trim(),sortOrder:s.sortOrder??i+1,publicationStatus:s.active===false?'DRAFT':'PUBLISHED'};
 }
-function deleteService(id){
-  state.services=state.services.filter(s=>s.id!==id);
-  save();renderServices();toast('Service removed.','info');
+async function persistService(index){
+  const s=state.services[index];
+  if(!s||!s.id)return;
+  const body=servicePayload(s,index);
+  if(body.name.length<2||body.time.length<2||body.description.length<5)return;
+  try{
+    const res=await apiRequest(`/api/admin/services/${s.id}`,{method:'PUT',csrf:true,body});
+    state.services[index]=mapService(res.data);
+    save();
+  }catch(error){
+    toast(error.message||'Service update failed','error');
+  }
+}
+function scheduleServiceSave(index){
+  save();
+  window._svcTimers=window._svcTimers||{};
+  clearTimeout(window._svcTimers[index]);
+  window._svcTimers[index]=setTimeout(()=>{void persistService(index);},700);
+}
+async function addService() {
+  const body={day:'Sunday',name:'New Service',time:'9:00 AM',description:'Service description here.',sortOrder:state.services.length+1,publicationStatus:'PUBLISHED'};
+  try{
+    const res=await apiRequest('/api/admin/services',{method:'POST',csrf:true,body});
+    state.services.push(mapService(res.data));
+    save();renderServices();addActivity('New service time added');toast('Service added!','success');
+  }catch(error){
+    toast(error.message||'Service add failed','error');
+  }
+}
+async function deleteService(id){
+  try{
+    await apiRequest(`/api/admin/services/${id}`,{method:'DELETE',csrf:true});
+    state.services=state.services.filter(s=>s.id!==id);
+    save();renderServices();toast('Service removed.','info');
+  }catch(error){
+    toast(error.message||'Service remove failed','error');
+  }
 }
 
 // ─── THEME SWATCHES ───
@@ -936,18 +2709,19 @@ function checkPwStrength(){
   const cols=['var(--red)','#e08c30','#d4c030','var(--green)'];
   el.style.width=(score*25)+'%';el.style.background=cols[score-1]||'var(--border)';
 }
-function changePassword(){
+async function changePassword(){
   const cur=document.getElementById('pw-cur').value,nw=document.getElementById('pw-new').value,cf=document.getElementById('pw-conf').value;
-  const stored=localStorage.getItem('shilohAdminPw')||DEFAULT_PW;
-  if(cur!==stored){toast('Current password is incorrect','error');return;}
-  if(nw.length<6){toast('New password must be at least 6 characters','error');return;}
+  if(nw.length<12){toast('New password must be at least 12 characters','error');return;}
   if(nw!==cf){toast('Passwords do not match','error');return;}
-  localStorage.setItem('shilohAdminPw',nw);
-  state.password=nw;
-  ['pw-cur','pw-new','pw-conf'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('pwStrength').style.width='0';
-  addActivity('Admin password changed');
-  toast('Password updated successfully!','success');
+  try{
+    await apiRequest('/api/admin/password/change',{method:'POST',csrf:true,body:{currentPassword:cur,newPassword:nw}});
+    ['pw-cur','pw-new','pw-conf'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('pwStrength').style.width='0';
+    addActivity('Admin password changed');
+    toast('Password updated successfully!','success');
+  }catch(error){
+    toast(error.message||'Password update failed','error');
+  }
 }
 
 // ─── MODAL ───
@@ -982,7 +2756,7 @@ function addActivity(text){
 }
 
 // ─── INIT ───
-window.addEventListener('load',()=>{
+window.addEventListener('load',async()=>{
   // Restore saved field values
   const fieldMap={
     'h-headline':'heroHeadline','h-highlight':'heroHighlight','h-sub':'heroSub','h-btn1':'heroBt1','h-btn2':'heroBt2','h-eyebrow':'heroEyebrow',
@@ -1002,6 +2776,13 @@ window.addEventListener('load',()=>{
   });
   // Keyboard shortcut
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();publishAll()}});
+  try{
+    const res=await apiRequest('/api/admin/me');
+    showAppForUser(res.data.user);
+  }catch(error){
+    document.getElementById('loginScreen').style.display='flex';
+    document.getElementById('app').style.display='none';
+  }
 });
 </script>
 </body>
